@@ -11,7 +11,7 @@ from typing import Iterable, Sequence
 from . import __version__
 from .cache import Cache, NullCache, make_key
 from .chunk import DEFAULT_MAX_CHARS, split
-from .locate import locate
+from .locate import Locator
 from .prompt import DEFAULT_PROMPT_VERSION, build_messages, build_preference_messages
 from .providers import Provider, ProviderError, family_of, make_provider
 from .providers.base import USAGE_KEYS, start_usage, take_usage
@@ -217,7 +217,7 @@ class Judge:
         if warnings:
             meta["warnings"] = warnings
         if not active or not text.strip():
-            meta.update({"cached": False, "dropped_findings": 0, "dropped_prev_paragraph": 0, "chunks": 0,
+            meta.update({"cached": False, "dropped_findings": 0, "prev_paragraph_quotes": 0, "chunks": 0,
                          "usage": _empty_usage()})
             return Result(text, context, [], meta)
 
@@ -229,6 +229,7 @@ class Judge:
         used: dict[str, set[tuple[int, int]]] = {}
         dropped = 0
         from_prev = 0
+        located_by = {"exact": 0, "nfkc": 0, "folded": 0}
         all_cached = True
         chunks = split(text, self.max_chars)
 
@@ -254,19 +255,23 @@ class Judge:
             all_cached = all_cached and cached
             _add_usage(usage, cached, used_tokens)
             items = _clean(raw, allowed)
+            loc = Locator(ch.text)
             # 引用のない要素は位置を特定できないので、読み飛ばした指摘として数える
             dropped += sum(1 for it in raw["findings"] if not (isinstance(it.get("quote"), str) and it["quote"].strip()))
             for it in items:
                 cat_used = used.setdefault(it["category"], set())
                 local_used = {(s - ch.start, e - ch.start) for s, e in cat_used if ch.start <= s < ch.end}
-                pos = locate(ch.text, it["quote"], local_used)
-                if pos is None and _unescape_quote(it["quote"]) != it["quote"]:
-                    pos = locate(ch.text, _unescape_quote(it["quote"]), local_used)
-                if pos is None:
-                    dropped += 1
-                    if ch.prev_paragraph and locate(ch.prev_paragraph, it["quote"]) is not None:
-                        from_prev += 1  # 本文ではなく、参考に渡した直前の段落からの引用
+                found = loc.find(it["quote"], local_used)
+                if found is None and _unescape_quote(it["quote"]) != it["quote"]:
+                    found = loc.find(_unescape_quote(it["quote"]), local_used)
+                if found is None:
+                    if ch.prev_paragraph and Locator(ch.prev_paragraph).find(it["quote"]) is not None:
+                        from_prev += 1  # 本文ではなく、参考に渡した直前の段落からの引用 (捨てた指摘とは別に数える)
+                    else:
+                        dropped += 1
                     continue
+                pos, stage = found
+                located_by[stage] += 1
                 s, e = pos[0] + ch.start, pos[1] + ch.start
                 if (s, e) in cat_used:
                     continue  # 同じ箇所・同じ分類の重複
@@ -285,8 +290,8 @@ class Judge:
                     )
                 )
         findings.sort(key=lambda f: (f.start, f.end, f.category))
-        meta.update({"cached": all_cached, "dropped_findings": dropped, "dropped_prev_paragraph": from_prev,
-                     "chunks": len(chunks), "usage": usage})
+        meta.update({"cached": all_cached, "dropped_findings": dropped, "prev_paragraph_quotes": from_prev,
+                     "located_by": located_by, "chunks": len(chunks), "usage": usage})
         self._param_meta(meta)
         return Result(text, context, findings, meta)
 
@@ -377,6 +382,31 @@ def _overlap_ratio(a: Finding, b: Finding) -> float:
     return inter / max(1, min(a.end - a.start, b.end - b.start))
 
 
+def _group_findings(results: Sequence[Result]) -> list[list[tuple[Finding, int]]]:
+    """同じ箇所への指摘を (指摘, ジャッジの番号) のグループにまとめる。"""
+    items: list[tuple[Finding, int]] = [(f, i) for i, r in enumerate(results) for f in r.findings]
+    items.sort(key=lambda t: (t[0].start, -(t[0].end - t[0].start), t[1]))
+    groups: list[list[tuple[Finding, int]]] = []
+    # まだ指摘を受け入れうるグループ (作った順)。指摘は開始位置の順に来るので、
+    # メンバーのどれかが f.start までに終わっているグループには、もう誰も入れない
+    active: list[tuple[list[tuple[Finding, int]], list[int]]] = []  # (グループ, [最小の end])
+    for f, ji in items:
+        active = [(g, m) for g, m in active if m[0] > f.start]
+        best, best_score = None, 0.0
+        for g, m in active:
+            ratios = [_overlap_ratio(f, gf) for gf, _ in g]
+            if min(ratios) >= MERGE_MIN_OVERLAP and sum(ratios) / len(ratios) > best_score:
+                best, best_score = (g, m), sum(ratios) / len(ratios)
+        if best is None:
+            g = [(f, ji)]
+            groups.append(g)
+            active.append((g, [f.end]))
+        else:
+            best[0].append((f, ji))
+            best[1][0] = min(best[1][0], f.end)
+    return groups
+
+
 def merge_votes(results: Sequence[Result], labels: Sequence[str], min_votes: int | None = None) -> list[Finding]:
     """複数ジャッジの指摘を、同じ箇所への指摘ごとにまとめる。min_votes 以上のジャッジが指摘した箇所だけを残す。
 
@@ -387,20 +417,7 @@ def merge_votes(results: Sequence[Result], labels: Sequence[str], min_votes: int
     n = len(results)
     if min_votes is None:
         min_votes = n // 2 + 1
-    items: list[tuple[Finding, int]] = [(f, i) for i, r in enumerate(results) for f in r.findings]
-    items.sort(key=lambda t: (t[0].start, -(t[0].end - t[0].start), t[1]))
-    groups: list[list[tuple[Finding, int]]] = []
-    for f, ji in items:
-        best, best_score = None, 0.0
-        for g in groups:
-            ratios = [_overlap_ratio(f, gf) for gf, _ in g]
-            if min(ratios) >= MERGE_MIN_OVERLAP and sum(ratios) / len(ratios) > best_score:
-                best, best_score = g, sum(ratios) / len(ratios)
-        if best is None:
-            groups.append([(f, ji)])
-        else:
-            best.append((f, ji))
-    clusters = {k: g for k, g in enumerate(groups)}
+    clusters = {k: g for k, g in enumerate(_group_findings(results))}
 
     merged: list[Finding] = []
     for members in clusters.values():
@@ -490,7 +507,9 @@ class Panel:
                 "min_votes": self.min_votes or len(labels) // 2 + 1,
                 "cached": all(r.meta.get("cached") for r in results),
                 "dropped_findings": sum(r.meta.get("dropped_findings", 0) for r in results),
-                "dropped_prev_paragraph": sum(r.meta.get("dropped_prev_paragraph", 0) for r in results),
+                "prev_paragraph_quotes": sum(r.meta.get("prev_paragraph_quotes", 0) for r in results),
+                "located_by": {k: sum(r.meta.get("located_by", {}).get(k, 0) for r in results)
+                               for k in ("exact", "nfkc", "folded")},
                 "usage": _sum_usage(r.meta.get("usage") for r in results),
                 "per_judge_count": {lab: len(r.findings) for lab, r in zip(labels, results)},
             }

@@ -58,6 +58,41 @@ class Cache:
                 (key, blob, time.time()),
             )
 
+    def stats(self) -> dict:
+        """件数、ファイルの大きさ、いちばん古い・新しい保存時刻 (UNIX 時刻)。"""
+        with self._lock, closing(self._con.cursor()) as cur:
+            n, oldest, newest = cur.execute("SELECT COUNT(*), MIN(created), MAX(created) FROM responses").fetchone()
+        size = sum(p.stat().st_size for p in self.path.parent.glob(self.path.name + "*") if p.is_file())
+        return {"path": str(self.path), "entries": n, "bytes": size, "oldest": oldest, "newest": newest}
+
+    def prune(self, *, older_than: float | None = None, max_entries: int | None = None,
+              dry_run: bool = False, vacuum: bool = False) -> int:
+        """古い応答を消して、消した件数を返す。
+
+        older_than: 保存してからこの秒数より経ったものを消す。max_entries: 新しい順にこの件数だけ残す。
+        保存した時刻で判断する (キャッシュを読んでも時刻は更新しない)。
+        """
+        if older_than is None and max_entries is None:
+            raise ValueError("older_than か max_entries を指定してください")
+        where, args = [], []
+        if older_than is not None:
+            where.append("created < ?")
+            args.append(time.time() - older_than)
+        if max_entries is not None:
+            where.append("key NOT IN (SELECT key FROM responses ORDER BY created DESC, key LIMIT ?)")
+            args.append(max(0, int(max_entries)))
+        cond = " OR ".join(where)
+        with self._lock:
+            with closing(self._con.cursor()) as cur:
+                n = cur.execute(f"SELECT COUNT(*) FROM responses WHERE {cond}", args).fetchone()[0]
+            if dry_run or not n:
+                return n
+            with self._con:
+                self._con.execute(f"DELETE FROM responses WHERE {cond}", args)
+            if vacuum:
+                self._con.execute("VACUUM")
+        return n
+
     def close(self) -> None:
         with self._lock:
             self._con.close()

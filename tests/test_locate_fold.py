@@ -35,4 +35,4 @@ def test_quote_from_previous_paragraph_is_counted_separately():
     j = Judge(provider=p, cache=None, max_chars=70)
     r = j.check(prev + "\n\n" + body)
     assert r.meta["chunks"] == 2
-    assert r.meta["dropped_findings"] == 1 and r.meta["dropped_prev_paragraph"] == 1
+    assert r.meta["dropped_findings"] == 0 and r.meta["prev_paragraph_quotes"] == 1

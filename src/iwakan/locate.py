@@ -73,35 +73,58 @@ def _find_all(hay: str, needle: str) -> list[int]:
     return res
 
 
+class Locator:
+    """1つの本文から何度も引用を探すときに使う。正規化した本文は最初に必要になったとき1回だけ作る。"""
+
+    def __init__(self, text: str):
+        self.text = text
+        self._norm: tuple[str, list[int]] | None = None
+        self._fold: tuple[str, list[int], list[int]] | None = None
+
+    def _normalized(self) -> tuple[str, list[int]]:
+        if self._norm is None:
+            self._norm = _normalize_with_map(self.text)
+        return self._norm
+
+    def _folded(self) -> tuple[str, list[int], list[int]]:
+        if self._fold is None:
+            self._fold = _fold_with_map(*self._normalized())
+        return self._fold
+
+    def find(self, quote: str, used: set[tuple[int, int]] | None = None) -> tuple[tuple[int, int], str] | None:
+        """(位置, 見つけた段階) を返す。段階は "exact" (そのまま)、"nfkc" (正規化)、"folded" (記号をそろえた)。"""
+        if not quote:
+            return None
+        hits = [(s, s + len(quote)) for s in _find_all(self.text, quote)]
+        stage = "exact"
+        if not hits:
+            norm_quote, _ = _normalize_with_map(quote)
+            if not norm_quote:
+                return None
+            norm_text, tmap = self._normalized()
+            stage = "nfkc"
+            for s in _find_all(norm_text, norm_quote):
+                hits.append((tmap[s], tmap[s + len(norm_quote) - 1] + 1))
+            if not hits:
+                fold_text, starts, ends = self._folded()
+                fold_quote, _, _ = _fold_with_map(norm_quote, list(range(len(norm_quote))))
+                stage = "folded"
+                for s in _find_all(fold_text, fold_quote):
+                    hits.append((starts[s], ends[s + len(fold_quote) - 1]))
+        if not hits:
+            return None
+        used = used or set()
+        for h in hits:
+            if h not in used:
+                return h, stage
+        return hits[0], stage
+
+
 def locate(text: str, quote: str, used: set[tuple[int, int]] | None = None) -> tuple[int, int] | None:
     """quote の位置 (start, end) を返す。
 
     同じ引用が複数回現れるときは、used にまだ入っていない最初の出現を返す。
     すべて使用済みなら最初の出現を返す。
     """
-    if not quote:
-        return None
-    used = used or set()
-
-    hits = [(s, s + len(quote)) for s in _find_all(text, quote)]
-    if not hits:
-        norm_text, tmap = _normalize_with_map(text)
-        norm_quote, _ = _normalize_with_map(quote)
-        if not norm_quote:
-            return None
-        for s in _find_all(norm_text, norm_quote):
-            e = s + len(norm_quote) - 1
-            start = tmap[s]
-            end = tmap[e] + 1
-            hits.append((start, end))
-        if not hits:
-            fold_text, starts, ends = _fold_with_map(norm_text, tmap)
-            fold_quote, _, _ = _fold_with_map(norm_quote, list(range(len(norm_quote))))
-            for s in _find_all(fold_text, fold_quote):
-                hits.append((starts[s], ends[s + len(fold_quote) - 1]))
-    if not hits:
-        return None
-    for h in hits:
-        if h not in used:
-            return h
-    return hits[0]
+    found = Locator(text).find(quote, used)
+    return found[0] if found else None

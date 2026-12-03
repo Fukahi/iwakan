@@ -5,10 +5,11 @@ import argparse
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
-from . import __version__, make_judge
+from . import __version__, _release, make_judge
 from .chunk import DEFAULT_MAX_CHARS
 from .cost import estimate, thinking_tokens_for
 from .judge import JudgeError, compare_with
@@ -146,6 +147,8 @@ def render(result: Result, taxonomy, *, color: bool = False) -> str:
         lines.append(f"{DIM}注: {note}{R}")
     if result.meta.get("dropped_findings"):
         lines.append(f"{DIM}注: 引用が本文に見つからず捨てた指摘が {result.meta['dropped_findings']}件あります{R}")
+    if result.meta.get("prev_paragraph_quotes"):
+        lines.append(f"{DIM}注: 直前の段落 (参考として渡した部分) を引用した指摘 {result.meta['prev_paragraph_quotes']}件は除きました{R}")
     for w in result.meta.get("warnings", []):
         lines.append(f"警告: {w}")
     return "\n".join(lines)
@@ -179,7 +182,16 @@ def _add_judge_opts(p: argparse.ArgumentParser) -> None:
     c.add_argument("--price-out", type=float, help="出力の単価 (USD / 100万トークン)")
 
 
+_opened: list = []  # このプロセスで作ったジャッジ (main の終わりに閉じる)
+
+
 def _judge_from_args(a):
+    j = _make_judge_from_args(a)
+    _opened.append(j)
+    return j
+
+
+def _make_judge_from_args(a):
     if a.api_key_env and not a.base_url:
         raise ValueError("--api-key-env は --base-url と一緒に指定してください (OpenAI 本体には OPENAI_API_KEY を使います)")
     return make_judge(
@@ -218,6 +230,29 @@ def _guard_cost(a, texts, contexts, *, compare: bool = False) -> None:
         raise ValueError(f"見積もり ${est.cost_usd} が上限 ${a.max_cost} を超えるため、実行しません。")
 
 
+class _Progress:
+    """端末のとき、標準エラーに進み具合を1行で出す (書き出しの順とは関係なく、終わった件数)。"""
+
+    def __init__(self, total: int):
+        self.total, self.n, self.errors, self.cached = total, 0, 0, 0
+        self.lock = threading.Lock()
+
+    def done(self, fut) -> None:
+        try:
+            d = fut.result()
+        except Exception:  # noqa: BLE001 - 例外は書き出しのときに出る
+            d = {"error": True}
+        with self.lock:
+            self.n += 1
+            self.errors += "error" in d
+            self.cached += bool(d.get("meta", {}).get("cached"))
+            sys.stderr.write(f"\r{self.n}/{self.total}件 (エラー {self.errors}件、キャッシュ {self.cached}件)")
+            sys.stderr.flush()
+
+    def end(self) -> None:
+        sys.stderr.write("\n")
+
+
 # ---------- サブコマンド ----------
 
 def cmd_check(a) -> int:
@@ -246,13 +281,34 @@ def cmd_check(a) -> int:
             d = {"index": i, **({"id": rows[i]["id"]} if "id" in rows[i] else {}), **d}
             return d
 
-        # 終わった順ではなく入力の順に、1件ずつ書き出す (途中で止まっても、それまでの結果は残る)
+        # 送る順: context のある行とない行をまとめて送る (指示と例の部分が同じ呼び出しが続き、
+        # プロンプトのキャッシュが効きやすい)。各まとまりの最初の1件を先に送り、終わってから残りを並列に送る
+        has_ctx = [bool(c and str(c).strip()) for c in contexts]
+        order = sorted(range(len(rows)), key=lambda i: has_ctx[i])
+        leaders = [i for k, i in enumerate(order) if k == 0 or has_ctx[order[k - 1]] != has_ctx[i]]
+        progress = _Progress(len(rows)) if sys.stderr.isatty() and len(rows) > 1 else None
+
+        # 書き出しは終わった順ではなく入力の順に、1件ずつ (途中で止まっても、それまでの結果は残る)
         count = errors = total = 0
         hit_fail = False
         sink = open(a.out, "w", encoding="utf-8") if a.out else sys.stdout
         try:
             with ThreadPoolExecutor(max_workers=max(1, a.concurrency)) as ex:
-                for d in ex.map(run, range(len(rows))):
+                futures: dict = {}
+
+                def submit(i: int) -> None:
+                    futures[i] = ex.submit(run, i)
+                    if progress:
+                        futures[i].add_done_callback(progress.done)
+
+                for i in leaders:
+                    submit(i)
+                if len(rows) > len(leaders):
+                    wait([futures[i] for i in leaders])
+                for i in order:
+                    if i not in futures:
+                        submit(i)
+                for d in (futures[i].result() for i in range(len(rows))):
                     sink.write(json.dumps(d, ensure_ascii=False) + "\n")
                     sink.flush()
                     count += 1
@@ -263,6 +319,8 @@ def cmd_check(a) -> int:
         finally:
             if a.out:
                 sink.close()
+            if progress:
+                progress.end()
         print(f"{count}件を診断しました (指摘 {total}件、エラー {errors}件)", file=sys.stderr)
         # --fail-on (CI での実行) では、判定できなかった行が1件でもあれば、指摘の有無より先に終了コード2にする
         if errors and (a.fail_on is not None or errors == count):
@@ -333,6 +391,41 @@ def cmd_estimate(a) -> int:
     else:
         print(f"金額: 約${est.cost_usd} (入力 ${est.price_in} / 出力 ${est.price_out} per 100万トークン)")
     print("注: トークン数は文字数からの概算です。思考トークンは思考レベルごとの目安で、実際とは大きく違うことがあります。キャッシュ済みの分も数えています。")
+    return 0
+
+
+def _duration(s: str) -> float:
+    units = {"d": 86400, "h": 3600, "m": 60, "s": 1}
+    try:
+        return float(s[:-1]) * units[s[-1]] if s and s[-1] in units else float(s) * 86400
+    except ValueError:
+        raise ValueError(f"期間の書き方が正しくありません: {s} (例: 30d、12h)") from None
+
+
+def cmd_cache_info(a) -> int:
+    from .cache import Cache
+
+    c = Cache(a.cache_file)
+    try:
+        st = c.stats()
+    finally:
+        c.close()
+    print(f"{st['path']}\n{st['entries']}件、{st['bytes'] / 1_000_000:.1f} MB")
+    return 0
+
+
+def cmd_cache_prune(a) -> int:
+    from .cache import Cache
+
+    if a.older_than is None and a.max_entries is None:
+        raise ValueError("--older-than か --max-entries を指定してください")
+    c = Cache(a.cache_file)
+    try:
+        n = c.prune(older_than=_duration(a.older_than) if a.older_than else None, max_entries=a.max_entries,
+                    dry_run=a.dry_run, vacuum=a.vacuum)
+    finally:
+        c.close()
+    print(f"{n}件を{'消す対象です (--dry-run のため消していません)' if a.dry_run else '消しました'}")
     return 0
 
 
@@ -456,6 +549,19 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--out", help="出力先のファイル")
     r.set_defaults(func=cmd_rules)
 
+    k = sub.add_parser("cache", help="キャッシュの件数を見る、古いものを消す")
+    ksub = k.add_subparsers(dest="cache_cmd", required=True)
+    ki = ksub.add_parser("info", help="件数と大きさを表示する")
+    ki.set_defaults(func=cmd_cache_info)
+    kp = ksub.add_parser("prune", help="古い応答を消す (保存した時刻で判断します)")
+    kp.add_argument("--older-than", help="この期間より前に保存したものを消す (例: 30d、12h)")
+    kp.add_argument("--max-entries", type=int, help="新しい順にこの件数だけ残す")
+    kp.add_argument("--dry-run", action="store_true", help="消す件数だけ表示し、消さない")
+    kp.add_argument("--vacuum", action="store_true", help="消したあとファイルを小さくする (VACUUM)")
+    kp.set_defaults(func=cmd_cache_prune)
+    for x in (ki, kp):
+        x.add_argument("--cache-file", help="キャッシュのファイル (省略時は既定の場所)")
+
     t = sub.add_parser("taxonomy", help="分類表を表示する")
     t.add_argument("--taxonomy")
     t.add_argument("--use")
@@ -466,6 +572,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    try:
+        return _run(args)
+    finally:
+        while _opened:
+            _release(_opened.pop())
+
+
+def _run(args) -> int:
     try:
         return args.func(args)
     except (JudgeError, ProviderError, ValueError) as e:

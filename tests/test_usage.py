@@ -107,3 +107,29 @@ def test_panel_sums_usage(tmp_path):
     judges = [Judge(provider=_Counting(), cache=None) for _ in range(3)]
     r = Panel(judges).check("短い本文です。")
     assert r.meta["usage"]["calls"] == 3 and r.meta["usage"]["input_tokens"] == 300
+
+
+def test_batch_groups_rows_by_context_and_keeps_output_order(tmp_path, monkeypatch):
+    import json
+
+    from iwakan import cli
+    from iwakan.providers.mock import MockProvider
+
+    seen = []
+    orig = MockProvider.complete
+
+    def complete(self, messages, schema, *, schema_name="result"):
+        seen.append(next(t for t in "ABCD" if f"本文{t}" in messages[-1]["content"]))
+        return orig(self, messages, schema, schema_name=schema_name)
+
+    monkeypatch.setattr(MockProvider, "complete", complete)
+    rows = [{"id": "A", "text": "本文Aです。", "ctx": "依頼"}, {"id": "B", "text": "本文Bです。"},
+            {"id": "C", "text": "本文Cです。", "ctx": "依頼"}, {"id": "D", "text": "本文Dです。"}]
+    src = tmp_path / "in.jsonl"
+    src.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+    out = tmp_path / "out.jsonl"
+    cli.main(["check", str(src), "--model", "mock", "--no-cache", "--out", str(out),
+              "--context-field", "ctx", "--concurrency", "1"])
+    # context のない行とある行の最初の1件を先に送り、そのあと同じ種類ごとに送る
+    assert seen == ["B", "A", "D", "C"]
+    assert [json.loads(x)["id"] for x in out.read_text(encoding="utf-8").splitlines()] == ["A", "B", "C", "D"]
