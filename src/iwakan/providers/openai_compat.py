@@ -3,6 +3,9 @@
 構造化出力 (json_schema) を使う。サーバーが受け付けなければ、
 seed → json_schema → 温度 の順に外して試し、通った組み合わせを覚えておく。
 構造化出力がないときは、JSON として読めなければ1回だけ再試行する。
+
+出力の上限 (max_tokens) に達して応答が空や途中で切れたとき (思考モデルが思考で上限を使い切ったときなど) は、
+上限を4倍にして送り直す (MAX_TOKENS_CAP まで)。上げた上限は次の呼び出しでも使う。
 """
 from __future__ import annotations
 
@@ -14,6 +17,8 @@ from . import _http
 from .base import Messages, Provider, ProviderError
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_MAX_TOKENS = 4096
+MAX_TOKENS_CAP = 32768
 
 # 送信内容の段階 (上から順に試す)
 _VARIANTS = [
@@ -56,7 +61,7 @@ class OpenAICompatProvider(Provider):
         api_key_env: str | None = None,
         seed: int = 0,
         timeout: float = 120.0,
-        max_tokens: int = 4096,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
     ):
         self.model = model
         self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
@@ -70,6 +75,7 @@ class OpenAICompatProvider(Provider):
         # 推論モデル (o 系など) は max_tokens を受け付けず max_completion_tokens を求める
         self._token_param = "max_tokens"
         self._lock = threading.Lock()
+        self._can_raise_tokens = True  # 大きな上限を受け付けないサーバーでは上げるのをやめる
         if base_url:
             self.name = "openai-compat"
 
@@ -87,10 +93,10 @@ class OpenAICompatProvider(Provider):
             p["seed"] = self.seed
         return p
 
-    def _body(self, messages: Messages, schema: dict, schema_name: str, v: dict) -> dict:
+    def _body(self, messages: Messages, schema: dict, schema_name: str, v: dict, max_tokens: int | None = None) -> dict:
         if v["format"] != "json_schema":
             messages = _with_schema_hint(messages, schema)
-        body: dict = {"model": self.model, "messages": messages, self._token_param: self.max_tokens}
+        body: dict = {"model": self.model, "messages": messages, self._token_param: max_tokens or self.max_tokens}
         if v["temperature"]:
             body["temperature"] = 0
         if v["seed"]:
@@ -149,12 +155,29 @@ class OpenAICompatProvider(Provider):
 
 
     def _post_with_token_fallback(self, messages: Messages, schema: dict, schema_name: str, v: dict) -> dict:
+        tokens = self.max_tokens
+        data = self._post_tokens(messages, schema, schema_name, v, tokens)
+        # 出力の上限で切れて JSON が読めないときは、上限を上げて送り直す
+        while _cut_by_limit(data) and self._can_raise_tokens and tokens < MAX_TOKENS_CAP:
+            tokens = min(MAX_TOKENS_CAP, tokens * 4)
+            try:
+                data = self._post_tokens(messages, schema, schema_name, v, tokens)
+            except _http.HTTPError as e:
+                if e.status in (400, 422):  # 大きな上限を受け付けない → 切れた応答のまま返す
+                    self._can_raise_tokens = False
+                    break
+                raise
+            with self._lock:
+                self.max_tokens = max(self.max_tokens, tokens)
+        return data
+
+    def _post_tokens(self, messages: Messages, schema: dict, schema_name: str, v: dict, tokens: int) -> dict:
         try:
-            return self._post(self._body(messages, schema, schema_name, v))
+            return self._post(self._body(messages, schema, schema_name, v, tokens))
         except _http.HTTPError as e:
             if e.status == 400 and self._token_param == "max_tokens" and "max_completion_tokens" in e.body:
                 self._token_param = "max_completion_tokens"
-                return self._post(self._body(messages, schema, schema_name, v))
+                return self._post(self._body(messages, schema, schema_name, v, tokens))
             raise
 
 
@@ -169,6 +192,27 @@ def _with_schema_hint(messages: Messages, schema: dict) -> Messages:
                 m["content"] += "\n\n" + hint
             return out
     return [{"role": "system", "content": hint}] + out
+
+
+def _cut_by_limit(data: dict) -> bool:
+    """出力の上限で切れて、使える JSON が返っていないか。
+
+    finish_reason が "length" か、本文が空のときに、本文が JSON オブジェクトとして読めなければ切れたとみなす。
+    """
+    try:
+        choice = data["choices"][0]
+        msg = choice["message"]
+    except (KeyError, IndexError, TypeError):
+        return False
+    if msg.get("refusal"):
+        return False
+    text = msg.get("content") or ""
+    if choice.get("finish_reason") != "length" and text.strip():
+        return False
+    try:
+        return not isinstance(_http.parse_json_lenient(text), dict)
+    except ValueError:
+        return True
 
 
 def _content(data: dict) -> str:

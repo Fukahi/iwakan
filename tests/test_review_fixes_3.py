@@ -13,6 +13,7 @@ from iwakan.judge import Judge
 from iwakan.providers import _http
 from iwakan.providers.gemini import GeminiProvider
 from iwakan.providers.mock import MockProvider
+from iwakan.providers.base import ProviderError
 
 ROOT = Path(__file__).resolve().parents[1]
 OK = {"candidates": [{"content": {"parts": [{"text": '{"findings": []}'}]}}]}
@@ -124,3 +125,84 @@ def test_lite_skill_does_not_send_text_without_a_chosen_judge():
     skill = (ROOT / "lite" / "skill" / "iwakan-lite" / "SKILL.md").read_text(encoding="utf-8")
     assert "本文をこの会話の外へ送らない" in skill
     assert "--model <送り先>" in skill and "自動の選択に任せない" in skill
+
+
+# ---------- OpenAI 互換経路: 出力の上限で応答が空になるとき ----------
+
+from iwakan.providers.openai_compat import MAX_TOKENS_CAP, OpenAICompatProvider  # noqa: E402
+
+GEMINI_COMPAT = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
+def _resp(content: str, finish: str = "stop") -> dict:
+    return {"choices": [{"message": {"content": content}, "finish_reason": finish}]}
+
+
+def _compat(monkeypatch, handler):
+    monkeypatch.setenv("IWAKAN_API_KEY", "k")
+    p = OpenAICompatProvider("gemini-4-neon", base_url=GEMINI_COMPAT)
+    sent = []
+
+    def post(body):
+        tokens = body.get("max_tokens") or body.get("max_completion_tokens")
+        sent.append(tokens)
+        return handler(body, tokens)
+
+    monkeypatch.setattr(p, "_post", post)
+    return p, sent
+
+
+MSG = [{"role": "user", "content": "x"}]
+
+
+def test_compat_raises_output_limit_when_thinking_uses_it_up(monkeypatch):
+    p, sent = _compat(monkeypatch, lambda b, t: _resp("", "length") if t < 16384 else _resp('{"findings": []}'))
+    assert p.complete(MSG, {"type": "object"}) == {"findings": []}
+    assert sent == [4096, 16384]
+    sent.clear()
+    assert p.complete(MSG, {"type": "object"}) == {"findings": []}
+    assert sent == [16384]  # 上げた上限を次の呼び出しでも使う
+
+
+def test_compat_raise_stops_at_cap(monkeypatch):
+    p, sent = _compat(monkeypatch, lambda b, t: _resp('{"findings": [', "length"))
+    try:
+        p.complete(MSG, {"type": "object"})
+    except ProviderError:
+        pass
+    else:
+        raise AssertionError("例外が出ませんでした")
+    assert max(sent) == MAX_TOKENS_CAP and sent[:3] == [4096, 16384, MAX_TOKENS_CAP]
+
+
+def test_compat_server_rejecting_large_limit_keeps_old_behaviour(monkeypatch):
+    def handler(body, tokens):
+        if tokens > 4096:
+            raise _http.HTTPError(400, "max_tokens is too large", "u")
+        return _resp("", "length")
+
+    p, sent = _compat(monkeypatch, handler)
+    try:
+        p.complete(MSG, {"type": "object"})
+    except ProviderError:
+        pass
+    else:
+        raise AssertionError("例外が出ませんでした")
+    assert p._can_raise_tokens is False and p.max_tokens == 4096
+    assert sent.count(16384) == 1  # 一度断られたら、もう上げない
+
+
+def test_compat_normal_answer_is_sent_once(monkeypatch):
+    p, sent = _compat(monkeypatch, lambda b, t: _resp('{"findings": []}'))
+    assert p.complete(MSG, {"type": "object"}) == {"findings": []} and sent == [4096]
+
+
+def test_compat_raise_works_with_max_completion_tokens(monkeypatch):
+    def handler(body, tokens):
+        if "max_tokens" in body:
+            raise _http.HTTPError(400, "use max_completion_tokens instead", "u")
+        return _resp("", "length") if tokens < 16384 else _resp('{"findings": []}')
+
+    p, sent = _compat(monkeypatch, handler)
+    assert p.complete(MSG, {"type": "object"}) == {"findings": []}
+    assert p._token_param == "max_completion_tokens" and p.max_tokens == 16384
