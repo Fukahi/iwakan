@@ -6,7 +6,7 @@
   base_url を渡すと、OpenAI 互換として扱う (ローカルモデルなど)。ただし agy: / gemini: / anthropic: / mock /
   replay: のように接続先を明示した指定には base_url を使わない (--judges で混在させられる)。
   base_url の接続先には OPENAI_API_KEY を送らない。キーは IWAKAN_API_KEY か、api_key_env で指定した環境変数から読む。
-モデルを省くと、標準の判定役 Gemini (gemini-4-neon、思考レベル xhigh) を使う。
+モデルを省くと、標準の判定役 Gemini (gemini-4-neon、思考レベル medium) を使う。
 経路は Antigravity CLI (agy コマンド) があればそれ、なければ GEMINI_API_KEY (GOOGLE_API_KEY) の API。
 どちらもなければ ANTHROPIC → OPENAI のキーの順で、それぞれの既定モデルを使う。
 """
@@ -23,7 +23,7 @@ from .openai_compat import OpenAICompatProvider
 from .replay import PendingResponses, ReplayProvider
 
 # 標準の判定役
-DEFAULT_JUDGE = "gemini-4-neon-xhigh"
+DEFAULT_JUDGE = "gemini-4-neon-medium"
 DEFAULT_MODELS = {
     "agy": DEFAULT_AGY_MODEL,
     "gemini": DEFAULT_JUDGE,

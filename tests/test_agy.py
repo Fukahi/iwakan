@@ -39,21 +39,21 @@ def fake_agy(tmp_path, monkeypatch):
     return log
 
 
-def test_default_judge_is_agy_gemini_xhigh(fake_agy):
+def test_default_judge_is_agy_gemini_medium(fake_agy):
     p = make_provider()
-    assert isinstance(p, AgyProvider) and p.label == "agy:gemini-4-neon-xhigh"
+    assert isinstance(p, AgyProvider) and p.label == "agy:gemini-4-neon-medium"
 
 
 def test_agy_check_positions(fake_agy, capsys):
     rc = cli.main(["check", TEXT, "--context", SCENE, "--json", "--no-cache"])
     out = json.loads(capsys.readouterr().out)
     assert rc == 0
-    assert out["meta"]["judge"] == "agy:gemini-4-neon-xhigh"
+    assert out["meta"]["judge"] == "agy:gemini-4-neon-medium"
     assert out["meta"]["prompt_version"] == DEFAULT_PROMPT_VERSION == "0.3.0"
     assert [f["category"] for f in out["findings"]] == ["L3", "C1", "C1"]
     assert all(TEXT[f["start"]:f["end"]] == f["quote"] for f in out["findings"])
     args = json.loads(fake_agy.read_text(encoding="utf-8"))
-    assert args[:3] == ["--model", "gemini-4-neon-xhigh", "-p"]
+    assert args[:3] == ["--model", "gemini-4-neon-medium", "-p"]
     prompt = args[3]
     assert "書き言葉（小説・報告書など）として定着した表現か" in prompt  # 0.2.0 で足した段落
     assert "方言・話し言葉・キャラクターの口癖" in prompt  # 0.3.0 で足した段落

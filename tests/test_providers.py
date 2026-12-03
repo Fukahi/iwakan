@@ -136,11 +136,11 @@ def test_make_provider_env_detection(monkeypatch):
     assert isinstance(make_provider(), OpenAICompatProvider)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
     assert isinstance(make_provider(), AnthropicProvider)
-    # 標準の判定役は Gemini (思考レベル xhigh)。キーがあればほかより優先する
+    # 標準の判定役は Gemini (思考レベル medium)。キーがあればほかより優先する
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     p = make_provider()
     assert isinstance(p, GeminiProvider)
-    assert (p.model, p.thinking_level, p.label) == ("gemini-4-neon", "xhigh", "gemini:gemini-4-neon-xhigh")
+    assert (p.model, p.thinking_level, p.label) == ("gemini-4-neon", "medium", "gemini:gemini-4-neon-medium")
     p = make_provider("llama3", base_url="http://localhost:11434/v1")
     assert isinstance(p, OpenAICompatProvider) and p.base_url == "http://localhost:11434/v1"
     assert isinstance(make_provider("mock"), MockProvider)

@@ -47,6 +47,8 @@ class MockProvider(Provider):
         self.model = model
         self.responses = list(responses) if responses else None  # テストで返す値を固定するとき
         self.calls: list[tuple[Messages, dict]] = []
+        if self.responses is not None:
+            self.max_concurrency = 1  # 返す値が呼ぶ順で決まるので、並列に呼ばない
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         self.calls.append((messages, schema))

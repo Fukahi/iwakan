@@ -4,7 +4,7 @@
 金額は単価がないと出せない。単価 (USD / 100万トークン) は --price-in / --price-out か、
 環境変数 IWAKAN_PRICE_IN / IWAKAN_PRICE_OUT で渡す。iwakan は単価表を持たない。
 キャッシュ済みの呼び出しも数えるので、見積もりは上限側に寄る。
-思考レベル付きのモデル (例: gemini-4-neon-xhigh) は、出力に思考トークンの目安を足す。
+思考レベル付きのモデル (例: gemini-4-neon-medium) は、出力に思考トークンの目安を足す。
 思考トークンの量は文や設定で大きく変わり、公開された基準もないため、THINKING_TOKENS は粗い目安。
 """
 from __future__ import annotations

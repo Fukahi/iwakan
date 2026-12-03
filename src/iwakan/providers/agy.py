@@ -15,7 +15,7 @@ import subprocess
 
 from .base import Messages, Provider, ProviderError
 
-DEFAULT_AGY_MODEL = "gemini-4-neon-xhigh"
+DEFAULT_AGY_MODEL = "gemini-4-neon-medium"
 _LABEL = {"system": "指示", "user": "入力", "assistant": "回答例"}
 
 

@@ -359,8 +359,8 @@ def test_concurrent_same_text_is_sent_once(tmp_path):
     assert len(rs) == 4 and prov.n == 1
 
 
-def test_estimate_adds_thinking_tokens_for_default_xhigh():
-    assert thinking_tokens_for([None]) == thinking_tokens_for(["agy:gemini-4-neon-xhigh"]) > 0
+def test_estimate_adds_thinking_tokens_for_default_medium():
+    assert thinking_tokens_for([None]) == thinking_tokens_for(["agy:gemini-4-neon-medium"]) > 0
     assert thinking_tokens_for(["openai:gpt-4.1-mini"]) == 0
     base = estimate(["出し直しました。"])
     think = estimate(["出し直しました。"], thinking_tokens=thinking_tokens_for([None]))

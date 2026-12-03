@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -18,6 +18,7 @@ from .schema import CompareResult, Finding, Result
 from .taxonomy import Taxonomy, load_taxonomy
 
 LENGTH_RATIO_WARN = 1.5
+DEFAULT_MAX_CONCURRENCY = 4
 
 
 class JudgeError(Exception):
@@ -99,6 +100,7 @@ class Judge:
         prompt_version: str = DEFAULT_PROMPT_VERSION,
         cache: bool | Cache | NullCache = True,
         max_chars: int = DEFAULT_MAX_CHARS,
+        max_concurrency: int = DEFAULT_MAX_CONCURRENCY,
     ):
         self.provider = provider or make_provider(model, base_url=base_url, api_key=api_key, api_key_env=api_key_env)
         self.taxonomy = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
@@ -113,6 +115,13 @@ class Judge:
         # 同じキーの呼び出しが並列で重なったとき、1回だけ送る (singleflight)
         self._inflight: dict[str, threading.Lock] = {}
         self._inflight_guard = threading.Lock()
+        # このジャッジからプロバイダへ同時に送る数の上限。チャンクの並列化とバッチの並列化が重なっても、これを超えない
+        limit = max(1, int(max_concurrency))
+        cap = getattr(self.provider, "max_concurrency", None)
+        if cap:
+            limit = min(limit, max(1, int(cap)))
+        self.max_concurrency = limit
+        self._slots = threading.BoundedSemaphore(limit)
 
     @property
     def label(self) -> str:
@@ -145,7 +154,8 @@ class Judge:
                 if hit is not None and valid(hit):
                     return hit, True
                 try:
-                    out = self.provider.complete(messages, schema, schema_name=schema_name)
+                    with self._slots:
+                        out = self.provider.complete(messages, schema, schema_name=schema_name)
                 except ProviderError as e:
                     raise JudgeError(str(e)) from e
                 except OSError as e:  # 想定外の入出力エラーも、その文だけのエラーにする
@@ -187,17 +197,22 @@ class Judge:
         dropped = 0
         all_cached = True
         chunks = split(text, self.max_chars)
-        for ch in chunks:
+
+        def ask(ch):
             messages, schema = build_messages(
                 self.taxonomy, active, ch.text, context, prev_paragraph=ch.prev_paragraph, version=self.prompt_version
             )
-            raw, cached = self._call(
+            return self._call(
                 messages,
                 schema,
                 {"kind": "check", "text": ch.text, "prev": ch.prev_paragraph, "context": context, "categories": fp},
                 "report_findings",
                 valid=_has_findings,
             )
+
+        # 呼び出しはチャンクごとに並列で送り、引用の位置特定は本文の順に1つずつ行う (結果は直列と同じになる)
+        answers = _map_ordered(ask, chunks, self.max_concurrency)
+        for ch, (raw, cached) in zip(chunks, answers):
             all_cached = all_cached and cached
             for it in _clean(raw, allowed):
                 cat_used = used.setdefault(it["category"], set())
@@ -272,6 +287,21 @@ class Judge:
                 meta[k] = p[k]
             else:
                 meta.pop(k, None)
+
+
+def _map_ordered(fn, items, workers: int) -> list:
+    """items に fn を並列で当て、items と同じ順の結果を返す。
+
+    すべての呼び出しが終わるのを待ってから、items の順で最初の例外を送出する
+    (成功した分はキャッシュに入るので、再実行したときに送り直さない)。
+    """
+    items = list(items)
+    if workers <= 1 or len(items) <= 1:
+        return [fn(it) for it in items]
+    with ThreadPoolExecutor(max_workers=min(workers, len(items))) as ex:
+        futures = [ex.submit(fn, it) for it in items]
+        wait(futures)
+    return [f.result() for f in futures]
 
 
 def _unescape_quote(q: str) -> str:

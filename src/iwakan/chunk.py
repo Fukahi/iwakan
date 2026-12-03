@@ -2,7 +2,8 @@
 
 段落の境界で約2,000字ごとに分け、直前の段落を文脈として添える。
 1段落が上限を超えるときは、文末 (。！？!? と、その後ろの閉じかっこ「」』）など」、または改行) で分ける。
-上限を少し超えるだけの本文が「2,000字 + 数十字」に割れないよう、分割数を決めてから、なるべく均等に分ける。
+分割数は境界で切れる範囲で最小にし、そのうえで長さがなるべく均等になるように分ける
+(上限を少し超えるだけの本文が「2,000字 + 数十字」に割れない)。
 """
 from __future__ import annotations
 
@@ -78,30 +79,45 @@ def _trim_to_sentence(prev: str, limit: int) -> str | None:
     return tail.strip() or None
 
 
-def split(text: str, max_chars: int = DEFAULT_MAX_CHARS) -> list[Chunk]:
-    """本文を Chunk の列に分ける。すべての Chunk をつなぐと本文に戻る。"""
-    if len(text) <= max_chars:
-        return [Chunk(0, text, None)]
-    # 分割数を決めて、1つあたりの目安をなるべく均等にする (上限は超えない)
-    n_parts = -(-len(text) // max_chars)
-    target = -(-len(text) // n_parts)
-
-    paras = _spans(text, _PARA_RE)
-    # 上限を超える段落は文で分ける
-    units: list[tuple[int, int, int]] = []  # (start, end, 段落番号)
-    for pi, (s, e) in enumerate(paras):
-        if e - s > max_chars:
-            units.extend((a, b, pi) for a, b in _split_long(s, e, text, max_chars, target))
-        else:
-            units.append((s, e, pi))
-
-    groups: list[tuple[int, int, int]] = []  # (start, end, 先頭の段落番号)
+def _group(units: list[tuple[int, int, int]], limit: int) -> list[tuple[int, int, int]]:
+    """unit を先頭から順に、limit 字を超えない範囲で1つにまとめる。返り値は (start, end, 先頭の段落番号)。"""
+    groups: list[tuple[int, int, int]] = []
     for s, e, pi in units:
-        if groups and e - groups[-1][0] <= target:
+        if groups and e - groups[-1][0] <= limit:
             gs, _, gpi = groups[-1]
             groups[-1] = (gs, e, gpi)
         else:
             groups.append((s, e, pi))
+    return groups
+
+
+def split(text: str, max_chars: int = DEFAULT_MAX_CHARS) -> list[Chunk]:
+    """本文を Chunk の列に分ける。すべての Chunk をつなぐと本文に戻る。
+
+    分割数は、段落と文の境界で切れる範囲での最小にする。そのうえで、その分割数になる
+    いちばん小さい上限で分け直し、長さをなるべく均等にする (上限の字数は超えない)。
+    """
+    if len(text) <= max_chars:
+        return [Chunk(0, text, None)]
+    paras = _spans(text, _PARA_RE)
+    # 上限を超える段落は文に分ける (文末のない長い文は機械的に切る)
+    units: list[tuple[int, int, int]] = []  # (start, end, 段落番号)
+    for pi, (s, e) in enumerate(paras):
+        if e - s > max_chars:
+            units.extend((a, b, pi) for a, b in _split_long(s, e, text, max_chars, 1))
+        else:
+            units.append((s, e, pi))
+
+    # 貪欲にまとめた個数は上限に対して単調に減るので、最小の個数になる最小の上限を二分探索で求める
+    k_min = len(_group(units, max_chars))
+    lo, hi = max(e - s for s, e, _ in units), max_chars
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if len(_group(units, mid)) <= k_min:
+            hi = mid
+        else:
+            lo = mid + 1
+    groups = _group(units, lo)
 
     chunks: list[Chunk] = []
     for gs, ge, gpi in groups:

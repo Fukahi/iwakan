@@ -3,7 +3,7 @@
 構造化出力には responseMimeType と responseSchema を使う。
 seed を受け付けないときは外して送り直す。
 
-思考レベルはモデル名の末尾で指定する (例: gemini-4-neon-xhigh → モデル gemini-4-neon、thinkingLevel "xhigh")。
+思考レベルはモデル名の末尾で指定する (例: gemini-4-neon-medium → モデル gemini-4-neon、thinkingLevel "medium")。
 思考レベルを指定したときは temperature と seed を送らない (Gemini 4 系は思考レベルで制御するため)。
 """
 from __future__ import annotations
@@ -16,6 +16,8 @@ from .base import Messages, Provider, ProviderError, strip_unsupported_for_gemin
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 THINKING_LEVELS = ("minimal", "low", "medium", "high", "xhigh")
+DEFAULT_TIMEOUT = 120.0
+THINKING_TIMEOUT = 300.0
 _LEVEL_RE = re.compile(r"^(gemini-.+?)-(" + "|".join(THINKING_LEVELS) + r")$")
 
 
@@ -28,9 +30,12 @@ def split_thinking_level(model: str) -> tuple[str, str | None]:
 class GeminiProvider(Provider):
     name = "gemini"
 
-    def __init__(self, model: str, *, api_key: str | None = None, seed: int = 0, timeout: float = 120.0,
+    def __init__(self, model: str, *, api_key: str | None = None, seed: int = 0, timeout: float | None = None,
                  api_base: str | None = None):
         self.model, self.thinking_level = split_thinking_level(model)
+        # 思考中は応答が1バイトも返らないので、思考レベルを指定したときは待ち時間を長くする
+        if timeout is None:
+            timeout = THINKING_TIMEOUT if self.thinking_level else DEFAULT_TIMEOUT
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not self.api_key:
             raise ProviderError("GEMINI_API_KEY が設定されていません")

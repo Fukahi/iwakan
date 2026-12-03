@@ -14,6 +14,8 @@ RETRY_JSON_MESSAGE = "直前の返答は JSON として読めませんでした�
 class Provider:
     name: str = "base"
     model: str = ""
+    # 同時に呼べる数の上限 (None なら制限なし)。呼ぶ順に結果が決まるアダプターは 1 にする
+    max_concurrency: int | None = None
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         raise NotImplementedError

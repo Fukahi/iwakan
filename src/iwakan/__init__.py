@@ -29,8 +29,12 @@ def make_judge(
     prompt_version: str | None = None,
     max_chars: int | None = None,
     api_key_env: str | None = None,
+    concurrency: int | None = None,
 ):
-    """model か judges (複数) から、Judge か Panel を作る。"""
+    """model か judges (複数) から、Judge か Panel を作る。
+
+    concurrency は、1つのジャッジがプロバイダへ同時に送る数の上限 (長文のチャンクとバッチの行を合わせた数。既定 4)。
+    """
     tax = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
     shared_cache = Cache() if cache else NullCache()
     opts: dict = {}
@@ -40,6 +44,8 @@ def make_judge(
         opts["max_chars"] = max_chars
     if api_key_env:
         opts["api_key_env"] = api_key_env
+    if concurrency:
+        opts["max_concurrency"] = concurrency
     if judges:
         return Panel(
             [Judge(m, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts) for m in judges], min_votes=min_votes
@@ -79,8 +85,14 @@ def check_many(
     judge=None,
     **kw,
 ) -> list[Result]:
-    """複数の文を並列に診断する。結果は入力と同じ順。"""
-    j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
+    """複数の文を並列に診断する。結果は入力と同じ順。
+
+    judge を渡したときは、プロバイダへの同時呼び出しはその judge の上限 (既定 4) までになる。
+    """
+    j = judge or make_judge(
+        model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes,
+        concurrency=concurrency,
+    )
     contexts = list(contexts) if contexts is not None else [None] * len(texts)
     if len(contexts) != len(texts):
         raise ValueError("texts と contexts の長さが違います")

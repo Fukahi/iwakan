@@ -38,14 +38,14 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 ## 判定役
 
-`--model` を省くと、Gemini の gemini-4-neon を思考レベル xhigh で使います (表記は `gemini-4-neon-xhigh`)。
+`--model` を省くと、Gemini の gemini-4-neon を思考レベル medium で使います (表記は `gemini-4-neon-medium`)。思考レベルを上げたいときは `--model gemini-4-neon-high` のように末尾で指定します。
 
 使える接続先は次のとおりです。`--model` で選ぶか、省いたときは上から順に見つかったものを使います。
 
-1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。
+1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。Gemini API の公式ドキュメントで確認できる思考レベルは low / medium / high です。
 2. **Anthropic API**: `ANTHROPIC_API_KEY`。
 3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。
-4. **Antigravity CLI (agy)** (任意): 手元に Antigravity CLI の `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-xhigh` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
+4. **Antigravity CLI (agy)** (任意): 手元に Antigravity CLI の `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-medium` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
 
 Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。
 
@@ -143,7 +143,7 @@ CLI で動くモデルに回答させるには `scripts/replay_with_command.py <
 - 温度0。seed を指定できる API では固定します。Gemini の思考レベルを指定したときは、temperature と seed を送らず思考レベルで制御します。
 - 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと Antigravity CLI では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示と分類表にプロンプトキャッシュの印を付けます。
 - 通信の失敗や壊れた応答は、その文だけのエラーになります (バッチ全体は止まりません)。
-- 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、なるべく均等に分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。
+- 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、分割数がなるべく少なく、長さがなるべく均等になるように分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。分けた部分は並列に送ります。1つのジャッジがプロバイダへ同時に送る数は、バッチの行と分けた部分を合わせて `--concurrency` (既定 4) までです。
 - キャッシュのキーは「送ったメッセージとスキーマ・本文・context・分類表・プロンプトのバージョン・モデル・パラメータ」のハッシュです。同じ文を並列で同時に診断しても、送るのは1回です。
 - 比較は A・B を単独で診断した密度が主な結果です (`density_winner`)。あわせて A→B、B→A の2通りの順で尋ね、答えが一致したときだけ勝ちとします (`winner`)。4回の呼び出しは並列です。長さの比が1.5を超えたとき、密度と並べた答えが食い違ったときは警告します。
 - 分類表は `src/iwakan/resources/taxonomy.yaml`、プロンプトは `src/iwakan/resources/prompts/<バージョン>/` にあります。分類表を複製して `--taxonomy` で渡せば、項目の追加・無効化 (`enabled: false`) ができます。
