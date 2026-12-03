@@ -1,98 +1,101 @@
 # iwakan (仮称)
 
-AIが書いた日本語を渡すと、不自然な箇所を文字位置で示し、分類・理由・修正例を返す CLI 兼 Python ライブラリです。
-総合点ではなく「どこが・なぜ不自然か」を返します。分類は14項目です (`iwakan taxonomy`)。
+AIが書いた日本語を渡すと、不自然な箇所を文字位置で特定し、分類（14項目）・理由・修正例を返す CLI 兼 Python ライブラリです。
+総合点ではなく「どこが・なぜ不自然か」を具体的に返します。
 
-状態: v0.1 の開発中です。
+> 状態: v0.1 開発中
 
-## 使い方
+## クイックスタート
 
 ```bash
 pip install -e .
-export GEMINI_API_KEY=...   # 標準の判定役 (Gemini)。ANTHROPIC_API_KEY / OPENAI_API_KEY でも動きます
+export GEMINI_API_KEY=...  # 標準の判定役 (Gemini)。ANTHROPIC_API_KEY / OPENAI_API_KEY でも動作します
 
+# テキストやファイルを診断
 iwakan check "指摘を直して、dev に出し直しました。"
 iwakan check reply.txt --context "恋人どうしの会話。話し手は気が強く、ため口"
 cat reply.txt | iwakan check - --json
+
+# JSONL を並列で一括診断
 iwakan check outputs.jsonl --field text --context-field scene --out report.jsonl --concurrency 8
+
+# 2つの文章を比較
 iwakan compare a.txt b.txt --context "エンジニア向けの開発報告"
+
+# 実行前の費用を見積もる
 iwakan estimate outputs.jsonl --price-in 3 --price-out 15
+
+# 診断結果からシステムプロンプト用の書き方ルールを生成
 iwakan rules report.jsonl results/ --min-count 3 > writing-rules.md
+
+# 分類一覧を表示
 iwakan taxonomy
 ```
 
-APIキーなしで処理の流れだけを確かめるには `--model mock` を使います (決まった言い回しを拾うだけのモックで、診断能力はありません)。
+APIキーなしで処理の流れだけ確認したい場合は `--model mock` を使います（固定フレーズを拾うモックで、診断能力はありません）。
+
+### 主なオプション (iwakan check)
 
 | オプション | 役割 |
 | --- | --- |
-| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>` (Antigravity CLI)、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>`。`--base-url` の接続先には `OPENAI_API_KEY` を送らず、`IWAKAN_API_KEY` (`--api-key-env` で変更可) を送る |
-| `--judges a,b,c` | 複数ジャッジの多数決。過半数が指摘した箇所だけを残す (`--min-votes` で変更)。`agy:`・`gemini:`・`anthropic:` と明示した指定には `--base-url` を使わないので、ローカルモデルと混ぜられる |
-| `--only L1,R1` / `--skip D4` / `--use tech` | 分類の絞り込み。`--use` は用途 (同梱の分類表では chat / fiction / tech。`--taxonomy` の分類表の用途も使える) の既定で分類を無効にする |
-| `--context` | 場面や人物設定。R1 と C1 は context がないと判定しない |
-| `--fail-on 2` | 重さ2以上の指摘があれば終了コード1。JSONL で判定できなかった行が1件でもあれば、指摘の有無にかかわらず終了コード2。CI 用 |
-| `--text` | 入力をファイル名として扱わず、文字列そのものとして診断する |
-| `--prompt-version` / `--max-chars` | プロンプトのバージョン (既定 0.3.0) と、長文を分けるときの上限の字数 (既定 2000) |
-| `--max-cost 1.00` | 見積もりが上限 (USD) を超えたら実行しない。単価は `--price-in` / `--price-out` (USD / 100万トークン) で渡す |
-| `--source-model` | 診断対象の生成元。ジャッジと同じ系列なら警告する |
-| `--no-cache` | キャッシュ (`~/.cache/iwakan/`) を使わない |
+| `--model` / `--base-url` | 判定役の指定。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>`、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>` |
+| `--api-key-env` | `--base-url` 指定時に使うAPIキーの環境変数名（既定: `IWAKAN_API_KEY`） |
+| `--judges a,b,c` | 複数ジャッジの多数決。過半数が指摘した箇所のみ採用（`--min-votes` で閾値を変更可）。`agy:`・`gemini:`・`anthropic:` と明示した指定には `--base-url` を適用しないため、ローカルモデルと混在可能 |
+| `--only` / `--skip` / `--use` | 分類の絞り込み（例: `--only L1,R1`、`--skip D4`、`--use tech`）。同梱分類表の用途は chat / fiction / tech |
+| `--taxonomy` | カスタム分類表 YAML のパス（項目の追加や `enabled: false` による無効化が可能） |
+| `--context` | 場面や人物設定。R1 と C1 は context があるときのみ判定 |
+| `--fail-on 2` | CI 用。重さ2以上の指摘があれば終了コード 1、JSONL に判定失敗行があれば終了コード 2 |
+| `--text` | 引数をファイルパスではなくテキストそのものとして扱う |
+| `--prompt-version` / `--max-chars` | プロンプトのバージョン（既定: 0.3.0）と長文分割の上限字数（既定: 2000） |
+| `--max-cost 1.00` | 見積もりが上限 (USD) を超える場合は実行を中止（`--price-in` / `--price-out` と併用） |
+| `--source-model` | 診断対象テキストの生成元モデル。判定役と同系列なら警告を表示 |
+| `--no-cache` | キャッシュ（`~/.cache/iwakan/`）を使わずに実行 |
 
-## 判定役
+## 判定役 (モデルと接続先)
 
-`--model` を省くと、Gemini の gemini-4-neon を思考レベル medium で使います (表記は `gemini-4-neon-medium`)。思考レベルは `--model gemini-4-neon-high` のように末尾で指定します。
+`--model` を省略すると、既定の判定役 `gemini-4-neon-medium`（思考レベル medium）を使います。思考レベルはモデル名末尾の `-minimal` / `-low` / `-medium` / `-high` / `-xhigh` で指定できます（公式ドキュメントで確認できる値は low / medium / high）。
 
-使える接続先は次のとおりです。`--model` で選ぶか、省いたときは上から順に見つかったものを使います。
+対応している接続先は以下のとおりです。省略時は設定済みの環境から自動選択されます（`agy` コマンドが利用可能な場合は Gemini API より優先されます）。
 
-1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`)。
-2. **Anthropic API**: `ANTHROPIC_API_KEY`。
-3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`。ローカルモデルや互換サービスは `--base-url` で指定します (キーの渡し方は上の表)。
-4. **Antigravity CLI (agy)** (任意): 手元に `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-medium` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。
+- **Gemini API（標準）**: `GEMINI_API_KEY` または `GOOGLE_API_KEY`。思考レベルは `thinkingConfig.thinkingLevel` として送信されます。
+- **Anthropic API**: `ANTHROPIC_API_KEY`。プロンプトキャッシュに対応しています。
+- **OpenAI API / OpenAI 互換サーバー**: OpenAI 本体と `OPENAI_BASE_URL` の接続先は `OPENAI_API_KEY`、`--base-url` で指定した互換サーバーは `IWAKAN_API_KEY` を使います。思考レベルは `reasoning_effort` として送信されます。
+- **Antigravity CLI (agy)**: 手元に `agy` があれば APIキーなしで `--model agy:gemini-4-neon-medium` のように利用できます（実行パスは `IWAKAN_AGY_COMMAND` で変更可）。
 
-Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。思考レベルの送り方や出力の上限などの細かい動きは [docs/architecture.md](docs/architecture.md)、プロンプトの版ごとの変更と既知の誤検出は [CHANGELOG.md](CHANGELOG.md) にあります。
+> Anthropic や OpenAI は標準の判定役と指摘傾向が異なるため、比較用として扱ってください。
 
-## 費用の目安 (Gemini API)
+プロンプトの版ごとの変更と既知の誤検出は [CHANGELOG.md](CHANGELOG.md) にあります。
 
-本文は既定で2,000字ごとに分けて判定します。呼び出し1回ごとに指示と分類表と例 (約4,000トークン) が乗るため、費用はおおむね2,000字ごとに増えます。長い文書は `--max-chars` を大きくすると呼び出しが減って安くなりますが、見落としが増えるかは確かめていません。
+## 費用の目安
 
-Gemini API で1文書を診断したときの実測です (`--max-chars 7000`)。括弧の中はモデルを呼んだ回数です。
+既定では本文を2,000字ごとに分割して判定します。呼び出し1回ごとに指示・分類表・例（約4,000トークン）が入力に乗るため、`--max-chars` を大きくすると呼び出し回数が減りコストが下がります（見落としが増えるかは確かめていません）。
 
-| 文書 | gemini-3.8-flash | gemini-4-neon |
+Gemini API（OpenAI 互換エンドポイント、`--max-chars 7000`、キャッシュなし、2026-12-04 実測）での1文書あたりの目安です。括弧内は API 呼び出し回数です。
+
+| 文書長 | gemini-3.8-flash | gemini-4-neon |
 | --- | ---: | ---: |
 | 1,043字 | $0.0077 (1回) | $0.1402 (2回) |
 | 5,060字 | $0.0065 (1回) | $0.0797 (1回) |
 | 20,085字 | $0.0205 (4回) | $0.4020 (6回) |
 
-測定の条件、計算のしかた、単価は [docs/cost.md](docs/cost.md) にあります。実行前の概算は `iwakan estimate` で出せます (単価は `--price-in` / `--price-out` で渡します)。
+gemini-4-neon の回数には、出力の上限で応答が空になって送り直した分を含みます。測定条件・計算式・単価は [docs/cost.md](docs/cost.md) にあります。
 
-## 簡易版 (チャットの AI だけで使う)
+実行前の概算は `iwakan estimate` で確認できます（単価は USD / 100万トークンで指定）。
 
-CLI を入れずに、チャットの AI に同じ基準で診断させる版です。短い文章の推敲向けの簡易版で、CLI と同じ結果になるとは限りません。
-
-- **スキル** (`lite/skill/iwakan-lite/`): Claude Code や Codex など、SKILL.md 形式のスキルに対応したツール向けです。フォルダごとスキルの置き場所にコピーします (Claude Code なら `~/.claude/skills/` かプロジェクトの `.claude/skills/`)。AI 自身が `criteria.md` の基準で判定し、`verify_quotes.py` で引用が本文にあるかを確かめます。本文は会話の外へ送りません。iwakan CLI で診断してほしいと頼んだときだけ、AI が本文の送り先 (判定役) を示して選ばせ、選んだ送り先を `--model` で指定して CLI を使います。
-- **貼り付け用のプロンプト** (`lite/prompt.md`): ChatGPT の GPTs やプロジェクトの指示、claude.ai のプロジェクトの指示などに、中身をそのまま貼ります。
-
-CLI と比べて、次の点が弱くなります。
-
-- 引用が本文にあるかを機械で確かめられないことがあり (貼り付け版)、言い換えた引用や本文にない指摘が混ざることがあります。
-- 長文を分けずに読むので、後半の見落としが増えます。
-- その会話の AI が書いた文章を同じ AI が判定すると、自分の癖に甘くなりがちです。
-- 複数モデルの多数決やキャッシュがないので、同じ文章でも結果がぶれます。
-
-長文、大量の文章の一括診断、CI、安定した結果が要る用途には CLI を使ってください。
+```bash
+iwakan estimate outputs.jsonl --price-in 3 --price-out 15
+```
 
 ## 書き方ルールを作る (iwakan rules)
 
-AIが書いた文をまとめて `iwakan check` にかけ、その結果を集計して、CLAUDE.md などのシステムプロンプトに貼れる書き方ルールを作ります。LLM は呼びません。
+`iwakan check` の結果（.json / .jsonl、ディレクトリ指定可）を集計し、CLAUDE.md やシステムプロンプトにそのまま貼れる書き方ルールを出力します。LLM は呼び出しません。
 
 ```bash
 iwakan check outputs.jsonl --out report.jsonl
 iwakan rules report.jsonl --min-count 3 --top 8 > writing-rules.md
 ```
 
-- 入力: check の結果 (`--json` の .json、`--out` の .jsonl)。複数ファイルやディレクトリも渡せます。エラー行は飛ばして件数だけ表示します。
-- 分類ごとに、ルールの文1行と、実際の指摘から作った例 (引用 → 修正例) を件数の多い順に出します。ルールの文は分類表の `rule` から作ります。
-- 例は、修正例のある指摘のうち、よく出た言い回しを優先して選びます (空白と全角・半角の違いは同じ言い回しとして数えます)。片方がもう片方を含む引用 (「ことができます」と「確認することができます」など) は、ほかに例がないときだけ使います。
-
-出力の例:
+出力例:
 
 ```markdown
 ## 日本語の書き方
@@ -102,49 +105,71 @@ iwakan rules report.jsonl --min-count 3 --top 8 > writing-rules.md
   - 「重なっていた」→ 「重複していた」
 ```
 
+修正例がある指摘から頻出の言い回しを優先抽出します（空白・全角半角の違いは正規化して集計し、ほかの例を含む引用・ほかの例に含まれる引用は優先度を下げます）。
+
 | オプション | 役割 |
 | --- | --- |
-| `--min-count 3` | 件数がこれより少ない分類はルールにしない |
-| `--top 8` | 件数の多い順に、この数の分類だけ出す |
-| `--examples 3` | 分類ごとの例の数 |
-| `--min-confidence 0.6` / `--min-severity 2` | 確信度や重さが低い指摘は数えない |
-| `--format json` | 件数、重さと確信度の平均、よく出た言い回しも含めて JSON で出す |
-| `--title` / `--out` | Markdown の見出し、出力先のファイル |
+| `--min-count 3` | 指定件数未満の分類を除外 |
+| `--top 8` | 件数の多い順に上位 N 分類のみ出力 |
+| `--examples 3` | 分類ごとの例示数 |
+| `--min-confidence 0.6` / `--min-severity 2` | 確信度・重さの下限フィルタ |
+| `--format json` | 件数・重さ/確信度の平均・頻出表現を JSON 出力 |
+| `--title` / `--out` | Markdown の見出し文字列 / 出力先ファイル |
+
+## 簡易版 (チャット AI だけで使う)
+
+CLI を入れずに、チャットの AI に同じ判定基準を使わせる簡易版を同梱しています。短文の推敲向けです。
+
+- **スキル** (`lite/skill/iwakan-lite/`): Claude Code や Codex など SKILL.md 対応ツール向け。`~/.claude/skills/` や `.claude/skills/` にコピーして使います。`verify_quotes.py` で引用が本文に存在するかをローカル検証します。
+- **貼り付け用プロンプト** (`lite/prompt.md`): ChatGPT の GPTs / プロジェクトや claude.ai のプロジェクト指示に貼り付けて使います。
+
+長文の分割診断・一括バッチ・多数決・キャッシュ・CI 連携が必要な場合は CLI を使ってください（同じ会話の AI に自作テキストを判定させると評価が甘くなる点にも注意が必要です）。
 
 ## Python API
 
 ```python
 import iwakan
 
-r = iwakan.check("あなたの帰りが遅かったため、私は少し心配していました。", context="恋人どうしの会話。ため口")
+# 単文診断
+r = iwakan.check(
+    "あなたの帰りが遅かったため、私は少し心配していました。",
+    context="恋人どうしの会話。ため口",
+)
 for f in r.findings:
     print(f.start, f.end, f.category, f.severity, f.reason, f.suggestion)
 print(r.to_json(indent=2))
 
+# バッチ診断
 results = iwakan.check_many(texts, contexts=scenes, concurrency=8)
+
+# 比較
 c = iwakan.compare(text_a, text_b, context="エンジニア向けの開発報告")
 print(c.density_winner, c.density_a, c.density_b, c.winner)
 
+# カスタムジャッジ
 judge = iwakan.Judge(model="<モデル名>", base_url="http://localhost:8000/v1")
 r = judge.check(text)
 ```
 
-## APIを使わずにジャッジ役を立てる (リプレイ)
+## API を使わずに判定する (リプレイ)
 
-`--model replay:<フォルダ>` を使うと、人や別のエージェントがジャッジ役をできます。手順は [docs/replay.md](docs/replay.md) にあります。
+`--model replay:<フォルダ>` を使うと、人や別エージェントを判定役として差し込めます。
 
-## 出力
+1. 初回実行で `<フォルダ>/<キー>.prompt.json` を書き出して停止します。
+2. スキーマに沿った回答 JSON を `<キー>.response.json` として配置します。
+3. 同じコマンドを再実行すると結果を読み込みます（長文分割がある場合は 2〜3 を繰り返します）。
 
-`start` / `end` は Unicode コードポイント単位の半開区間で、`text[start:end] == quote` です。位置はジャッジに数えさせず、引用から文字列一致で求めます。本文に見つからない引用は捨てて `dropped_findings` に数えます。
-`density_per_1k` は「重さで重み付けした指摘数 ÷ 文字数 × 1000」です。
+外部 CLI コマンドで回答を自動化したい場合は `scripts/replay_with_command.py <フォルダ> --cmd "<コマンド>"` を使えます。詳しくは [docs/replay.md](docs/replay.md) にあります。
 
-## 分類表を変える
+## 出力仕様と設計のポイント
 
-分類表 (`src/iwakan/resources/taxonomy.yaml`) を複製して `--taxonomy` で渡せば、項目の追加・無効化 (`enabled: false`) ができます。各分類の説明は [docs/taxonomy.md](docs/taxonomy.md) にあります。
+- **正確な文字位置**: `start` / `end` は Unicode コードポイント単位の半開区間（`text[start:end] == quote`）です。LLM に位置を数えさせず、原文の引用をライブラリ側で照合して位置を求めます（照合不能な指摘は除外し `dropped_findings` に計上）。
+- **密度スコア**: `density_per_1k` は「重さで重み付けした指摘数 ÷ 文字数 × 1000」です。
+- **安定した推論とリトライ**: 構造化出力（JSON スキーマ）と温度 0（思考レベル指定時は思考レベルで制御）を使用します。レート制限 (429) 時の待機再試行、出力上限到達時の上限引き上げ再試行、バッチ実行時の行単位エラー隔離に対応しています。
+- **分割並列とキャッシュ**: 長文は段落境界（文末の閉じかっこ内側を避けて）均等に分割し、直前の段落を文脈として添えて `--concurrency`（既定 4）並列で処理します。キャッシュは入力・設定・モデル等のハッシュで管理し、同一文の同時リクエストも重複排除します。
+- **バイアスを抑えた比較**: `compare` は A/B 単独診断の密度 (`density_winner`) を主指標としつつ、A→B・B→A の両順序で比較して一致した場合のみ `winner` を決定します。
 
-## 仕組み
-
-温度0と構造化出力で結果を安定させ、長文は段落の境界で分けて並列に送り、同じ文の結果はキャッシュします。詳しくは [docs/architecture.md](docs/architecture.md) にあります。
+内部の仕組みの詳細は [docs/architecture.md](docs/architecture.md) にあります。
 
 ## 開発
 
@@ -153,7 +178,12 @@ pip install -e ".[dev]"
 pytest
 ```
 
-簡易版の判定基準 (`lite/`) は、CLI の既定のプロンプトと分類表から `python scripts/build_lite.py` で作ります。プロンプトか分類表を変えたら実行してください (テストが食い違いを検出します)。
+- 分類表は `src/iwakan/resources/taxonomy.yaml`、プロンプトは `src/iwakan/resources/prompts/<バージョン>/` にあります。
+- プロンプトまたは分類表を変更した際は、簡易版の同期のため以下を実行してください（不一致があるとテストが失敗します）。
+
+```bash
+python scripts/build_lite.py
+```
 
 ## ライセンス
 
