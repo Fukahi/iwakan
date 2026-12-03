@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import http.client
+import io
 import json
+import os
 import random
 import re
+import ssl
 import threading
 import time
 import urllib.error
@@ -35,6 +38,102 @@ def _wait_for_host(host: str) -> None:
 def _hold_host(host: str, seconds: float) -> None:
     with _host_wait_lock:
         _host_wait[host] = max(_host_wait.get(host, 0.0), time.monotonic() + seconds)
+
+
+# ---------- 接続の再利用 (Keep-Alive) ----------
+# ホストごとに、使い終わった接続を POOL_MAX 本まで取っておき、次の呼び出しで使い回す (TLS の握手を省く)。
+# プロキシを通す接続先は、従来どおり urllib.request.urlopen で送る。IWAKAN_KEEP_ALIVE=0 で使わない
+POOL_MAX = 8
+_pool: dict[tuple[str, str, int], list[http.client.HTTPConnection]] = {}
+_pool_lock = threading.Lock()
+_ssl_context: ssl.SSLContext | None = None
+_STALE = (http.client.RemoteDisconnected, BrokenPipeError, ConnectionResetError, ConnectionAbortedError)
+
+
+def _uses_proxy(parts: urllib.parse.SplitResult) -> bool:
+    proxy = urllib.request.getproxies().get(parts.scheme)
+    return bool(proxy) and not urllib.request.proxy_bypass(parts.hostname or "")
+
+
+def _open(req: urllib.request.Request, timeout: float):
+    """urlopen と同じ約束で送る: 応答本文を read() できるものを返し、400 以上は urllib.error.HTTPError にする。"""
+    parts = urllib.parse.urlsplit(req.full_url)
+    if (
+        parts.scheme not in ("http", "https")
+        or os.environ.get("IWAKAN_KEEP_ALIVE", "1") == "0"
+        or _uses_proxy(parts)
+    ):
+        return urllib.request.urlopen(req, timeout=timeout)
+    return _pooled(parts, req, timeout)
+
+
+def _new_connection(key: tuple[str, str, int], timeout: float) -> http.client.HTTPConnection:
+    global _ssl_context
+    scheme, host, port = key
+    if scheme == "https":
+        if _ssl_context is None:
+            _ssl_context = ssl.create_default_context()
+        return http.client.HTTPSConnection(host, port, timeout=timeout, context=_ssl_context)
+    return http.client.HTTPConnection(host, port, timeout=timeout)
+
+
+def _pooled(parts: urllib.parse.SplitResult, req: urllib.request.Request, timeout: float):
+    key = (parts.scheme, parts.hostname or "", parts.port or (443 if parts.scheme == "https" else 80))
+    path = parts.path or "/"
+    if parts.query:
+        path += "?" + parts.query
+    headers = dict(req.header_items())
+    headers.setdefault("Host", parts.netloc)
+    with _pool_lock:
+        idle = _pool.get(key)
+        conn = idle.pop() if idle else None
+    reused = conn is not None
+    while True:
+        if conn is None:
+            conn = _new_connection(key, timeout)
+        elif conn.sock is not None:
+            conn.sock.settimeout(timeout)
+        try:
+            conn.request("POST", path, body=req.data, headers=headers)
+            resp = conn.getresponse()
+            raw = resp.read()
+        except _STALE:
+            conn.close()
+            if reused:  # 相手が閉じていた古い接続 → 新しい接続で1回だけ送り直す
+                conn, reused = None, False
+                continue
+            raise
+        except OSError as e:
+            conn.close()
+            if isinstance(e, (TimeoutError, ConnectionError)):
+                raise
+            raise urllib.error.URLError(e) from e
+        except http.client.HTTPException:
+            conn.close()
+            raise
+        break
+    if resp.will_close:
+        conn.close()
+    else:
+        with _pool_lock:
+            idle = _pool.setdefault(key, [])
+            if len(idle) < POOL_MAX:
+                idle.append(conn)
+                conn = None
+        if conn is not None:
+            conn.close()
+    if resp.status >= 400:
+        raise urllib.error.HTTPError(req.full_url, resp.status, resp.reason, resp.headers, io.BytesIO(raw))
+    return io.BytesIO(raw)
+
+
+def close_idle() -> None:
+    """取っておいた接続をすべて閉じる。"""
+    with _pool_lock:
+        conns = [c for idle in _pool.values() for c in idle]
+        _pool.clear()
+    for c in conns:
+        c.close()
 
 
 _RETRY_DELAY_RE = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
@@ -105,7 +204,7 @@ def post_json(
         _wait_for_host(host)
         req = urllib.request.Request(url, data=data, headers=hdrs, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _open(req, timeout) as resp:
                 raw = resp.read()
             try:
                 out = json.loads(raw.decode("utf-8"))

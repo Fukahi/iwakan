@@ -28,6 +28,7 @@ iwakan check a.txt --model gemini:gemini-4-neon-medium
 - 費用 = 入力トークン × 入力単価 + 課金対象の出力トークン × 出力単価。キャッシュされた入力は、キャッシュ入力の単価で計算しました。
 - 課金対象の出力トークンは `total_tokens − prompt_tokens` で、思考トークンを含みます。応答の `completion_tokens` は思考トークンを含まないので、そのまま使うと費用が少なく出ます。
 - 呼び出し1回ごとの固定部分 (指示と分類表と例) は約4,000トークンです (`iwakan estimate` の概算)。
+- 結果の `meta.usage` に、実際の入力・キャッシュ済み入力・出力 (思考を含む)・思考のトークン数が入ります。OpenAI 互換の経路で `completion_tokens` が思考を含まない接続先では、`total_tokens − prompt_tokens` を出力として数えます。
 
 ## 単価
 

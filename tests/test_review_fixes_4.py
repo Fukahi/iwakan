@@ -160,7 +160,7 @@ def _run_429(monkeypatch, headers: dict, body: str = "{}") -> list[float]:
         waits.append(round(s, 3))
         clock["t"] += s
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(_http, "_open", urlopen)
     monkeypatch.setattr(_http.time, "sleep", sleep)
     monkeypatch.setattr(_http.time, "monotonic", lambda: clock["t"])
     assert _http.post_json("https://example.invalid/x", {}) == {"ok": True}

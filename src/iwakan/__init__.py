@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Sequence
 
 from .cache import Cache, NullCache
+from .providers import _http
 from .judge import Judge, JudgeError, Panel, compare_with, merge_votes
 from .schema import CompareResult, Finding, Result
 from .taxonomy import Taxonomy, load_taxonomy
@@ -73,6 +74,7 @@ def _release(j) -> None:
     caches = {id(x.cache): x.cache for x in members}
     for c in caches.values():
         c.close()
+    _http.close_idle()  # 取っておいた接続も閉じる
 
 
 def check(

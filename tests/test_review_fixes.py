@@ -80,7 +80,7 @@ def test_post_json_network_error_becomes_provider_error(monkeypatch):
     def boom(*a, **k):
         raise urllib.error.URLError("refused")
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", boom)
+    monkeypatch.setattr(_http, "_open", boom)
     with pytest.raises(ProviderError, match="接続できませんでした"):
         _http.post_json("http://x/v1", {}, retries=0)
 
@@ -89,7 +89,7 @@ def test_post_json_timeout_becomes_provider_error(monkeypatch):
     def boom(*a, **k):
         raise TimeoutError("timed out")
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", boom)
+    monkeypatch.setattr(_http, "_open", boom)
     with pytest.raises(ProviderError):
         _http.post_json("http://x/v1", {}, retries=0)
 
@@ -110,7 +110,7 @@ class _Resp:
 
 @pytest.mark.parametrize("body", [b"<html>proxy error</html>", b"[1, 2]"])
 def test_post_json_non_object_200_becomes_provider_error(monkeypatch, body):
-    monkeypatch.setattr(_http.urllib.request, "urlopen", lambda *a, **k: _Resp(body))
+    monkeypatch.setattr(_http, "_open", lambda *a, **k: _Resp(body))
     with pytest.raises(ProviderError):
         _http.post_json("http://x/v1", {}, retries=0)
 
@@ -129,7 +129,7 @@ def test_cli_batch_keeps_going_when_network_fails(tmp_path, monkeypatch, capsys)
     def boom(*a, **k):
         raise urllib.error.URLError("refused")
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", boom)
+    monkeypatch.setattr(_http, "_open", boom)
     monkeypatch.setattr(_http.time, "sleep", lambda s: None)
     src = tmp_path / "in.jsonl"
     src.write_text('{"text": "a"}\n{"text": "b"}\n', encoding="utf-8")
