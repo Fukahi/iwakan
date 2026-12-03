@@ -1,0 +1,70 @@
+# 例示 (few-shot)。暫定版で、0.3.0 と比べた評価はまだしていない。
+# 0.3.0 から、分類表 (taxonomy.yaml) の例と同じ文の4件 (L1・R1・D1・S1) を外し、
+# 複数の分類が混ざる例と、指摘しない境界の例を足した。
+# 評価用データにはこの例を含めない。
+version: "0.4.0"
+provisional: true
+examples:
+  - context: 友人どうしの雑談
+    text: 昨日の映画、思ってたより良かったよ。最後のところでちょっと泣いた。
+    findings: []
+  - context: エンジニア向けの作業報告
+    text: ログを確認したところ、タイムアウトの設定値が短すぎました。30秒に変更し、ステージング環境で再現しないことを確認しています。
+    findings: []
+  - context: 友人へのメッセージ
+    text: 週末の旅は、心の余白を満たす静かな旋律だった。また行こうね。
+    findings:
+      - quote: 心の余白を満たす静かな旋律だった
+        category: L3
+        severity: 2
+        reason: 友人へのメッセージで、無理に詩的にした普段見かけない比喩になっている。
+        suggestion: すごくのんびりできた
+        confidence: 0.8
+  - context: 小説の地の文
+    text: 「ありがとう」と彼女は言った。感謝の気持ちを伝えたかったのだ。
+    findings:
+      - quote: 感謝の気持ちを伝えたかったのだ。
+        category: D2
+        severity: 2
+        reason: 台詞から分かる意図を、地の文でわざわざ説明している。
+        suggestion: ""
+        confidence: 0.8
+  - context: ぶっきらぼうな少年のキャラクター。一人称は「おれ」、ため口
+    text: おれは平気だ。心配していただかなくても大丈夫ですので。
+    findings:
+      - quote: 心配していただかなくても大丈夫ですので
+        category: C1
+        severity: 3
+        reason: ぶっきらぼうなため口の少年が、急に丁寧な敬語になっている。
+        suggestion: 心配すんなって
+        confidence: 0.9
+  - context: 大阪出身の友人どうしの会話。関西弁
+    text: そんなん気にせんでええって。また明日連絡するわ。
+    findings: []
+  - context: 同僚とのチャット。普段はため口
+    text: 承知いたしました。明日のレビューはエンゲージメント (engagement) を高める観点で見ておきます。
+    findings:
+      - quote: 承知いたしました。
+        category: R1
+        severity: 2
+        reason: ため口で話す同僚とのチャットで、急に硬い謙譲表現になっている。
+        suggestion: 了解。
+        confidence: 0.8
+      - quote: エンゲージメント (engagement)
+        category: L4
+        severity: 2
+        reason: カタカナ語に英語を併記していて、社内のチャットでは不要。
+        suggestion: 読み手の関心
+        confidence: 0.75
+  - context: 社外のお客様向けのお知らせメール
+    text: 平素よりお世話になっております。本機能は、お客様が設定を簡単に変更することを可能にします。ご不明点があればお問い合わせください。
+    findings:
+      - quote: お客様が設定を簡単に変更することを可能にします
+        category: S1
+        severity: 2
+        reason: 「〜することを可能にする」の翻訳調の構文。冒頭のあいさつは社外のメールでは自然なので指摘しない。
+        suggestion: 設定を簡単に変更できます
+        confidence: 0.85
+  - context: エンジニア向けの手順書
+    text: キャッシュを削除してから、サーバーを再起動してください。
+    findings: []

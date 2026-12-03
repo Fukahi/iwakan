@@ -170,7 +170,7 @@ def _add_judge_opts(p: argparse.ArgumentParser) -> None:
     g.add_argument("--min-votes", type=int, help="多数決で残すのに必要な票数 (既定は過半数)")
     g.add_argument("--taxonomy", help="分類表の YAML (既定は同梱の taxonomy.yaml)")
     g.add_argument("--no-cache", action="store_true", help="キャッシュを使わない")
-    g.add_argument("--prompt-version", help="プロンプトのバージョン (既定は最新。例: 0.2.0)")
+    g.add_argument("--prompt-version", help="プロンプトのバージョン (既定は 0.3.0。例: 0.4.0)")
     g.add_argument("--max-chars", type=int, help="長文を分けるときの1回あたりの上限の字数 (既定: 2000)")
     f = p.add_argument_group("分類")
     f.add_argument("--only", help="この分類だけを判定する。例: L1,R1")
