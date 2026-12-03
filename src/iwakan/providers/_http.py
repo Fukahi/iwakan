@@ -11,6 +11,9 @@ import urllib.request
 from typing import Any
 
 USER_AGENT = "iwakan/0.1"
+# 429 で待つ時間の上限 (秒)。サーバーがこれより長く待てと言っても、ここで打ち切って送り直す
+RETRY_AFTER_CAP = 60.0
+_RETRY_DELAY_RE = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
 
 
 class ProviderError(Exception):
@@ -25,6 +28,35 @@ class HTTPError(ProviderError):
         super().__init__(f"HTTP {status} ({url}): {body[:500]}")
 
 
+def _backoff(attempt: int) -> float:
+    return min(30.0, 2**attempt + random.random())
+
+
+def retry_wait(status: int, headers, body: str, attempt: int) -> float:
+    """再試行までの待ち時間。429 では Retry-After (秒か日時) か本文の retryDelay を尊重する (上限 RETRY_AFTER_CAP)。"""
+    if status == 429:
+        wait = None
+        value = (headers.get("Retry-After") if headers is not None else None) or ""
+        value = value.strip()
+        if value:
+            try:
+                wait = float(value)
+            except ValueError:
+                try:
+                    from email.utils import parsedate_to_datetime
+
+                    wait = parsedate_to_datetime(value).timestamp() - time.time()
+                except (TypeError, ValueError, IndexError, OverflowError):
+                    wait = None
+        if wait is None:
+            m = _RETRY_DELAY_RE.search(body or "")
+            if m:
+                wait = float(m.group(1))
+        if wait is not None:
+            return max(0.0, min(RETRY_AFTER_CAP, wait))
+    return _backoff(attempt)
+
+
 def post_json(
     url: str,
     body: dict,
@@ -34,6 +66,8 @@ def post_json(
     retries: int = 3,
 ) -> dict:
     """JSON を POST して JSON を返す。429・5xx・接続エラーは指数バックオフで再試行する。
+
+    429 でサーバーが待ち時間 (Retry-After、または Gemini の retryDelay) を示したときは、それに従う (上限 RETRY_AFTER_CAP 秒)。
 
     再試行しても通らない接続エラーと、JSON として読めない応答は ProviderError にする。
     """
@@ -57,13 +91,13 @@ def post_json(
             text = e.read().decode("utf-8", "replace")
             if (e.code == 429 or e.code >= 500) and attempt < retries:
                 attempt += 1
-                time.sleep(min(30.0, 2**attempt + random.random()))
+                time.sleep(retry_wait(e.code, e.headers, text, attempt))
                 continue
             raise HTTPError(e.code, text, url) from None
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
             if attempt < retries:
                 attempt += 1
-                time.sleep(min(30.0, 2**attempt + random.random()))
+                time.sleep(_backoff(attempt))
                 continue
             raise ProviderError(f"接続できませんでした ({url}): {getattr(e, 'reason', e)}") from e
 

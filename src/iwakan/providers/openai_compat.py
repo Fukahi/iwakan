@@ -6,11 +6,17 @@ seed → json_schema → 温度 の順に外して試し、通った組み合わ
 
 出力の上限 (max_tokens) に達して応答が空や途中で切れたとき (思考モデルが思考で上限を使い切ったときなど) は、
 上限を4倍にして送り直す (MAX_TOKENS_CAP まで)。上げた上限は次の呼び出しでも使う。
+思考モデルと名前で分かるもの (gemini-2.5 以降、o 系、gpt-5) は、初回から MAX_TOKENS_CAP を送る
+(思考で上限を使い切って初回の応答が空になるのを防ぐ。課金は実際に使った分だけ)。
+
+Gemini のモデル名の末尾の思考レベル (例: gemini-4-neon-medium) は、reasoning_effort として送る
+(Gemini の OpenAI 互換エンドポイントが受け付けるパラメータ)。
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 
 from . import _http
@@ -19,6 +25,12 @@ from .base import Messages, Provider, ProviderError
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 DEFAULT_MAX_TOKENS = 4096
 MAX_TOKENS_CAP = 32768
+# 思考 (推論) するモデル。思考のトークンも出力の上限に数えられる
+_THINKING_MODEL_RE = re.compile(r"^(gemini-(2\.5|[3-9])|o[1-9]|gpt-5)", re.I)
+
+
+def is_thinking_model(model: str) -> bool:
+    return bool(_THINKING_MODEL_RE.match(model.rsplit("/", 1)[-1]))
 
 # 送信内容の段階 (上から順に試す)
 _VARIANTS = [
@@ -60,16 +72,21 @@ class OpenAICompatProvider(Provider):
         api_key: str | None = None,
         api_key_env: str | None = None,
         seed: int = 0,
-        timeout: float = 120.0,
-        max_tokens: int = DEFAULT_MAX_TOKENS,
+        timeout: float | None = None,
+        max_tokens: int | None = None,
     ):
-        self.model = model
+        from .gemini import DEFAULT_TIMEOUT, THINKING_TIMEOUT, split_thinking_level
+
+        self.model, self.reasoning_effort = split_thinking_level(model)
         self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
         self.api_key = api_key if api_key is not None else _key_from_env(base_url, self.base_url, api_key_env)
         if self.base_url == DEFAULT_BASE_URL and not self.api_key:
             raise ProviderError("OPENAI_API_KEY が設定されていません")
         self.seed = seed
-        self.timeout = timeout
+        thinking = bool(self.reasoning_effort) or is_thinking_model(self.model)
+        self.timeout = timeout if timeout is not None else (THINKING_TIMEOUT if thinking else DEFAULT_TIMEOUT)
+        if max_tokens is None:
+            max_tokens = MAX_TOKENS_CAP if thinking else DEFAULT_MAX_TOKENS
         self.max_tokens = max_tokens
         self._variant = 0
         # 推論モデル (o 系など) は max_tokens を受け付けず max_completion_tokens を求める
@@ -81,12 +98,22 @@ class OpenAICompatProvider(Provider):
 
     @property
     def params(self) -> dict:
+        if self.reasoning_effort:
+            # 思考レベルを送るときは、Gemini 直結と同じく temperature と seed を送らない
+            return {"reasoning_effort": self.reasoning_effort, "base_url": self.base_url}
         return {"temperature": 0, "seed": self.seed, "base_url": self.base_url}
+
+    @property
+    def label(self) -> str:
+        return f"{self.name}:{self.model}" + (f"-{self.reasoning_effort}" if self.reasoning_effort else "")
 
     @property
     def effective_params(self) -> dict:
         v = _VARIANTS[self._variant]
         p: dict = {"base_url": self.base_url}
+        if self.reasoning_effort:
+            p["thinking_level"] = self.reasoning_effort
+            return p
         if v["temperature"]:
             p["temperature"] = 0
         if v["seed"]:
@@ -97,10 +124,13 @@ class OpenAICompatProvider(Provider):
         if v["format"] != "json_schema":
             messages = _with_schema_hint(messages, schema)
         body: dict = {"model": self.model, "messages": messages, self._token_param: max_tokens or self.max_tokens}
-        if v["temperature"]:
-            body["temperature"] = 0
-        if v["seed"]:
-            body["seed"] = self.seed
+        if self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
+        else:
+            if v["temperature"]:
+                body["temperature"] = 0
+            if v["seed"]:
+                body["seed"] = self.seed
         if v["format"] == "json_schema":
             body["response_format"] = {
                 "type": "json_schema",

@@ -44,7 +44,7 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。Gemini API の公式ドキュメントで確認できる思考レベルは low / medium / high です。
 2. **Anthropic API**: `ANTHROPIC_API_KEY`。
-3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。
+3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。モデル名の末尾に思考レベルを付けると (`gemini-4-neon-medium` など)、`reasoning_effort` として送り、Gemini 直結と同じく temperature と seed は送りません (Gemini の OpenAI 互換エンドポイントの公式ドキュメントで確認できる値は low / medium / high)。名前から思考モデルと分かるもの (gemini-2.5 以降、o 系、gpt-5) は、出力の上限を最初から 32,768トークンにして送ります。
 4. **Antigravity CLI (agy)** (任意): 手元に Antigravity CLI の `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-medium` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
 
 Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。
@@ -65,10 +65,10 @@ Gemini API で1文書を診断したときの費用を実測しました (2026-1
 
 測定の条件:
 
-- 経路は Gemini API の OpenAI 互換エンドポイントです。キーは `IWAKAN_API_KEY` で渡しました。この経路では思考レベルを送らないので、モデル側の既定の思考レベルで動いた値です。
+- 経路は Gemini API の OpenAI 互換エンドポイントです。キーは `IWAKAN_API_KEY` で渡しました。当時はこの経路で思考レベルを送っていなかったので、モデル側の既定の思考レベルで動いた値です。
 - `--max-chars 7000`、context なし、プロンプト 0.3.0、キャッシュなしで測りました。
 - 既定の `--max-chars 2000` では呼び出しが増えます (測定した版で 1,043字が1回、5,060字が4回、20,085字が12回)。呼び出しのたびに分類表と例 (約4,000トークン) を送るので、その分だけ入力の費用が増えます。
-- gemini-4-neon の回数には、思考で出力の上限 (当時の OpenAI 互換経路の 4,096トークン) を使い切って応答が空になり、再試行した分を含みます (1,043字で1回、20,085字で2回)。今の版では、出力の上限に達して応答が空や途中で切れたときは、上限を4倍 (最大 32,768トークン) にして送り直し、上げた上限を次の呼び出しでも使います。
+- gemini-4-neon の回数には、思考で出力の上限 (当時の OpenAI 互換経路の 4,096トークン) を使い切って応答が空になり、再試行した分を含みます (1,043字で1回、20,085字で2回)。今の版では、思考モデルには最初から 32,768トークンの上限を送ります。それ以外のモデルでも、出力の上限に達して応答が空や途中で切れたときは、上限を4倍 (最大 32,768トークン) にして送り直し、上げた上限を次の呼び出しでも使います。
 
 ```
 export IWAKAN_API_KEY=<Gemini API のキー>
@@ -181,7 +181,8 @@ CLI で動くモデルに回答させるには `scripts/replay_with_command.py <
 ## 仕組み
 
 - 温度0。seed を指定できる API では固定します。Gemini の思考レベルを指定したときは、temperature と seed を送らず思考レベルで制御します。
-- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと Antigravity CLI では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示と分類表にプロンプトキャッシュの印を付けます。
+- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと Antigravity CLI では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示・分類表と例にプロンプトキャッシュの印を付け、出力の上限で切れたときは上限を上げて送り直します。Gemini API (直結) は出力の上限を送らないのでモデルの最大まで使え、それでも切れたときは分かるエラーにします。
+- 429 (呼び出しの制限) では、サーバーが示す待ち時間 (`Retry-After`、または Gemini の `retryDelay`) に従って再試行します (最大60秒)。
 - 通信の失敗や壊れた応答は、その文だけのエラーになります (バッチ全体は止まりません)。
 - 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、分割数がなるべく少なく、長さがなるべく均等になるように分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。分けた部分は並列に送ります。1つのジャッジがプロバイダへ同時に送る数は、バッチの行と分けた部分を合わせて `--concurrency` (既定 4) までです。
 - キャッシュのキーは「送ったメッセージとスキーマ・本文・context・分類表・プロンプトのバージョン・モデル・パラメータ」のハッシュです。同じ文を並列で同時に診断しても、送るのは1回です。

@@ -140,7 +140,7 @@ def _resp(content: str, finish: str = "stop") -> dict:
 
 def _compat(monkeypatch, handler):
     monkeypatch.setenv("IWAKAN_API_KEY", "k")
-    p = OpenAICompatProvider("gemini-4-neon", base_url=GEMINI_COMPAT)
+    p = OpenAICompatProvider("gemini-4-neon", base_url=GEMINI_COMPAT, max_tokens=4096)
     sent = []
 
     def post(body):

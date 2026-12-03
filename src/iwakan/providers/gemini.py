@@ -99,9 +99,21 @@ class GeminiProvider(Provider):
                 else:
                     raise ProviderError(str(e)) from e
             try:
-                parts = data["candidates"][0]["content"]["parts"]
+                cand = data["candidates"][0]
             except (KeyError, IndexError, TypeError) as e:
                 raise ProviderError(f"{self.label}: 想定外の応答です: {str(data)[:300]}") from e
-            return "".join(p.get("text", "") for p in parts)
+            parts = (cand.get("content") or {}).get("parts") if isinstance(cand, dict) else None
+            text = "".join(p.get("text", "") for p in parts or [])
+            if isinstance(cand, dict) and cand.get("finishReason") == "MAX_TOKENS":
+                # 上限を送っていないので、モデルの最大の出力で切れている。上げて送り直す余地はない
+                try:
+                    _http.parse_json_lenient(text)
+                except ValueError:
+                    raise ProviderError(
+                        f"{self.label}: 出力がモデルの上限で切れました (思考を含む)。--max-chars を小さくするか、思考レベルを下げてください"
+                    ) from None
+            if parts is None:
+                raise ProviderError(f"{self.label}: 想定外の応答です: {str(data)[:300]}")
+            return text
 
         return self._complete_text_with_retry(send, messages)
