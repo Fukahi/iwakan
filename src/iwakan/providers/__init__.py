@@ -5,6 +5,7 @@
   プレフィックスなしのモデル名は、名前から接続先を推定する (claude → Anthropic、gemini → Gemini、それ以外は OpenAI 互換)。
   base_url を渡すと、OpenAI 互換として扱う (ローカルモデルなど)。ただし agy: / gemini: / anthropic: / mock /
   replay: のように接続先を明示した指定には base_url を使わない (--judges で混在させられる)。
+  base_url の接続先には OPENAI_API_KEY を送らない。キーは IWAKAN_API_KEY か、api_key_env で指定した環境変数から読む。
 モデルを省くと、標準の判定役 Gemini (gemini-4-neon、思考レベル xhigh) を使う。
 経路は agy コマンドがあれば agy、なければ GEMINI_API_KEY (GOOGLE_API_KEY) の API。
 どちらもなければ ANTHROPIC → OPENAI のキーの順で、それぞれの既定モデルを使う。
@@ -88,6 +89,7 @@ def make_provider(
     *,
     base_url: str | None = None,
     api_key: str | None = None,
+    api_key_env: str | None = None,
 ) -> Provider:
     if base_url and not _explicit_non_openai(model):
         if not model:
@@ -95,7 +97,7 @@ def make_provider(
         kind, name = parse_spec(model)
         # "openai:x" は x、それ以外 (例: anthropic/claude-x を OpenRouter で) は指定のまま
         name = name if model.lower().startswith(("openai:", "openai-compat:")) else model
-        return OpenAICompatProvider(name, base_url=base_url, api_key=api_key)
+        return OpenAICompatProvider(name, base_url=base_url, api_key=api_key, api_key_env=api_key_env)
     kind, name = parse_spec(model)
     if kind is None:
         kind = _detect_from_env()
@@ -116,7 +118,7 @@ def make_provider(
         return AnthropicProvider(name, api_key=api_key)
     if kind == "gemini":
         return GeminiProvider(name, api_key=api_key)
-    return OpenAICompatProvider(name, api_key=api_key)
+    return OpenAICompatProvider(name, api_key=api_key, api_key_env=api_key_env)
 
 
 __all__ = [

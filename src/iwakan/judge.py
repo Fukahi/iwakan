@@ -31,6 +31,10 @@ def _taxonomy_fingerprint(active) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
 
+def _has_findings(raw) -> bool:
+    return isinstance(raw, dict) and isinstance(raw.get("findings"), list)
+
+
 def _clean(raw: dict, allowed: set[str]) -> list[dict]:
     """ジャッジの返り値を検査し、使える指摘だけを返す。"""
     items = raw.get("findings") if isinstance(raw, dict) else None
@@ -79,13 +83,14 @@ class Judge:
         *,
         base_url: str | None = None,
         api_key: str | None = None,
+        api_key_env: str | None = None,
         provider: Provider | None = None,
         taxonomy: Taxonomy | str | Path | None = None,
         prompt_version: str = DEFAULT_PROMPT_VERSION,
         cache: bool | Cache | NullCache = True,
         max_chars: int = DEFAULT_MAX_CHARS,
     ):
-        self.provider = provider or make_provider(model, base_url=base_url, api_key=api_key)
+        self.provider = provider or make_provider(model, base_url=base_url, api_key=api_key, api_key_env=api_key_env)
         self.taxonomy = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
         self.prompt_version = prompt_version
         if cache is True:
@@ -103,7 +108,9 @@ class Judge:
     def label(self) -> str:
         return self.provider.label
 
-    def _call(self, messages, schema, key_parts: dict, schema_name: str) -> tuple[dict, bool]:
+    def _call(self, messages, schema, key_parts: dict, schema_name: str, valid=None) -> tuple[dict, bool]:
+        """valid に合わない応答はキャッシュに書かず、キャッシュにあっても使わない (再実行で直るように)。"""
+        valid = valid or (lambda raw: isinstance(raw, dict))
         # 送る内容そのもの (分類表の重さの説明や例示も含む) をキーに入れる。分類表の版が同じでも中身が違えば別のキーになる
         sent = hashlib.sha256(
             json.dumps({"messages": messages, "schema": schema}, ensure_ascii=False, sort_keys=True).encode("utf-8")
@@ -118,14 +125,14 @@ class Judge:
             **key_parts,
         )
         hit = self.cache.get(key)
-        if hit is not None:
+        if hit is not None and valid(hit):
             return hit, True
         with self._inflight_guard:
             lock = self._inflight.setdefault(key, threading.Lock())
         try:
             with lock:
                 hit = self.cache.get(key)  # 先に走った呼び出しの結果を待って使う
-                if hit is not None:
+                if hit is not None and valid(hit):
                     return hit, True
                 try:
                     out = self.provider.complete(messages, schema, schema_name=schema_name)
@@ -133,7 +140,8 @@ class Judge:
                     raise JudgeError(str(e)) from e
                 except OSError as e:  # 想定外の入出力エラーも、その文だけのエラーにする
                     raise JudgeError(f"{self.label}: {e}") from e
-                self.cache.set(key, out)
+                if valid(out):
+                    self.cache.set(key, out)
                 return out, False
         finally:
             with self._inflight_guard:
@@ -178,6 +186,7 @@ class Judge:
                 schema,
                 {"kind": "check", "text": ch.text, "prev": ch.prev_paragraph, "context": context, "categories": fp},
                 "report_findings",
+                valid=_has_findings,
             )
             all_cached = all_cached and cached
             for it in _clean(raw, allowed):

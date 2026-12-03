@@ -25,11 +25,11 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 | オプション | 役割 |
 | --- | --- |
-| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>`、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>` |
+| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>`、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>`。`--base-url` の接続先には `OPENAI_API_KEY` を送らず、`IWAKAN_API_KEY` (`--api-key-env` で変更可) を送る |
 | `--judges a,b,c` | 複数ジャッジの多数決。過半数が指摘した箇所だけを残す (`--min-votes` で変更)。`agy:`・`gemini:`・`anthropic:` と明示した指定には `--base-url` を使わないので、ローカルモデルと混ぜられる |
 | `--only L1,R1` / `--skip D4` / `--use tech` | 分類の絞り込み。`--use` は用途 (同梱の分類表では chat / fiction / tech。`--taxonomy` の分類表の用途も使える) の既定で分類を無効にする |
 | `--context` | 場面や人物設定。R1 と C1 は context がないと判定しない |
-| `--fail-on 2` | 重さ2以上の指摘があれば終了コード1。CI 用 |
+| `--fail-on 2` | 重さ2以上の指摘があれば終了コード1。JSONL で判定できなかった行が1件でもあれば終了コード2。CI 用 |
 | `--text` | 入力をファイル名として扱わず、文字列そのものとして診断する |
 | `--prompt-version` / `--max-chars` | プロンプトのバージョン (既定 0.3.0) と、長文を分けるときの上限の字数 (既定 2000) |
 | `--max-cost 1.00` | 見積もりが上限 (USD) を超えたら実行しない。単価は `--price-in` / `--price-out` (USD / 100万トークン) で渡す |
@@ -44,7 +44,7 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。
 2. **Anthropic API**: `ANTHROPIC_API_KEY`。
-3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。
+3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。
 4. **agy CLI** (任意): 手元に `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-xhigh` として使えます。省略時は、agy があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
 
 Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。

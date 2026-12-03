@@ -28,6 +28,7 @@ def make_judge(
     min_votes: int | None = None,
     prompt_version: str | None = None,
     max_chars: int | None = None,
+    api_key_env: str | None = None,
 ):
     """model か judges (複数) から、Judge か Panel を作る。"""
     tax = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
@@ -37,6 +38,8 @@ def make_judge(
         opts["prompt_version"] = prompt_version
     if max_chars:
         opts["max_chars"] = max_chars
+    if api_key_env:
+        opts["api_key_env"] = api_key_env
     if judges:
         return Panel(
             [Judge(m, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts) for m in judges], min_votes=min_votes

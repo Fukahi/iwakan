@@ -25,6 +25,24 @@ _VARIANTS = [
 ]
 
 
+# --base-url で指定した接続先に送るキーの環境変数。OPENAI_API_KEY は送らない
+COMPAT_KEY_ENV = "IWAKAN_API_KEY"
+
+
+def _key_from_env(explicit_base_url: str | None, base_url: str, api_key_env: str | None) -> str | None:
+    """環境変数からキーを選ぶ。
+
+    OPENAI_API_KEY は OpenAI 本体か、OPENAI_BASE_URL で指定した接続先 (OpenAI SDK と同じ組み合わせ) にだけ送る。
+    --base-url で別の接続先を指定したときは、IWAKAN_API_KEY (api_key_env で変更可) だけを使う。
+    ローカルモデルや別のサービスに切り替えたとき、OpenAI のキーが送られないようにするため。
+    """
+    if api_key_env:
+        return os.environ.get(api_key_env)
+    if explicit_base_url and base_url != DEFAULT_BASE_URL:
+        return os.environ.get(COMPAT_KEY_ENV)
+    return os.environ.get("OPENAI_API_KEY")
+
+
 class OpenAICompatProvider(Provider):
     name = "openai"
 
@@ -34,13 +52,14 @@ class OpenAICompatProvider(Provider):
         *,
         base_url: str | None = None,
         api_key: str | None = None,
+        api_key_env: str | None = None,
         seed: int = 0,
         timeout: float = 120.0,
         max_tokens: int = 4096,
     ):
         self.model = model
         self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
-        self.api_key = api_key if api_key is not None else os.environ.get("OPENAI_API_KEY")
+        self.api_key = api_key if api_key is not None else _key_from_env(base_url, self.base_url, api_key_env)
         if self.base_url == DEFAULT_BASE_URL and not self.api_key:
             raise ProviderError("OPENAI_API_KEY が設定されていません")
         self.seed = seed

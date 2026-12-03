@@ -48,6 +48,21 @@ def _read_input(arg: str, *, literal: bool = False) -> tuple[str, str]:
     return "text", arg
 
 
+def _refuse_same_file(out: str | None, inputs) -> None:
+    """--out が入力と同じファイル (別名やリンクを含む) なら止める。書き込みで入力が消えるため。"""
+    if not out or not os.path.exists(out):
+        return
+    for src in inputs:
+        if not src or src == "-" or not _is_file(src):
+            continue
+        try:
+            same = os.path.samefile(out, src)
+        except OSError:
+            same = False
+        if same:
+            raise ValueError(f"--out に入力と同じファイル ({out}) は指定できません。入力が上書きされて消えます。")
+
+
 def _jsonl_rows(content: str) -> list[dict]:
     rows = []
     for n, line in enumerate(content.splitlines(), 1):
@@ -128,7 +143,8 @@ def _judge_label(meta: dict) -> str:
 def _add_judge_opts(p: argparse.ArgumentParser) -> None:
     g = p.add_argument_group("ジャッジ")
     g.add_argument("--model", help="ジャッジのモデル。省略時は標準の判定役 Gemini (gemini-4-neon-xhigh) を agy か GEMINI_API_KEY で使う。例: agy:gemini-4-neon-xhigh, gemini:gemini-4-neon-xhigh, anthropic:claude-sonnet-5-5, openai:gpt-4.1-mini, replay:<フォルダ>, mock")
-    g.add_argument("--base-url", help="OpenAI 互換サーバーの URL。例: http://localhost:11434/v1")
+    g.add_argument("--base-url", help="OpenAI 互換サーバーの URL。例: http://localhost:11434/v1。この接続先に OPENAI_API_KEY は送らず、IWAKAN_API_KEY を使う")
+    g.add_argument("--api-key-env", help="--base-url の接続先に送るキーの環境変数名 (既定: IWAKAN_API_KEY)")
     g.add_argument("--judges", help="複数ジャッジの多数決。カンマ区切りでモデルを指定")
     g.add_argument("--min-votes", type=int, help="多数決で残すのに必要な票数 (既定は過半数)")
     g.add_argument("--taxonomy", help="分類表の YAML (既定は同梱の taxonomy.yaml)")
@@ -150,6 +166,7 @@ def _judge_from_args(a):
         a.model,
         judges=_split_ids(a.judges),
         base_url=a.base_url,
+        api_key_env=a.api_key_env,
         taxonomy=a.taxonomy,
         cache=not a.no_cache,
         min_votes=a.min_votes,
@@ -183,6 +200,8 @@ def _guard_cost(a, texts, contexts, *, compare: bool = False) -> None:
 # ---------- サブコマンド ----------
 
 def cmd_check(a) -> int:
+    if not a.text:
+        _refuse_same_file(a.out, [a.input])
     kind, content = _read_input(a.input, literal=a.text)
     tax = load_taxonomy(a.taxonomy)
     if kind == "jsonl":
@@ -222,7 +241,10 @@ def cmd_check(a) -> int:
         print(f"{count}件を診断しました (指摘 {total}件、エラー {errors}件)", file=sys.stderr)
         if hit_fail:
             return EXIT_FOUND
-        return EXIT_ERROR if errors == count and count else 0
+        # --fail-on (CI での実行) では、判定できなかった行が1件でもあれば失敗にする。見落としを防ぐため
+        if errors and (a.fail_on is not None or errors == count):
+            return EXIT_ERROR
+        return 0
 
     text = content.rstrip("\n") if a.input == "-" else content
     _guard_cost(a, [text], [a.context])
@@ -325,6 +347,7 @@ def cmd_taxonomy(a) -> int:
 def cmd_rules(a) -> int:
     from .rules import build_rules, iter_results
 
+    _refuse_same_file(a.out, a.inputs)
     rs = build_rules(
         iter_results(a.inputs), taxonomy=load_taxonomy(a.taxonomy), min_count=a.min_count, top=a.top,
         examples=a.examples, min_confidence=a.min_confidence, min_severity=a.min_severity,
