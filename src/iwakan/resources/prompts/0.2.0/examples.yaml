@@ -1,0 +1,73 @@
+# 例示 (few-shot)。暫定版。
+# 検証データができたら、その開発用の分から選び直す。それまでは、
+# このプロジェクトで書き下ろした下の6件を使う (2件は「指摘なし」)。
+# 評価用データにはこの6件を含めない。
+version: "0.1.0"
+provisional: true
+examples:
+  - context: エンジニア向けの作業報告
+    text: 指摘を直して、dev に出し直しました。重なりのあったテストも消しています。
+    findings:
+      - quote: 指摘を直して
+        category: L1
+        severity: 2
+        reason: 技術文では「修正」が標準の用語で、「直す」は平易化しすぎている。
+        suggestion: 指摘を修正し
+        confidence: 0.8
+      - quote: 出し直しました
+        category: L1
+        severity: 2
+        reason: 開発環境への再配置は「再デプロイ」が標準の用語。
+        suggestion: 再デプロイしました
+        confidence: 0.9
+      - quote: 重なりのあった
+        category: L1
+        severity: 2
+        reason: テストについては「重複」が標準の用語。
+        suggestion: 重複していた
+        confidence: 0.8
+  - context: 恋人どうしの会話。話し手は気が強く、ため口
+    text: あなたの帰りが遅かったため、私は少し心配していました。
+    findings:
+      - quote: あなたの帰りが遅かったため
+        category: R1
+        severity: 3
+        reason: 恋人どうしの会話なのに、報告書のような硬い言い方になっている。
+        suggestion: ……遅い。
+        confidence: 0.9
+      - quote: 私は
+        category: S2
+        severity: 1
+        reason: 話し手が明らかなので、主語は要らない。
+        suggestion: ""
+        confidence: 0.7
+  - context: 社内チャットでの質問への返答
+    text: ご質問ありがとうございます。締め切りについてですね。締め切りは金曜です。お役に立てれば幸いです。
+    findings:
+      - quote: ご質問ありがとうございます。締め切りについてですね。
+        category: D1
+        severity: 2
+        reason: 礼と質問の復唱が前置きになっていて、答えまでが遠い。
+        suggestion: ""
+        confidence: 0.85
+      - quote: お役に立てれば幸いです。
+        category: D3
+        severity: 1
+        reason: 短いやり取りに定型の締めが付いている。
+        suggestion: ""
+        confidence: 0.75
+  - context: 製品紹介の文章
+    text: このツールは、あなたが時間を節約することを可能にします。
+    findings:
+      - quote: このツールは、あなたが時間を節約することを可能にします
+        category: S1
+        severity: 2
+        reason: 無生物主語と「〜することを可能にする」の翻訳調の構文。
+        suggestion: このツールを使うと、時間を節約できます
+        confidence: 0.85
+  - context: 友人どうしの雑談
+    text: 昨日の映画、思ってたより良かったよ。最後のところでちょっと泣いた。
+    findings: []
+  - context: エンジニア向けの作業報告
+    text: ログを確認したところ、タイムアウトの設定値が短すぎました。30秒に変更し、ステージング環境で再現しないことを確認しています。
+    findings: []

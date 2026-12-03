@@ -1,0 +1,382 @@
+<title>iwakan 印付け</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 校正紙のように、本文を主役にした1カラム。印は分類のグループごとの色で下線と背景を付ける */
+:root {
+  --bg: #f6f7f9; --paper: #ffffff; --ink: #1c2430; --muted: #5d6877; --line: #d9dee5;
+  --accent: #c2410c; --accent-ink: #ffffff; --sel: #fde68a; --ok: #15803d; --draft: #b45309;
+  --gL: #2563eb; --gS: #0f766e; --gR: #b45309; --gC: #7c3aed; --gD: #be123c;
+  --gL-bg: #dbeafe; --gS-bg: #ccfbf1; --gR-bg: #fef3c7; --gC-bg: #ede9fe; --gD-bg: #ffe4e6;
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --text-font: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --paper: #1a2029; --ink: #e6e9ee; --muted: #9aa4b2; --line: #2d3542;
+  --accent: #fb923c; --accent-ink: #1a1206; --sel: #6b5a10; --ok: #4ade80; --draft: #fbbf24;
+  --gL: #60a5fa; --gS: #2dd4bf; --gR: #fbbf24; --gC: #a78bfa; --gD: #fb7185;
+  --gL-bg: #1e3a5f; --gS-bg: #134e48; --gR-bg: #4a3710; --gC-bg: #3b2a66; --gD-bg: #5a1a2a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --paper: #1a2029; --ink: #e6e9ee; --muted: #9aa4b2; --line: #2d3542;
+  --accent: #fb923c; --accent-ink: #1a1206; --sel: #6b5a10; --ok: #4ade80; --draft: #fbbf24;
+  --gL: #60a5fa; --gS: #2dd4bf; --gR: #fbbf24; --gC: #a78bfa; --gD: #fb7185;
+  --gL-bg: #1e3a5f; --gS-bg: #134e48; --gR-bg: #4a3710; --gC-bg: #3b2a66; --gD-bg: #5a1a2a;
+  color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 24px }
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line) }
+.bar-in { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; flex-direction: column; gap: 8px }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.grow { flex: 1; min-width: 0 }
+h1 { font-size: 16px; margin: 0; letter-spacing: .02em }
+.progress { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px }
+.meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden }
+.meter > i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none }
+.chip { flex: 0 0 auto; min-width: 34px; height: 30px; border-radius: 15px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; padding: 0 8px }
+.chip.done { background: var(--ok); border-color: var(--ok); color: var(--paper) }
+.chip.draft { border-color: var(--draft); color: var(--draft) }
+.chip.cur { outline: 2px solid var(--accent); outline-offset: 1px }
+button { font: inherit; cursor: pointer }
+button:focus-visible, .ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 9px 14px; min-height: 42px }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.btn:disabled { opacity: .45; cursor: default }
+.btn.small { padding: 4px 10px; min-height: 32px; font-size: 13px }
+.banner { margin-top: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--draft); color: var(--ink); background: var(--paper); font-size: 13px }
+.meta { margin-top: 14px; display: flex; flex-direction: column; gap: 6px }
+.use { align-self: flex-start; font-size: 12px; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px }
+.scene { color: var(--muted); font-size: 13px; white-space: pre-wrap; margin: 0 }
+.paper { margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px }
+.hint { font-size: 12px; color: var(--muted); margin: 0 0 8px }
+.text { font-family: var(--text-font); font-size: 18px; line-height: 2; white-space: pre-wrap; word-break: break-all; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+.ch { cursor: pointer; border-radius: 2px }
+.ch.m-L { background: var(--gL-bg); box-shadow: inset 0 -2px 0 var(--gL) }
+.ch.m-S { background: var(--gS-bg); box-shadow: inset 0 -2px 0 var(--gS) }
+.ch.m-R { background: var(--gR-bg); box-shadow: inset 0 -2px 0 var(--gR) }
+.ch.m-C { background: var(--gC-bg); box-shadow: inset 0 -2px 0 var(--gC) }
+.ch.m-D { background: var(--gD-bg); box-shadow: inset 0 -2px 0 var(--gD) }
+.ch.sel { background: var(--accent); color: var(--accent-ink); box-shadow: none }
+.ch.flash { outline: 2px solid var(--accent) }
+.spans { margin-top: 12px; display: flex; flex-direction: column; gap: 8px }
+.span { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper) }
+.span .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: var(--paper) }
+.tag.g-L { background: var(--gL) } .tag.g-S { background: var(--gS) } .tag.g-R { background: var(--gR) } .tag.g-C { background: var(--gC) } .tag.g-D { background: var(--gD) }
+.span .body { flex: 1; min-width: 0; font-size: 13px }
+.span .q { font-family: var(--text-font); font-size: 15px; word-break: break-all }
+.span .sub { color: var(--muted) }
+.actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap }
+.actions .btn { flex: 1 1 140px }
+.status { margin-top: 8px; font-size: 13px; color: var(--muted); min-height: 1.4em }
+.status.done { color: var(--ok) }
+textarea { width: 100%; min-height: 64px; font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px }
+label.lb { display: block; margin-top: 14px; font-size: 13px; color: var(--muted) }
+details.tax { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px }
+details.tax summary { cursor: pointer; font-size: 14px }
+.tax dl { margin: 8px 0 0; font-size: 13px }
+.tax dt { font-weight: 700; margin-top: 10px }
+.tax dd { margin: 2px 0 0 }
+.tax .ex { color: var(--muted) }
+/* 印を付けるシート */
+.sheet { margin-top: 10px; background: var(--paper); border: 2px solid var(--accent); border-radius: 10px }
+.sheet-in { padding: 12px; display: flex; flex-direction: column; gap: 10px }
+.sheet .q { font-family: var(--text-font); font-size: 16px; background: var(--accent); color: var(--accent-ink); padding: 2px 6px; border-radius: 4px; word-break: break-all }
+.wholebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px }
+.wholebar .hint { margin: 0; flex: 1; min-width: 12em }
+.wholes { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px }
+.whole { font-size: 13px; border-left: 3px solid var(--accent); padding: 2px 8px }
+input.mnote { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px }
+.sheet .q.open { background: none; color: var(--muted); font-family: var(--font); font-size: 13px; padding: 0 }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+.cat { text-align: left; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 6px 8px; font-size: 12.5px; line-height: 1.35; min-height: 40px; display: flex; gap: 6px; align-items: center }
+.cat b { font-size: 12px; flex: 0 0 auto }
+.cat.g-L b { color: var(--gL) } .cat.g-S b { color: var(--gS) } .cat.g-R b { color: var(--gR) } .cat.g-C b { color: var(--gC) } .cat.g-D b { color: var(--gD) }
+.cat.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.def { font-size: 12.5px; color: var(--muted); margin: 0 }
+.sevs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.sev { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 6px; font-size: 12px; line-height: 1.3; min-height: 44px }
+.sev b { display: block; font-size: 16px }
+.sev.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+@media (min-width: 640px) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (prefers-reduced-motion: reduce) { .meter > i { transition: none } }
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="row">
+    <h1 class="grow">iwakan 印付け</h1>
+    <span class="progress" id="progress">読み込み中</span>
+  </div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="chips" id="chips" aria-label="文の一覧"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="banner" id="banner" hidden></div>
+  <div id="view">
+    <p class="status" id="loading">文と保存済みの印を読み込んでいます。</p>
+  </div>
+  <details class="tax" id="tax">
+    <summary>分類と重さの説明</summary>
+    <dl id="taxlist"></dl>
+  </details>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="row"><span class="grow q" id="sq"></span><button class="btn small" id="cancel" type="button">選び直す</button></div>
+    <div class="cats" id="cats"></div>
+    <p class="def" id="def">分類を選んでください。</p>
+    <div class="sevs" id="sevs"></div>
+    <input class="mnote" id="mnote" type="text" placeholder="理由やメモ (任意)" autocomplete="off">
+    <button class="btn primary" id="add" type="button" disabled>この範囲に印を付ける</button>
+  </div>
+</div>
+
+<script id="taxonomy" type="application/json">__TAXONOMY_JSON__</script>
+<script>
+(() => {
+  const TAX = JSON.parse(document.getElementById("taxonomy").textContent);
+  const CATS = TAX.categories;
+  const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+  const USE_LABEL = { chat: "会話", fiction: "創作 (地の文)", tech: "技術文" };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let items = [], idx = 0, uid = null, db = null;
+  const labels = {};          // itemId -> {spans, none, done, note}
+  const dirty = new Set();    // 保存待ちの文
+  let sel = null;             // {a, b} 文字位置 (両端を含む)
+  let pickCat = null, pickSev = null;
+  let jumped = false;
+  let editing = null;         // 直している印の番号
+  const S = { sheet: $("sheet"), sq: $("sq"), cats: $("cats"), sevs: $("sevs"), def: $("def"), add: $("add"), cancel: $("cancel"), mnote: $("mnote") };
+
+  const sevText = v => v ? "重さ" + v : "重さ未定";
+  const lab = id => labels[id] || (labels[id] = { spans: [], none: false, done: false, note: "" });
+  const stateOf = id => { const l = labels[id]; if (!l) return "todo"; if (l.done) return "done"; return (l.spans.length || l.note) ? "draft" : "todo"; };
+
+  // ---- 分類の説明 ----
+  const tl = $("taxlist");
+  for (const c of CATS) {
+    const dt = document.createElement("dt"); dt.textContent = c.id + " " + c.name; tl.appendChild(dt);
+    const dd = document.createElement("dd"); dd.textContent = c.definition; tl.appendChild(dd);
+    for (const e of (c.examples || [])) {
+      const x = document.createElement("dd"); x.className = "ex";
+      x.textContent = (e.context ? "(" + e.context + ") " : "") + "× " + e.bad + (e.good ? " → ○ " + e.good : " → (削除)");
+      tl.appendChild(x);
+    }
+  }
+  { const dt = document.createElement("dt"); dt.textContent = "重さ"; tl.appendChild(dt);
+    for (const k of ["1", "2", "3"]) { const dd = document.createElement("dd"); dd.textContent = k + " = " + TAX.severity[k]; tl.appendChild(dd); } }
+
+  // ---- シートのボタン ----
+  for (const c of CATS) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "cat g-" + c.id[0]; b.dataset.id = c.id;
+    const bb = document.createElement("b"); bb.textContent = c.id; const sp = document.createElement("span"); sp.textContent = c.name;
+    b.append(bb, sp); b.onclick = () => { pickCat = c.id; paintSheet(); };
+    S.cats.appendChild(b);
+  }
+  for (const k of [1, 2, 3]) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "sev"; b.dataset.k = k;
+    const bb = document.createElement("b"); bb.textContent = k; const sp = document.createElement("span"); sp.textContent = TAX.severity[String(k)];
+    b.append(bb, sp); b.onclick = () => { pickSev = k; paintSheet(); };
+    S.sevs.appendChild(b);
+  }
+  S.cancel.onclick = () => { sel = null; editing = null; S.mnote.value = ""; pickCat = null; pickSev = null; renderText(); paintSheet(); };
+  S.add.onclick = () => {
+    if (!sel || !pickCat || !pickSev) return;
+    const it = items[idx], chars = Array.from(it.text);
+    const l = lab(it.id);
+    const span = { start: sel.a, end: sel.b + 1, quote: chars.slice(sel.a, sel.b + 1).join(""), category: pickCat, severity: pickSev };
+    if (sel.whole) span.whole = true;
+    const mn = S.mnote.value.trim(); if (mn) span.note = mn;
+    if (editing !== null && l.spans[editing]) l.spans[editing] = span; else l.spans.push(span);
+    editing = null;
+    l.spans.sort((x, y) => x.start - y.start || x.end - y.end);
+    l.none = false;
+    sel = null; pickCat = null; pickSev = null; S.mnote.value = "";
+    save(it.id); render();
+  };
+
+  function paintSheet() {
+    const it = items[idx];
+    if (!sel || !it) { S.sheet.hidden = true; return; }
+    S.sheet.hidden = false;
+    const chars = Array.from(it.text);
+    if (sel.whole) { S.sq.textContent = "文章全体"; S.sq.classList.remove("open"); }
+    else if (sel.open) { S.sq.textContent = "「" + chars[sel.a] + "」から。最後の文字をタップしてください (1文字だけなら、このまま分類を選べます)"; S.sq.classList.add("open"); }
+    else { S.sq.textContent = chars.slice(sel.a, sel.b + 1).join(""); S.sq.classList.remove("open"); }
+    for (const b of S.cats.children) b.classList.toggle("on", b.dataset.id === pickCat);
+    for (const b of S.sevs.children) b.classList.toggle("on", Number(b.dataset.k) === pickSev);
+    S.def.textContent = pickCat ? CAT[pickCat].definition : "分類を選んでください。";
+    S.add.disabled = !(pickCat && pickSev);
+    S.add.textContent = editing !== null ? "この印を更新する" : "この範囲に印を付ける";
+    S.cancel.textContent = editing !== null ? "やめる" : "選び直す";
+  }
+
+  // ---- 本文 ----
+  function tapChar(i) {
+    const chars = Array.from(items[idx].text);
+    if (!sel || !sel.open) { if (editing === null) S.mnote.value = ""; sel = { a: i, b: i, open: true, anchor: i }; }
+    else {
+      let a = Math.min(sel.anchor, i), b = Math.max(sel.anchor, i);
+      while (a < b && /\s/.test(chars[a])) a++;
+      while (b > a && /\s/.test(chars[b])) b--;
+      sel = { a, b, open: false };
+    }
+    renderText(); paintSheet();
+    if (!sel.open) S.sheet.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function renderText() {
+    const it = items[idx]; const box = $("text"); if (!it || !box) return;
+    const chars = Array.from(it.text); const l = labels[it.id];
+    const mark = new Array(chars.length).fill(null);
+    if (l) for (const s of l.spans) if (!s.whole) for (let i = s.start; i < s.end && i < chars.length; i++) mark[i] = s.category[0];
+    const frag = document.createDocumentFragment();
+    chars.forEach((ch, i) => {
+      const s = document.createElement("span"); s.className = "ch"; s.dataset.i = i; s.textContent = ch;
+      if (mark[i]) s.classList.add("m-" + mark[i]);
+      if (sel && i >= sel.a && i <= sel.b) s.classList.add("sel");
+      frag.appendChild(s);
+    });
+    box.replaceChildren(frag);
+    const wl = $("wholes"); wl.replaceChildren();
+    if (l) for (const s of l.spans) if (s.whole) { const d = document.createElement("div"); d.className = "whole"; d.textContent = "文章全体: " + s.category + " " + (CAT[s.category]?.name || "") + "・" + sevText(s.severity) + (s.note ? "「" + s.note + "」" : ""); wl.appendChild(d); }
+    $("hint").textContent = !sel ? "おかしい箇所の最初の文字をタップし、次に最後の文字をタップします。1文字だけなら、そのまま分類を選べます。"
+      : sel.open ? "最後の文字をタップしてください。" : "分類と重さを選んで印を付けます。";
+  }
+
+  function render() {
+    const v = $("view");
+    if (!items.length) return;
+    const it = items[idx]; const l = lab(it.id); const st = stateOf(it.id);
+    v.innerHTML = `
+      <div class="meta"><span class="use">${esc(USE_LABEL[it.use] || it.use)}　${idx + 1} / ${items.length}</span><p class="scene" id="scene"></p></div>
+      <div class="paper"><div class="wholebar"><p class="hint" id="hint"></p><button class="btn small" type="button" id="wholebtn">文章全体に印</button></div><div class="wholes" id="wholes"></div><div class="text" id="text" role="group" aria-label="本文"></div></div>
+      <div class="spans" id="spans"></div>
+      <label class="lb" for="note">メモ (任意。迷った点など)</label>
+      <textarea id="note"></textarea>
+      <div class="actions">
+        <button class="btn" type="button" id="prev">前へ</button>
+        <button class="btn" type="button" id="none">指摘なしで次へ</button>
+        <button class="btn primary" type="button" id="done">済みにして次へ</button>
+      </div>
+      <p class="status" id="st"></p>`;
+    $("scene").textContent = "場面: " + it.scene;
+    v.querySelector(".paper").after(S.sheet);
+    $("note").value = l.note || "";
+    $("note").oninput = e => { l.note = e.target.value; save(it.id, 800); };
+    $("wholebtn").onclick = () => { const n = Array.from(it.text).length; editing = null; pickCat = null; pickSev = null; S.mnote.value = ""; sel = { a: 0, b: n - 1, open: false, whole: true }; renderText(); paintSheet(); S.sheet.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    $("text").onclick = e => { const t = e.target.closest(".ch"); if (t) tapChar(Number(t.dataset.i)); };
+    const sp = $("spans");
+    l.spans.forEach((s, k) => {
+      const row = document.createElement("div"); row.className = "span";
+      const tag = document.createElement("span"); tag.className = "tag g-" + s.category[0]; tag.textContent = s.category;
+      const body = document.createElement("div"); body.className = "body";
+      const q = document.createElement("div"); q.className = "q"; q.textContent = s.whole ? "文章全体" : "「" + s.quote + "」";
+      const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = (CAT[s.category]?.name || "") + "・" + sevText(s.severity) + (s.note ? "「" + s.note + "」" : "") + "　(タップで直す)";
+      body.append(q, sub);
+      body.onclick = () => { editing = k; S.mnote.value = s.note || ""; sel = { a: s.start, b: s.end - 1, open: false, whole: !!s.whole }; pickCat = s.category; pickSev = s.severity; renderText(); paintSheet(); S.sheet.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+      const del = document.createElement("button"); del.type = "button"; del.className = "btn small"; del.textContent = "消す";
+      del.onclick = () => { l.spans.splice(k, 1); editing = null; sel = null; save(it.id); render(); };
+      row.append(tag, body, del); sp.appendChild(row);
+    });
+    $("prev").disabled = idx === 0;
+    $("prev").onclick = () => go(idx - 1);
+    $("none").disabled = l.spans.length > 0;
+    $("none").onclick = () => { l.none = true; l.done = true; save(it.id); next(); };
+    $("done").disabled = l.spans.length === 0;
+    $("done").textContent = l.done ? "次へ" : "済みにして次へ";
+    $("done").onclick = () => { l.done = true; l.none = false; save(it.id); next(); };
+    const stEl = $("st");
+    if (st === "done") { stEl.className = "status done"; stEl.textContent = l.none ? "済み (指摘なし)" : `済み (印 ${l.spans.length} 件)`; }
+    else stEl.textContent = l.spans.length ? `印 ${l.spans.length} 件。付け終わったら「済みにして次へ」` : "まだ印はありません";
+    if (st === "done") {
+      const undo = document.createElement("button"); undo.type = "button"; undo.className = "btn small"; undo.textContent = "未完了に戻す"; undo.style.marginLeft = "8px";
+      undo.onclick = () => { l.done = false; l.none = false; save(it.id); render(); };
+      stEl.appendChild(undo);
+    }
+    renderText(); paintSheet(); renderChips();
+  }
+
+  function renderChips() {
+    const c = $("chips"); c.replaceChildren();
+    let n = 0;
+    items.forEach((it, i) => {
+      const st = stateOf(it.id); if (st === "done") n++;
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip " + st + (i === idx ? " cur" : "");
+      b.textContent = i + 1; b.setAttribute("aria-label", `${i + 1}件目 (${st === "done" ? "済み" : st === "draft" ? "途中" : "未着手"})`);
+      b.onclick = () => go(i); c.appendChild(b);
+    });
+    $("progress").textContent = `済み ${n} / ${items.length}`;
+    $("meter").style.width = (items.length ? n / items.length * 100 : 0) + "%";
+    c.children[idx]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function go(i) { if (i < 0 || i >= items.length) return; idx = i; sel = null; editing = null; pickCat = null; pickSev = null; render(); window.scrollTo({ top: 0 }); }
+  function next() {
+    for (let k = 1; k <= items.length; k++) { const j = (idx + k) % items.length; if (stateOf(items[j].id) !== "done") return go(j); }
+    render(); setStatus("全件済みです。お疲れさまでした。");
+  }
+  function setStatus(t) { const s = $("st"); if (s) { s.className = "status done"; s.textContent = t; } }
+
+  // ---- 保存 ----
+  const timers = {}, saving = {};
+  function save(id, delay = 300) {
+    dirty.add(id); clearTimeout(timers[id]);
+    timers[id] = setTimeout(() => flush(id), delay);
+    backup();
+  }
+  async function flush(id) {
+    if (!db || !uid) return;
+    if (saving[id]) { timers[id] = setTimeout(() => flush(id), 300); return; }
+    saving[id] = true;
+    const l = labels[id];
+    try {
+      await db.collection("labels").doc(id + "__" + uid).set({
+        item_id: id, annotator: uid, spans: l.spans, none: !!l.none, done: !!l.done, note: l.note || "",
+        updated_at: new Date().toISOString(), schema: 1 });
+      dirty.delete(id); showBanner(null);
+    } catch (e) {
+      showBanner("保存に失敗しました (" + (e && e.code || "不明") + ")。通信が戻ったらもう一度操作してください。");
+    } finally { saving[id] = false; }
+  }
+  function backup() { try { localStorage.setItem("iwakan-labels", JSON.stringify(labels)); } catch (e) {} }
+  function showBanner(t) { const b = $("banner"); if (!t) { b.hidden = true; return; } b.textContent = t; b.hidden = false; }
+
+  function firstTodo() { const j = items.findIndex(it => stateOf(it.id) !== "done"); return j < 0 ? 0 : j; }
+
+  // ---- 起動 ----
+  async function start() {
+    try {
+      const r = await fetch("items.json"); items = await r.json();
+    } catch (e) { $("loading").textContent = "文を読み込めませんでした。ページを開き直してください。"; return; }
+    render();
+    const timer = setTimeout(() => { showBanner("保存先につながりません。付けた印はこの端末にだけ残ります。"); }, 10000);
+    const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+    const [dbx, user] = await Promise.all([use("db"), use("user")]);
+    uid = user ? await user.id().catch(() => null) : null;
+    if (!dbx || !uid) {
+      clearTimeout(timer);
+      try { Object.assign(labels, JSON.parse(localStorage.getItem("iwakan-labels") || "{}")); } catch (e) {}
+      showBanner("この表示では印を保存できません。claude.ai にサインインして開いてください。");
+      idx = firstTodo(); render(); return;
+    }
+    db = dbx;
+    db.collection("labels").where("annotator", "==", uid).onSnapshot(snap => {
+      clearTimeout(timer); showBanner(null);
+      for (const d of snap.docs) {
+        const x = d.data(); if (!x || dirty.has(x.item_id)) continue;
+        labels[x.item_id] = { spans: x.spans || [], none: !!x.none, done: !!x.done, note: x.note || "" };
+      }
+      if (!jumped) { jumped = true; idx = firstTodo(); }
+      const typing = document.activeElement && document.activeElement.id === "note";
+      if (!typing) render(); else renderChips();
+    }, e => { clearTimeout(timer); showBanner("保存済みの印を読み込めませんでした (" + (e && e.code || "不明") + ")。"); });
+  }
+  start();
+})();
+</script>

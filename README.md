@@ -1,0 +1,142 @@
+# iwakan (仮称)
+
+AIが書いた日本語を渡すと、不自然な箇所を文字位置で示し、分類・理由・修正例を返す CLI 兼 Python ライブラリです。
+総合点ではなく「どこが・なぜ不自然か」を返します。分類は14項目です (`iwakan taxonomy`)。
+
+状態: v0.1 の開発中です。
+
+## 使い方
+
+```bash
+pip install -e .
+export GEMINI_API_KEY=...   # 標準の判定役 (Gemini)。ANTHROPIC_API_KEY / OPENAI_API_KEY でも動きます
+
+iwakan check "指摘を直して、dev に出し直しました。"
+iwakan check reply.txt --context "恋人どうしの会話。話し手は気が強く、ため口"
+cat reply.txt | iwakan check - --json
+iwakan check outputs.jsonl --field text --context-field scene --out report.jsonl --concurrency 8
+iwakan compare a.txt b.txt --context "エンジニア向けの開発報告"
+iwakan estimate outputs.jsonl --price-in 3 --price-out 15
+iwakan rules report.jsonl results/ --min-count 3 > writing-rules.md
+iwakan taxonomy
+```
+
+APIキーなしで処理の流れだけを確かめるには `--model mock` を使います (決まった言い回しを拾うだけのモックで、診断能力はありません)。
+
+| オプション | 役割 |
+| --- | --- |
+| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>`、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>` |
+| `--judges a,b,c` | 複数ジャッジの多数決。過半数が指摘した箇所だけを残す (`--min-votes` で変更)。`agy:`・`gemini:`・`anthropic:` と明示した指定には `--base-url` を使わないので、ローカルモデルと混ぜられる |
+| `--only L1,R1` / `--skip D4` / `--use tech` | 分類の絞り込み。`--use` は用途 (同梱の分類表では chat / fiction / tech。`--taxonomy` の分類表の用途も使える) の既定で分類を無効にする |
+| `--context` | 場面や人物設定。R1 と C1 は context がないと判定しない |
+| `--fail-on 2` | 重さ2以上の指摘があれば終了コード1。CI 用 |
+| `--text` | 入力をファイル名として扱わず、文字列そのものとして診断する |
+| `--prompt-version` / `--max-chars` | プロンプトのバージョン (既定 0.3.0) と、長文を分けるときの上限の字数 (既定 2000) |
+| `--max-cost 1.00` | 見積もりが上限 (USD) を超えたら実行しない。単価は `--price-in` / `--price-out` (USD / 100万トークン) で渡す |
+| `--source-model` | 診断対象の生成元。ジャッジと同じ系列なら警告する |
+| `--no-cache` | キャッシュ (`~/.cache/iwakan/`) を使わない |
+
+## 判定役
+
+`--model` を省くと、Gemini の gemini-4-neon を思考レベル xhigh で使います (表記は `gemini-4-neon-xhigh`)。
+
+使える接続先は次のとおりです。`--model` で選ぶか、省いたときは上から順に見つかったものを使います。
+
+1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。
+2. **Anthropic API**: `ANTHROPIC_API_KEY`。
+3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。
+4. **agy CLI** (任意): 手元に `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-xhigh` として使えます。省略時は、agy があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
+
+Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。
+
+プロンプトは 0.3.0 が既定です。その場面の書き手が実際に使う表現か、書き言葉として定着した表現かをすべての語句で確かめ、無理に文学的にした言い回しや普段見かけない比喩を L3 として指摘させます。方言・話し言葉・キャラクターの口癖は、場面に合っていれば指摘しません。前のプロンプトは `--prompt-version 0.2.0` で使えます。
+
+既知の誤検出: プロンプト 0.2.0 では、関西弁の命令形「考え。」を口調の崩れ (C1) として指摘した例があります。0.3.0 で方言を指摘しない指示と例を足しましたが、実際のモデルではまだ確かめていません。C1 の指摘は確かめてから使ってください。
+
+## 書き方ルールを作る (iwakan rules)
+
+AIが書いた文をまとめて `iwakan check` にかけ、その結果を集計して、CLAUDE.md などのシステムプロンプトに貼れる書き方ルールを作ります。LLM は呼びません。
+
+```bash
+iwakan check outputs.jsonl --out report.jsonl
+iwakan rules report.jsonl --min-count 3 --top 8 > writing-rules.md
+```
+
+- 入力: check の結果 (`--json` の .json、`--out` の .jsonl)。複数ファイルやディレクトリも渡せます。エラー行は飛ばして件数だけ表示します。
+- 分類ごとに、ルールの文1行と、実際の指摘から作った例 (引用 → 修正例) を件数の多い順に出します。ルールの文は分類表の `rule` から作ります。
+- 例は、修正例のある指摘のうち、よく出た言い回しを優先して選びます (空白と全角・半角の違いは同じ言い回しとして数えます)。
+
+出力の例:
+
+```markdown
+## 日本語の書き方
+
+- **技術用語は、その分野の標準の用語を使う。日常語に言い換えない。** (L1 技術用語の平易化しすぎ、42件)
+  - 「出し直しました」→ 「再デプロイしました」
+  - 「重なっていた」→ 「重複していた」
+```
+
+| オプション | 役割 |
+| --- | --- |
+| `--min-count 3` | 件数がこれより少ない分類はルールにしない |
+| `--top 8` | 件数の多い順に、この数の分類だけ出す |
+| `--examples 3` | 分類ごとの例の数 |
+| `--min-confidence 0.6` / `--min-severity 2` | 確信度や重さが低い指摘は数えない |
+| `--format json` | 件数、重さと確信度の平均、よく出た言い回しも含めて JSON で出す |
+| `--title` / `--out` | Markdown の見出し、出力先のファイル |
+
+## Python API
+
+```python
+import iwakan
+
+r = iwakan.check("あなたの帰りが遅かったため、私は少し心配していました。", context="恋人どうしの会話。ため口")
+for f in r.findings:
+    print(f.start, f.end, f.category, f.severity, f.reason, f.suggestion)
+print(r.to_json(indent=2))
+
+results = iwakan.check_many(texts, contexts=scenes, concurrency=8)
+c = iwakan.compare(text_a, text_b, context="エンジニア向けの開発報告")
+print(c.density_winner, c.density_a, c.density_b, c.winner)
+
+judge = iwakan.Judge(model="<モデル名>", base_url="http://localhost:8000/v1")
+r = judge.check(text)
+```
+
+## APIを使わずにジャッジ役を立てる (リプレイ)
+
+`--model replay:<フォルダ>` は、人や別のエージェントがジャッジ役をするための接続先です。
+
+1. 1回目の実行で、ジャッジに送る内容が `<フォルダ>/<キー>.prompt.json` に書き出されて止まります。
+2. 各プロンプトへの回答 (スキーマどおりの JSON) を `<キー>.response.json` に置きます。
+3. 同じコマンドを再実行すると、回答を読み込んで結果を出します。長い文は分割されるので、2〜3を繰り返します。
+
+CLI で動くモデルに回答させるには `scripts/replay_with_command.py <フォルダ> --cmd "<コマンド>"` を使います (プロンプトを標準入力で渡し、標準出力の JSON を保存します)。
+
+## 出力
+
+`start` / `end` は Unicode コードポイント単位の半開区間で、`text[start:end] == quote` です。
+ジャッジには位置を数えさせず、原文を引用させて、位置はライブラリ側で文字列一致によって求めます
+(一致しなければ空白と全角・半角を正規化して探し直し、それでも見つからなければ捨てて `dropped_findings` に数えます)。
+`density_per_1k` は「重さで重み付けした指摘数 ÷ 文字数 × 1000」です。
+
+## 仕組み
+
+- 温度0。seed を指定できる API では固定します。Gemini の思考レベルを指定したときは、temperature と seed を送らず思考レベルで制御します。
+- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと agy では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示と分類表にプロンプトキャッシュの印を付けます。
+- 通信の失敗や壊れた応答は、その文だけのエラーになります (バッチ全体は止まりません)。
+- 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、なるべく均等に分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。
+- キャッシュのキーは「送ったメッセージとスキーマ・本文・context・分類表・プロンプトのバージョン・モデル・パラメータ」のハッシュです。同じ文を並列で同時に診断しても、送るのは1回です。
+- 比較は A・B を単独で診断した密度が主な結果です (`density_winner`)。あわせて A→B、B→A の2通りの順で尋ね、答えが一致したときだけ勝ちとします (`winner`)。4回の呼び出しは並列です。長さの比が1.5を超えたとき、密度と並べた答えが食い違ったときは警告します。
+- 分類表は `src/iwakan/resources/taxonomy.yaml`、プロンプトは `src/iwakan/resources/prompts/<バージョン>/` にあります。分類表を複製して `--taxonomy` で渡せば、項目の追加・無効化 (`enabled: false`) ができます。
+
+## 開発
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+## ライセンス
+
+Apache-2.0

@@ -1,0 +1,123 @@
+"""iwakan: AIが書いた日本語の違和感を、箇所・分類・理由・修正例で返す診断ツール。
+
+    import iwakan
+    r = iwakan.check("あなたの帰りが遅かったため、私は少し心配していました。", context="恋人どうしの会話。ため口")
+    for f in r.findings:
+        print(f.start, f.end, f.category, f.severity, f.reason, f.suggestion)
+"""
+from __future__ import annotations
+
+__version__ = "0.1.0.dev0"
+
+from concurrent.futures import ThreadPoolExecutor
+from typing import Sequence
+
+from .cache import Cache, NullCache
+from .judge import Judge, JudgeError, Panel, compare_with, merge_votes
+from .schema import CompareResult, Finding, Result
+from .taxonomy import Taxonomy, load_taxonomy
+
+
+def make_judge(
+    model: str | None = None,
+    *,
+    judges: Sequence[str] | None = None,
+    base_url: str | None = None,
+    taxonomy=None,
+    cache: bool = True,
+    min_votes: int | None = None,
+    prompt_version: str | None = None,
+    max_chars: int | None = None,
+):
+    """model か judges (複数) から、Judge か Panel を作る。"""
+    tax = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
+    shared_cache = Cache() if cache else NullCache()
+    opts: dict = {}
+    if prompt_version:
+        opts["prompt_version"] = prompt_version
+    if max_chars:
+        opts["max_chars"] = max_chars
+    if judges:
+        return Panel(
+            [Judge(m, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts) for m in judges], min_votes=min_votes
+        )
+    return Judge(model, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts)
+
+
+def check(
+    text: str,
+    context: str | None = None,
+    *,
+    model: str | None = None,
+    judges: Sequence[str] | None = None,
+    base_url: str | None = None,
+    taxonomy=None,
+    cache: bool = True,
+    min_votes: int | None = None,
+    judge=None,
+    **kw,
+) -> Result:
+    """1つの文を診断する。kw: only / skip / use / source_model。"""
+    j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
+    return j.check(text, context, **kw)
+
+
+def check_many(
+    texts: Sequence[str],
+    contexts: Sequence[str | None] | None = None,
+    *,
+    concurrency: int = 4,
+    model: str | None = None,
+    judges: Sequence[str] | None = None,
+    base_url: str | None = None,
+    taxonomy=None,
+    cache: bool = True,
+    min_votes: int | None = None,
+    judge=None,
+    **kw,
+) -> list[Result]:
+    """複数の文を並列に診断する。結果は入力と同じ順。"""
+    j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
+    contexts = list(contexts) if contexts is not None else [None] * len(texts)
+    if len(contexts) != len(texts):
+        raise ValueError("texts と contexts の長さが違います")
+    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
+        return list(ex.map(lambda tc: j.check(tc[0], tc[1], **kw), zip(texts, contexts)))
+
+
+def compare(
+    text_a: str,
+    text_b: str,
+    context: str | None = None,
+    *,
+    model: str | None = None,
+    judges: Sequence[str] | None = None,
+    base_url: str | None = None,
+    taxonomy=None,
+    cache: bool = True,
+    min_votes: int | None = None,
+    judge=None,
+    **kw,
+) -> CompareResult:
+    """2つの文を比べる。主な結果は density_winner (単独診断の密度が低い方)。
+    winner は 2通りの順の答えが一致したときだけ "a" / "b"、割れたら "tie"。"""
+    j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
+    return compare_with(j, text_a, text_b, context, **kw)
+
+
+__all__ = [
+    "__version__",
+    "check",
+    "check_many",
+    "compare",
+    "make_judge",
+    "Judge",
+    "Panel",
+    "JudgeError",
+    "Result",
+    "Finding",
+    "CompareResult",
+    "Taxonomy",
+    "load_taxonomy",
+    "merge_votes",
+]

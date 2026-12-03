@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iwakan"
+version = "0.1.0.dev0"
+description = "AIが書いた日本語の違和感を、箇所・分類・理由・修正例で返す診断ツール"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+keywords = ["japanese", "llm", "evaluation", "llm-as-a-judge", "naturalness"]
+classifiers = [
+  "Natural Language :: Japanese",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+iwakan = "iwakan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iwakan = ["resources/*.yaml", "resources/prompts/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
