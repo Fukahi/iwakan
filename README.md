@@ -38,26 +38,22 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 ## 判定役
 
-`--model` を省くと、Gemini の gemini-4-neon を思考レベル medium で使います (表記は `gemini-4-neon-medium`)。思考レベルを上げたいときは `--model gemini-4-neon-high` のように末尾で指定します。
+`--model` を省くと、Gemini の gemini-4-neon を思考レベル medium で使います (表記は `gemini-4-neon-medium`)。思考レベルは `--model gemini-4-neon-high` のように末尾で指定します。
 
 使える接続先は次のとおりです。`--model` で選ぶか、省いたときは上から順に見つかったものを使います。
 
-1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。Gemini API の公式ドキュメントで確認できる思考レベルは low / medium / high です。
+1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`)。
 2. **Anthropic API**: `ANTHROPIC_API_KEY`。
-3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。モデル名の末尾に思考レベルを付けると (`gemini-4-neon-medium` など)、`reasoning_effort` として送り、Gemini 直結と同じく temperature と seed は送りません (Gemini の OpenAI 互換エンドポイントの公式ドキュメントで確認できる値は low / medium / high)。名前から思考モデルと分かるもの (gemini-2.5 以降、o 系、gpt-5) は、出力の上限を最初から 32,768トークンにして送ります。
-4. **Antigravity CLI (agy)** (任意): 手元に Antigravity CLI の `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-medium` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
+3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`。ローカルモデルや互換サービスは `--base-url` で指定します (キーの渡し方は上の表)。
+4. **Antigravity CLI (agy)** (任意): 手元に `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-medium` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。
 
-Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。
-
-プロンプトは 0.3.0 が既定です。その場面の書き手が実際に使う表現か、書き言葉として定着した表現かをすべての語句で確かめ、無理に文学的にした言い回しや普段見かけない比喩を L3 として指摘させます。方言・話し言葉・キャラクターの口癖は、場面に合っていれば指摘しません。前のプロンプトは `--prompt-version 0.2.0` で使えます。
-
-既知の誤検出: プロンプト 0.2.0 では、関西弁の命令形「考え。」を口調の崩れ (C1) として指摘した例があります。0.3.0 で方言を指摘しない指示と例を足しましたが、実際のモデルではまだ確かめていません。C1 の指摘は確かめてから使ってください。
+Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。思考レベルの送り方や出力の上限などの細かい動きは [docs/architecture.md](docs/architecture.md)、プロンプトの版ごとの変更と既知の誤検出は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ## 費用の目安 (Gemini API)
 
-本文は既定で2,000字ごとに分けて判定します。呼び出し1回ごとに指示と分類表と例 (約4,000トークン、`iwakan estimate` の概算) が乗るため、費用はおおむね2,000字ごとに増えます。長い文書は `--max-chars` を大きくすると呼び出しが減って安くなりますが、見落としが増えるかは確かめていません。
+本文は既定で2,000字ごとに分けて判定します。呼び出し1回ごとに指示と分類表と例 (約4,000トークン) が乗るため、費用はおおむね2,000字ごとに増えます。長い文書は `--max-chars` を大きくすると呼び出しが減って安くなりますが、見落としが増えるかは確かめていません。
 
-Gemini API で1文書を診断したときの費用を実測しました (2026-12-04)。括弧の中はモデルを呼んだ回数です。
+Gemini API で1文書を診断したときの実測です (`--max-chars 7000`)。括弧の中はモデルを呼んだ回数です。
 
 | 文書 | gemini-3.8-flash | gemini-4-neon |
 | --- | ---: | ---: |
@@ -65,35 +61,7 @@ Gemini API で1文書を診断したときの費用を実測しました (2026-1
 | 5,060字 | $0.0065 (1回) | $0.0797 (1回) |
 | 20,085字 | $0.0205 (4回) | $0.4020 (6回) |
 
-測定の条件:
-
-- 経路は Gemini API の OpenAI 互換エンドポイントです。キーは `IWAKAN_API_KEY` で渡しました。当時はこの経路で思考レベルを送っていなかったので、モデル側の既定の思考レベルで動いた値です。
-- `--max-chars 7000`、context なし、プロンプト 0.3.0、キャッシュなしで測りました。
-- 既定の `--max-chars 2000` では、測定した版で 1,043字が1回、5,060字が4回、20,085字が12回の呼び出しになります。
-- gemini-4-neon の回数には、思考で出力の上限 (当時の OpenAI 互換経路の 4,096トークン) を使い切って応答が空になり、再試行した分を含みます (1,043字で1回、20,085字で2回)。今の版では、思考モデルには最初から 32,768トークンの上限を送ります。それ以外のモデルでも、出力の上限に達して応答が空や途中で切れたときは、上限を4倍 (最大 32,768トークン) にして送り直し、上げた上限を次の呼び出しでも使います。
-
-```
-export IWAKAN_API_KEY=<Gemini API のキー>
-iwakan check a.txt --base-url https://generativelanguage.googleapis.com/v1beta/openai/ --model gemini-3.8-flash --max-chars 7000
-```
-
-費用の計算:
-
-- 費用 = 入力トークン × 入力単価 + 課金対象の出力トークン × 出力単価。キャッシュされた入力は、キャッシュ入力の単価で計算しました。
-- 課金対象の出力トークンは `total_tokens − prompt_tokens` で、思考トークンを含みます。応答の `completion_tokens` は思考トークンを含まないので、そのまま使うと費用が少なく出ます。
-- 単価は100万トークンあたりの USD で、Standard の有料枠の値です。
-  - gemini-3.8-flash: 入力 $0.75、出力 $3.75、キャッシュ入力 $0.075 ([料金ページ](https://ai.google.dev/gemini-api/docs/pricing)、2026-12-04 参照)。2027-01-01 から入力 $1.50、出力 $7.50 に上がります。
-  - gemini-4-neon: 入力 $3.00、出力 $15.00、キャッシュ入力 $0.15。料金ページに載っていなかったため、Google の発表の単価を使いました。
-
-OpenAI 互換の設定をしなくても、`GEMINI_API_KEY` だけで Gemini API を使えます。この経路では思考レベルをモデル名の末尾で指定でき、既定の判定役 (`gemini-4-neon-medium`) もこの経路で動きます。この経路の費用はまだ測っていません。
-
-```
-export GEMINI_API_KEY=<Gemini API のキー>
-iwakan check a.txt --model gemini:gemini-3.8-flash
-iwakan check a.txt --model gemini:gemini-4-neon-medium
-```
-
-実行前の概算は `iwakan estimate` で出せます (単価は `--price-in` / `--price-out` で渡します)。
+測定の条件、計算のしかた、単価は [docs/cost.md](docs/cost.md) にあります。実行前の概算は `iwakan estimate` で出せます (単価は `--price-in` / `--price-out` で渡します)。
 
 ## 簡易版 (チャットの AI だけで使う)
 
@@ -110,8 +78,6 @@ CLI と比べて、次の点が弱くなります。
 - 複数モデルの多数決やキャッシュがないので、同じ文章でも結果がぶれます。
 
 長文、大量の文章の一括診断、CI、安定した結果が要る用途には CLI を使ってください。
-
-簡易版の判定基準は、CLI の既定のプロンプトと分類表から `python scripts/build_lite.py` で作ります。プロンプトか分類表を変えたら実行してください (テストが食い違いを検出します)。
 
 ## 書き方ルールを作る (iwakan rules)
 
@@ -165,31 +131,20 @@ r = judge.check(text)
 
 ## APIを使わずにジャッジ役を立てる (リプレイ)
 
-`--model replay:<フォルダ>` は、人や別のエージェントがジャッジ役をするための接続先です。
-
-1. 1回目の実行で、ジャッジに送る内容が `<フォルダ>/<キー>.prompt.json` に書き出されて止まります。
-2. 各プロンプトへの回答 (スキーマどおりの JSON) を `<キー>.response.json` に置きます。
-3. 同じコマンドを再実行すると、回答を読み込んで結果を出します。長い文は分割されるので、2〜3を繰り返します。
-
-CLI で動くモデルに回答させるには `scripts/replay_with_command.py <フォルダ> --cmd "<コマンド>"` を使います (プロンプトを標準入力で渡し、標準出力の JSON を保存します)。
+`--model replay:<フォルダ>` を使うと、人や別のエージェントがジャッジ役をできます。手順は [docs/replay.md](docs/replay.md) にあります。
 
 ## 出力
 
-`start` / `end` は Unicode コードポイント単位の半開区間で、`text[start:end] == quote` です。
-ジャッジには位置を数えさせず、原文を引用させて、位置はライブラリ側で文字列一致によって求めます
-(一致しなければ空白と全角・半角を正規化して探し直し、それでも見つからなければ捨てて `dropped_findings` に数えます)。
+`start` / `end` は Unicode コードポイント単位の半開区間で、`text[start:end] == quote` です。位置はジャッジに数えさせず、引用から文字列一致で求めます。本文に見つからない引用は捨てて `dropped_findings` に数えます。
 `density_per_1k` は「重さで重み付けした指摘数 ÷ 文字数 × 1000」です。
+
+## 分類表を変える
+
+分類表 (`src/iwakan/resources/taxonomy.yaml`) を複製して `--taxonomy` で渡せば、項目の追加・無効化 (`enabled: false`) ができます。各分類の説明は [docs/taxonomy.md](docs/taxonomy.md) にあります。
 
 ## 仕組み
 
-- 温度0。seed を指定できる API では固定します。Gemini の思考レベルを指定したときは、temperature と seed を送らず思考レベルで制御します。
-- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと Antigravity CLI では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示・分類表と例にプロンプトキャッシュの印を付け、出力の上限で切れたときは上限を上げて送り直します。Gemini API (直結) は出力の上限を送らないのでモデルの最大まで使え、それでも切れたときは分かるエラーにします。
-- 429 (呼び出しの制限) では、サーバーが示す待ち時間 (`Retry-After`、または Gemini の `retryDelay`) に従って再試行します (最大60秒)。
-- 通信の失敗や壊れた応答は、その文だけのエラーになります (バッチ全体は止まりません)。
-- 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、分割数がなるべく少なく、長さがなるべく均等になるように分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。分けた部分は並列に送ります。1つのジャッジがプロバイダへ同時に送る数は、バッチの行と分けた部分を合わせて `--concurrency` (既定 4) までです。
-- キャッシュのキーは「送ったメッセージとスキーマ・本文・context・分類表・プロンプトのバージョン・モデル・パラメータ」のハッシュです。同じ文を並列で同時に診断しても、送るのは1回です。
-- 比較は A・B を単独で診断した密度が主な結果です (`density_winner`)。あわせて A→B、B→A の2通りの順で尋ね、答えが一致したときだけ勝ちとします (`winner`)。4回の呼び出しは並列です。長さの比が1.5を超えたとき、密度と並べた答えが食い違ったときは警告します。
-- 分類表は `src/iwakan/resources/taxonomy.yaml`、プロンプトは `src/iwakan/resources/prompts/<バージョン>/` にあります。分類表を複製して `--taxonomy` で渡せば、項目の追加・無効化 (`enabled: false`) ができます。
+温度0と構造化出力で結果を安定させ、長文は段落の境界で分けて並列に送り、同じ文の結果はキャッシュします。詳しくは [docs/architecture.md](docs/architecture.md) にあります。
 
 ## 開発
 
@@ -197,6 +152,8 @@ CLI で動くモデルに回答させるには `scripts/replay_with_command.py <
 pip install -e ".[dev]"
 pytest
 ```
+
+簡易版の判定基準 (`lite/`) は、CLI の既定のプロンプトと分類表から `python scripts/build_lite.py` で作ります。プロンプトか分類表を変えたら実行してください (テストが食い違いを検出します)。
 
 ## ライセンス
 
