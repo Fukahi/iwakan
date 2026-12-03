@@ -30,8 +30,13 @@ def make_judge(
     max_chars: int | None = None,
     api_key_env: str | None = None,
     concurrency: int | None = None,
+    triage_model: str | None = None,
+    triage_audit: float = 0.0,
 ):
     """model か judges (複数) から、Judge か Panel を作る。
+
+    triage_model を指定すると 2段階で判定する: 先に軽いモデルで判定し、指摘がなかったチャンクは本命のモデルに送らない
+    (指摘の見落としが増えることがある)。triage_audit は、指摘なしのチャンクを抜き取りで本命にも送る割合 (0〜1)。
 
     concurrency は、1つのジャッジがプロバイダへ同時に送る数の上限 (長文のチャンクとバッチの行を合わせた数。既定 4)。
     """
@@ -46,6 +51,11 @@ def make_judge(
         opts["api_key_env"] = api_key_env
     if concurrency:
         opts["max_concurrency"] = concurrency
+    if triage_model:
+        # 多数決でも軽いモデルは1つを共有する (キャッシュも共有するので、同じチャンクは1回だけ送る)
+        opts["triage"] = Judge(triage_model, taxonomy=tax, cache=shared_cache,
+                               **{k: v for k, v in opts.items() if k != "max_chars"})
+        opts["triage_audit"] = triage_audit
     if judges:
         return Panel(
             [Judge(m, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts) for m in judges], min_votes=min_votes
@@ -56,7 +66,11 @@ def make_judge(
 def _release(j) -> None:
     """関数の中で作ったジャッジのスレッドとキャッシュの接続を閉じる (渡された judge は閉じない)。"""
     j.close()
-    caches = {id(x.cache): x.cache for x in getattr(j, "judges", [j])}
+    members = getattr(j, "judges", [j])
+    for t in {id(x.triage): x.triage for x in members if getattr(x, "triage", None) is not None}.values():
+        t.close()
+        members = [*members, t]
+    caches = {id(x.cache): x.cache for x in members}
     for c in caches.values():
         c.close()
 

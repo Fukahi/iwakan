@@ -172,6 +172,8 @@ def _add_judge_opts(p: argparse.ArgumentParser) -> None:
     g.add_argument("--no-cache", action="store_true", help="キャッシュを使わない")
     g.add_argument("--prompt-version", help="プロンプトのバージョン (既定は 0.3.0。例: 0.4.0)")
     g.add_argument("--max-chars", type=int, help="長文を分けるときの1回あたりの上限の字数 (既定: 2000)")
+    g.add_argument("--triage-model", help="2段階で判定する: 先にこの軽いモデルで判定し、指摘がなかった部分は本命のモデルに送らない (既定: 使わない。見落としが増えることがある)")
+    g.add_argument("--triage-audit", type=float, default=0.0, help="--triage-model で指摘がなかった部分のうち、本命のモデルにも送って確かめる割合 (0〜1、既定 0)")
     f = p.add_argument_group("分類")
     f.add_argument("--only", help="この分類だけを判定する。例: L1,R1")
     f.add_argument("--skip", help="この分類を判定しない。例: D4")
@@ -205,6 +207,8 @@ def _make_judge_from_args(a):
         prompt_version=a.prompt_version,
         max_chars=a.max_chars,
         concurrency=getattr(a, "concurrency", None),
+        triage_model=getattr(a, "triage_model", None),
+        triage_audit=getattr(a, "triage_audit", 0.0) or 0.0,
     )
 
 
@@ -212,14 +216,26 @@ def _filter_kw(a) -> dict:
     return {"only": _split_ids(a.only), "skip": _split_ids(a.skip), "use": a.use}
 
 
+def _cost_models(a) -> list:
+    """見積もりに入れるモデル。2段階の判定では、軽いモデルと本命の両方を全部に送った場合 (上限) で見積もる。"""
+    models = _split_ids(a.judges) or [a.model]
+    if getattr(a, "triage_model", None):
+        models = [*models, a.triage_model]
+    return models
+
+
+def _prompt_kw(a) -> dict:
+    return {"prompt_version": a.prompt_version} if getattr(a, "prompt_version", None) else {}
+
+
 def _guard_cost(a, texts, contexts, *, compare: bool = False) -> None:
     if a.max_cost is None:
         return
-    n = len(_split_ids(a.judges) or [None])
+    models = _cost_models(a)
     est = estimate(
-        texts, contexts, taxonomy=load_taxonomy(a.taxonomy), judges=n, compare=compare,
+        texts, contexts, taxonomy=load_taxonomy(a.taxonomy), judges=len(models), compare=compare,
         price_in=a.price_in, price_out=a.price_out, max_chars=a.max_chars or DEFAULT_MAX_CHARS,
-        thinking_tokens=thinking_tokens_for(_split_ids(a.judges) or [a.model]), **_filter_kw(a),
+        thinking_tokens=thinking_tokens_for(models), **_prompt_kw(a), **_filter_kw(a),
     )
     if est.cost_usd is None:
         raise ValueError(
@@ -373,11 +389,12 @@ def cmd_estimate(a) -> int:
         contexts = [(r.get(a.context_field) if a.context_field else None) or a.context for r in rows]
     else:
         texts, contexts = [content], [a.context]
-    n = len(_split_ids(a.judges) or [None])
+    models = _cost_models(a)
+    n = len(models)
     est = estimate(
         texts, contexts, taxonomy=load_taxonomy(a.taxonomy), judges=n,
         price_in=a.price_in, price_out=a.price_out, max_chars=a.max_chars or DEFAULT_MAX_CHARS,
-        thinking_tokens=thinking_tokens_for(_split_ids(a.judges) or [a.model]), **_filter_kw(a),
+        thinking_tokens=thinking_tokens_for(models), **_prompt_kw(a), **_filter_kw(a),
     )
     if a.json:
         print(json.dumps(est.to_dict(), ensure_ascii=False, indent=2))
@@ -528,6 +545,8 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--context-field")
     e.add_argument("--json", action="store_true")
     e.add_argument("--judges", help="ジャッジの数を数えるために使う (カンマ区切り)")
+    e.add_argument("--triage-model", help="2段階の判定の軽いモデル (全部の部分を本命にも送った場合の上限で見積もる)")
+    e.add_argument("--prompt-version", help="プロンプトのバージョン (固定部分のトークン数が変わる)")
     e.add_argument("--taxonomy")
     e.add_argument("--only")
     e.add_argument("--skip")

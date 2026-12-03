@@ -112,7 +112,12 @@ class Judge:
         cache: bool | Cache | NullCache = True,
         max_chars: int = DEFAULT_MAX_CHARS,
         max_concurrency: int = DEFAULT_MAX_CONCURRENCY,
+        triage: "Judge | None" = None,
+        triage_audit: float = 0.0,
     ):
+        # 2段階の判定 (既定はなし): triage の軽いモデルが何も指摘しなかったチャンクは、このジャッジに送らない
+        self.triage = triage
+        self.triage_audit = max(0.0, min(1.0, float(triage_audit)))
         self.provider = provider or make_provider(model, base_url=base_url, api_key=api_key, api_key_env=api_key_env)
         self.taxonomy = taxonomy if isinstance(taxonomy, Taxonomy) else load_taxonomy(taxonomy)
         self.prompt_version = prompt_version
@@ -142,6 +147,29 @@ class Judge:
             if self._pool is None:
                 self._pool = ThreadPoolExecutor(max_workers=self.max_concurrency, thread_name_prefix="iwakan-chunk")
             return self._pool
+
+    def _triage(self, messages, schema, key_parts: dict, text: str) -> dict:
+        """軽いモデルで先に判定し、このジャッジに送るか (escalated) を決める。
+
+        送る: 軽いモデルが1件でも指摘した (確信度・分類・引用が見つかるかは問わない)、軽いモデルの呼び出しが失敗した、
+        抜き取り (triage_audit の割合。本文のハッシュで決まるので、同じ本文なら毎回同じ) に当たった。
+        """
+        info = {"escalated": True, "cached": True, "usage": None, "error": False, "audited": False}
+        try:
+            raw, info["cached"], info["usage"] = self.triage._call(
+                messages, schema, key_parts, "report_findings", valid=_complete_findings
+            )
+            flagged = not _has_findings(raw) or bool(raw["findings"])
+        except JudgeError:
+            info["error"] = True
+            return info
+        if flagged:
+            return info
+        if self.triage_audit and int(hashlib.sha256(text.encode("utf-8")).hexdigest()[:8], 16) < self.triage_audit * 2**32:
+            info["audited"] = True
+            return info
+        info["escalated"] = False
+        return info
 
     def close(self) -> None:
         """チャンク用のスレッドプールを閉じる。閉じたあとも check は使える (必要になればプールを作り直す)。"""
@@ -237,13 +265,14 @@ class Judge:
             messages, schema = build_messages(
                 self.taxonomy, active, ch.text, context, prev_paragraph=ch.prev_paragraph, version=self.prompt_version
             )
-            return self._call(
-                messages,
-                schema,
-                {"kind": "check", "text": ch.text, "prev": ch.prev_paragraph, "context": context, "categories": fp},
-                "report_findings",
-                valid=_complete_findings,
-            )
+            key_parts = {"kind": "check", "text": ch.text, "prev": ch.prev_paragraph, "context": context, "categories": fp}
+            tinfo = None
+            if self.triage is not None:
+                tinfo = self._triage(messages, schema, key_parts, ch.text)
+                if not tinfo["escalated"]:
+                    return {"findings": []}, tinfo["cached"], None, tinfo
+            raw, cached, used_tokens = self._call(messages, schema, key_parts, "report_findings", valid=_complete_findings)
+            return raw, cached, used_tokens, tinfo
 
         # 呼び出しはチャンクごとに並列で送り、引用の位置特定は本文の順に1つずつ行う (結果は直列と同じになる)
         if self.max_concurrency <= 1 or len(chunks) <= 1:
@@ -251,8 +280,23 @@ class Judge:
         else:
             answers = _map_ordered(ask, chunks, self._chunk_pool())
         usage = _empty_usage()
-        for ch, (raw, cached, used_tokens) in zip(chunks, answers):
+        triage = None
+        if self.triage is not None:
+            triage = {"model": self.triage.label, "chunks": len(chunks), "escalated": 0, "skipped": 0, "errors": 0,
+                      "audited": 0, "audit_missed": 0, "usage": _empty_usage()}
+        for ch, (raw, cached, used_tokens, tinfo) in zip(chunks, answers):
             all_cached = all_cached and cached
+            if tinfo is not None:
+                all_cached = all_cached and tinfo["cached"]
+                _add_usage(triage["usage"], tinfo["cached"], tinfo["usage"])
+                _add_usage(usage, tinfo["cached"], tinfo["usage"])
+                triage["escalated" if tinfo["escalated"] else "skipped"] += 1
+                triage["errors"] += tinfo["error"]
+                triage["audited"] += tinfo["audited"]
+                if tinfo["audited"] and _has_findings(raw) and raw["findings"]:
+                    triage["audit_missed"] += 1  # 軽いモデルは指摘なしとしたが、このジャッジは指摘した
+                if not tinfo["escalated"]:
+                    continue
             _add_usage(usage, cached, used_tokens)
             items = _clean(raw, allowed)
             loc = Locator(ch.text)
@@ -292,6 +336,8 @@ class Judge:
         findings.sort(key=lambda f: (f.start, f.end, f.category))
         meta.update({"cached": all_cached, "dropped_findings": dropped, "prev_paragraph_quotes": from_prev,
                      "located_by": located_by, "chunks": len(chunks), "usage": usage})
+        if triage is not None:
+            meta["triage"] = triage
         self._param_meta(meta)
         return Result(text, context, findings, meta)
 
@@ -472,6 +518,15 @@ def _sum_usage(parts) -> dict:
     return total
 
 
+def _sum_triage(parts: list[dict]) -> dict:
+    """多数決のときの 2段階判定の集計。軽いモデルの呼び出しはジャッジ間で同じキャッシュを使う。"""
+    out = dict(parts[0])
+    for k in ("escalated", "skipped", "errors", "audited", "audit_missed"):
+        out[k] = sum(p[k] for p in parts)
+    out["usage"] = _sum_usage(p["usage"] for p in parts)
+    return out
+
+
 class Panel:
     """複数ジャッジの多数決 (--judges a,b,c)。"""
 
@@ -511,6 +566,7 @@ class Panel:
                 "located_by": {k: sum(r.meta.get("located_by", {}).get(k, 0) for r in results)
                                for k in ("exact", "nfkc", "folded")},
                 "usage": _sum_usage(r.meta.get("usage") for r in results),
+                **({"triage": _sum_triage([r.meta["triage"] for r in results])} if "triage" in results[0].meta else {}),
                 "per_judge_count": {lab: len(r.findings) for lab, r in zip(labels, results)},
             }
         )
