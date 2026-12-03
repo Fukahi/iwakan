@@ -1,4 +1,4 @@
-"""agy CLI を判定役として使うアダプター (--model agy:<モデル>)。
+"""Antigravity CLI (agy) を判定役として使うアダプター (--model agy:<モデル>)。
 
 API キーは使わず、手元で認証済みの agy コマンドを呼ぶ。
 呼び出し方: agy --model <モデル> -p "<プロンプト>"。プロンプトは会話全体を1つのテキストにまとめたもの。
@@ -48,7 +48,7 @@ class AgyProvider(Provider):
         if not agy_available():
             raise ProviderError(
                 f"agy コマンドが見つかりません ({' '.join(self.command) or '空'})。"
-                "agy を入れて認証するか、IWAKAN_AGY_COMMAND で場所を指定してください。"
+                "Antigravity CLI を入れて認証するか、IWAKAN_AGY_COMMAND で場所を指定してください。"
             )
         self.timeout = timeout
 
@@ -66,7 +66,7 @@ class AgyProvider(Provider):
         except subprocess.TimeoutExpired as e:
             raise ProviderError(f"{self.label}: {self.timeout:.0f}秒で応答がありませんでした") from e
         except (OSError, ValueError) as e:  # 実行できない、引数が長すぎる、など
-            raise ProviderError(f"{self.label}: agy を実行できませんでした: {e}") from e
+            raise ProviderError(f"{self.label}: Antigravity CLI (agy) を実行できませんでした: {e}") from e
         if r.returncode != 0:
             raise ProviderError(f"{self.label}: 終了コード {r.returncode}: {r.stderr.strip()[-300:]}")
         return r.stdout

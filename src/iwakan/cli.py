@@ -142,7 +142,7 @@ def _judge_label(meta: dict) -> str:
 
 def _add_judge_opts(p: argparse.ArgumentParser) -> None:
     g = p.add_argument_group("ジャッジ")
-    g.add_argument("--model", help="ジャッジのモデル。省略時は標準の判定役 Gemini (gemini-4-neon-xhigh) を agy か GEMINI_API_KEY で使う。例: agy:gemini-4-neon-xhigh, gemini:gemini-4-neon-xhigh, anthropic:claude-sonnet-5-5, openai:gpt-4.1-mini, replay:<フォルダ>, mock")
+    g.add_argument("--model", help="ジャッジのモデル。省略時は標準の判定役 Gemini (gemini-4-neon-xhigh) を Antigravity CLI (agy) か GEMINI_API_KEY で使う。例: agy:gemini-4-neon-xhigh, gemini:gemini-4-neon-xhigh, anthropic:claude-sonnet-5-5, openai:gpt-4.1-mini, replay:<フォルダ>, mock")
     g.add_argument("--base-url", help="OpenAI 互換サーバーの URL。例: http://localhost:11434/v1。この接続先に OPENAI_API_KEY は送らず、IWAKAN_API_KEY を使う")
     g.add_argument("--api-key-env", help="--base-url の接続先に送るキーの環境変数名 (既定: IWAKAN_API_KEY)")
     g.add_argument("--judges", help="複数ジャッジの多数決。カンマ区切りでモデルを指定")

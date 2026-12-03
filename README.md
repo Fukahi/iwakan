@@ -25,7 +25,7 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 
 | オプション | 役割 |
 | --- | --- |
-| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>`、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>`。`--base-url` の接続先には `OPENAI_API_KEY` を送らず、`IWAKAN_API_KEY` (`--api-key-env` で変更可) を送る |
+| `--model` / `--base-url` | ジャッジの差し替え。`gemini:<モデル>`、`anthropic:<モデル>`、`openai:<モデル>`、`agy:<モデル>` (Antigravity CLI)、`replay:<フォルダ>`。ローカルモデルは `--base-url http://localhost:11434/v1 --model <モデル>`。`--base-url` の接続先には `OPENAI_API_KEY` を送らず、`IWAKAN_API_KEY` (`--api-key-env` で変更可) を送る |
 | `--judges a,b,c` | 複数ジャッジの多数決。過半数が指摘した箇所だけを残す (`--min-votes` で変更)。`agy:`・`gemini:`・`anthropic:` と明示した指定には `--base-url` を使わないので、ローカルモデルと混ぜられる |
 | `--only L1,R1` / `--skip D4` / `--use tech` | 分類の絞り込み。`--use` は用途 (同梱の分類表では chat / fiction / tech。`--taxonomy` の分類表の用途も使える) の既定で分類を無効にする |
 | `--context` | 場面や人物設定。R1 と C1 は context がないと判定しない |
@@ -45,13 +45,31 @@ APIキーなしで処理の流れだけを確かめるには `--model mock` を�
 1. **Gemini API** (標準): `GEMINI_API_KEY` (または `GOOGLE_API_KEY`) を設定します。モデル名の末尾の思考レベル (`-minimal` / `-low` / `-medium` / `-high` / `-xhigh`) を `thinkingConfig.thinkingLevel` として送り、temperature と seed は送りません。
 2. **Anthropic API**: `ANTHROPIC_API_KEY`。
 3. **OpenAI API、または OpenAI 互換のサーバー**: `OPENAI_API_KEY`、またはローカルモデルなら `--base-url http://localhost:11434/v1 --model <モデル>`。キーが要る互換サービスでは `IWAKAN_API_KEY` に入れます (`OPENAI_API_KEY` は OpenAI 本体と `OPENAI_BASE_URL` の接続先にだけ送ります)。
-4. **agy CLI** (任意): 手元に `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-xhigh` として使えます。省略時は、agy があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
+4. **Antigravity CLI (agy)** (任意): 手元に Antigravity CLI の `agy` コマンドがあれば、APIキーなしで `--model agy:gemini-4-neon-xhigh` として使えます。省略時は、Antigravity CLI があれば Gemini API より先に使います。場所は `IWAKAN_AGY_COMMAND` で変えられます。
 
 Anthropic や OpenAI の結果は標準の判定役とは傾向が違うことがあるので、比較用として扱ってください。
 
 プロンプトは 0.3.0 が既定です。その場面の書き手が実際に使う表現か、書き言葉として定着した表現かをすべての語句で確かめ、無理に文学的にした言い回しや普段見かけない比喩を L3 として指摘させます。方言・話し言葉・キャラクターの口癖は、場面に合っていれば指摘しません。前のプロンプトは `--prompt-version 0.2.0` で使えます。
 
 既知の誤検出: プロンプト 0.2.0 では、関西弁の命令形「考え。」を口調の崩れ (C1) として指摘した例があります。0.3.0 で方言を指摘しない指示と例を足しましたが、実際のモデルではまだ確かめていません。C1 の指摘は確かめてから使ってください。
+
+## 簡易版 (チャットの AI だけで使う)
+
+CLI を入れずに、チャットの AI に同じ基準で診断させる版です。短い文章の推敲向けの簡易版で、CLI と同じ結果になるとは限りません。
+
+- **スキル** (`lite/skill/iwakan-lite/`): Claude Code や Codex など、SKILL.md 形式のスキルに対応したツール向けです。フォルダごとスキルの置き場所にコピーします (Claude Code なら `~/.claude/skills/` かプロジェクトの `.claude/skills/`)。iwakan CLI が使えればそれで診断し、なければ AI 自身が `criteria.md` の基準で判定して、`verify_quotes.py` で引用が本文にあるかを確かめます。
+- **貼り付け用のプロンプト** (`lite/prompt.md`): ChatGPT の GPTs やプロジェクトの指示、claude.ai のプロジェクトの指示などに、中身をそのまま貼ります。
+
+CLI と比べて、次の点が弱くなります。
+
+- 引用が本文にあるかを機械で確かめられないことがあり (貼り付け版)、言い換えた引用や本文にない指摘が混ざることがあります。
+- 長文を分けずに読むので、後半の見落としが増えます。
+- その会話の AI が書いた文章を同じ AI が判定すると、自分の癖に甘くなりがちです。
+- 複数モデルの多数決やキャッシュがないので、同じ文章でも結果がぶれます。
+
+長文、大量の文章の一括診断、CI、安定した結果が要る用途には CLI を使ってください。
+
+簡易版の判定基準は、CLI の既定のプロンプトと分類表から `python scripts/build_lite.py` で作ります。プロンプトか分類表を変えたら実行してください (テストが食い違いを検出します)。
 
 ## 書き方ルールを作る (iwakan rules)
 
@@ -123,7 +141,7 @@ CLI で動くモデルに回答させるには `scripts/replay_with_command.py <
 ## 仕組み
 
 - 温度0。seed を指定できる API では固定します。Gemini の思考レベルを指定したときは、temperature と seed を送らず思考レベルで制御します。
-- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと agy では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示と分類表にプロンプトキャッシュの印を付けます。
+- 構造化出力 (JSON スキーマ) を使います。OpenAI 互換は `json_schema`、Anthropic はツールの強制、Gemini は `responseSchema`。受け付けないサーバーと Antigravity CLI では、スキーマをプロンプトに1回だけ載せ、JSON として読めなければ1回だけ再試行します。Anthropic では指示と分類表にプロンプトキャッシュの印を付けます。
 - 通信の失敗や壊れた応答は、その文だけのエラーになります (バッチ全体は止まりません)。
 - 長い文は段落の境界で約2,000字ごとに (`--max-chars` で変更可)、なるべく均等に分け、直前の段落を文脈として添えます。文末の閉じかっこ (「……。」) の内側では切りません。
 - キャッシュのキーは「送ったメッセージとスキーマ・本文・context・分類表・プロンプトのバージョン・モデル・パラメータ」のハッシュです。同じ文を並列で同時に診断しても、送るのは1回です。

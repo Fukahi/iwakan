@@ -206,7 +206,7 @@ def test_agy_oserror_becomes_provider_error(monkeypatch, tmp_path):
     monkeypatch.setenv("IWAKAN_AGY_COMMAND", str(exe))
     monkeypatch.setattr("iwakan.providers.agy.agy_available", lambda: True)
     p = AgyProvider()
-    with pytest.raises(ProviderError, match="agy を実行できませんでした"):
+    with pytest.raises(ProviderError, match="を実行できませんでした"):
         p.complete(MSGS, SCHEMA)
 
 
