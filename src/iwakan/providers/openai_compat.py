@@ -20,7 +20,8 @@ import re
 import threading
 
 from . import _http
-from .base import Messages, Provider, ProviderError
+from .base import Messages, Provider, ProviderError, record_usage
+from .base import _count as _n
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 DEFAULT_MAX_TOKENS = 4096
@@ -144,7 +145,9 @@ class OpenAICompatProvider(Provider):
         headers = {}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        return _http.post_json(f"{self.base_url}/chat/completions", body, headers, timeout=self.timeout)
+        data = _http.post_json(f"{self.base_url}/chat/completions", body, headers, timeout=self.timeout)
+        _record(data)
+        return data
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         last_err: Exception | None = None
@@ -209,6 +212,24 @@ class OpenAICompatProvider(Provider):
                 self._token_param = "max_completion_tokens"
                 return self._post(self._body(messages, schema, schema_name, v, tokens))
             raise
+
+
+def _record(data: dict) -> None:
+    """usage を数える。思考トークンを completion_tokens に含めない接続先 (Gemini など) は total との差で数える。"""
+    u = data.get("usage") if isinstance(data, dict) else None
+    if not isinstance(u, dict):
+        return
+    prompt = _n(u.get("prompt_tokens"))
+    completion = _n(u.get("completion_tokens"))
+    total = _n(u.get("total_tokens"))
+    output = max(completion, total - prompt) if total else completion
+    details = u.get("completion_tokens_details") or {}
+    thinking = _n(details.get("reasoning_tokens")) if isinstance(details, dict) else 0
+    if not thinking and total:
+        thinking = max(0, total - prompt - completion)
+    pdetails = u.get("prompt_tokens_details") or {}
+    cached = _n(pdetails.get("cached_tokens")) if isinstance(pdetails, dict) else 0
+    record_usage(prompt, cached, output, thinking)
 
 
 def _with_schema_hint(messages: Messages, schema: dict) -> Messages:

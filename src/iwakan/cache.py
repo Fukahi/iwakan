@@ -71,3 +71,6 @@ class NullCache:
 
     def set(self, key: str, value: Any) -> None:
         return None
+
+    def close(self) -> None:
+        return None

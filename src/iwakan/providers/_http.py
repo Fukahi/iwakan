@@ -5,14 +5,38 @@ import http.client
 import json
 import random
 import re
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
 USER_AGENT = "iwakan/0.1"
 # 429 で待つ時間の上限 (秒)。サーバーがこれより長く待てと言っても、ここで打ち切って送り直す
 RETRY_AFTER_CAP = 60.0
+# 429 を受けたら、同じホストへの呼び出しは全スレッドでこの時刻まで待つ (並列の呼び出しが制限に突っ込み続けないように)
+_host_wait: dict[str, float] = {}
+_host_wait_lock = threading.Lock()
+
+
+def _host(url: str) -> str:
+    return urllib.parse.urlsplit(url).netloc
+
+
+def _wait_for_host(host: str) -> None:
+    with _host_wait_lock:
+        until = _host_wait.get(host, 0.0)
+    delay = until - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
+
+
+def _hold_host(host: str, seconds: float) -> None:
+    with _host_wait_lock:
+        _host_wait[host] = max(_host_wait.get(host, 0.0), time.monotonic() + seconds)
+
+
 _RETRY_DELAY_RE = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
 
 
@@ -68,6 +92,7 @@ def post_json(
     """JSON を POST して JSON を返す。429・5xx・接続エラーは指数バックオフで再試行する。
 
     429 でサーバーが待ち時間 (Retry-After、または Gemini の retryDelay) を示したときは、それに従う (上限 RETRY_AFTER_CAP 秒)。
+    429 の待ちは同じホストへのほかの呼び出しにも共有し、待ち終わるまで送らない。
 
     再試行しても通らない接続エラーと、JSON として読めない応答は ProviderError にする。
     """
@@ -75,7 +100,9 @@ def post_json(
     hdrs = {"Content-Type": "application/json", "User-Agent": USER_AGENT}
     hdrs.update(headers or {})
     attempt = 0
+    host = _host(url)
     while True:
+        _wait_for_host(host)
         req = urllib.request.Request(url, data=data, headers=hdrs, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -91,7 +118,12 @@ def post_json(
             text = e.read().decode("utf-8", "replace")
             if (e.code == 429 or e.code >= 500) and attempt < retries:
                 attempt += 1
-                time.sleep(retry_wait(e.code, e.headers, text, attempt))
+                wait = retry_wait(e.code, e.headers, text, attempt)
+                if e.code == 429:
+                    _hold_host(host, wait)
+                    _wait_for_host(host)
+                else:
+                    time.sleep(wait)
                 continue
             raise HTTPError(e.code, text, url) from None
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:

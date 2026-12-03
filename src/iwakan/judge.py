@@ -14,6 +14,7 @@ from .chunk import DEFAULT_MAX_CHARS, split
 from .locate import locate
 from .prompt import DEFAULT_PROMPT_VERSION, build_messages, build_preference_messages
 from .providers import Provider, ProviderError, family_of, make_provider
+from .providers.base import USAGE_KEYS, start_usage, take_usage
 from .schema import CompareResult, Finding, Result
 from .taxonomy import Taxonomy, load_taxonomy
 
@@ -153,8 +154,10 @@ class Judge:
     def label(self) -> str:
         return self.provider.label
 
-    def _call(self, messages, schema, key_parts: dict, schema_name: str, valid=None) -> tuple[dict, bool]:
-        """valid に合わない応答はキャッシュに書かず、キャッシュにあっても使わない (再実行で直るように)。"""
+    def _call(self, messages, schema, key_parts: dict, schema_name: str, valid=None) -> tuple[dict, bool, dict | None]:
+        """(応答, キャッシュから返したか, 使ったトークン数) を返す。キャッシュから返したときトークン数は None。
+
+        valid に合わない応答はキャッシュに書かず、キャッシュにあっても使わない (再実行で直るように)。"""
         valid = valid or (lambda raw: isinstance(raw, dict))
         # 送る内容そのもの (分類表の重さの説明や例示も含む) をキーに入れる。分類表の版が同じでも中身が違えば別のキーになる
         sent = hashlib.sha256(
@@ -171,14 +174,15 @@ class Judge:
         )
         hit = self.cache.get(key)
         if hit is not None and valid(hit):
-            return hit, True
+            return hit, True, None
         with self._inflight_guard:
             lock = self._inflight.setdefault(key, threading.Lock())
         try:
             with lock:
                 hit = self.cache.get(key)  # 先に走った呼び出しの結果を待って使う
                 if hit is not None and valid(hit):
-                    return hit, True
+                    return hit, True, None
+                start_usage()  # 同じスレッドで送ったリクエストの usage を数える
                 try:
                     with self._slots:
                         out = self.provider.complete(messages, schema, schema_name=schema_name)
@@ -186,9 +190,11 @@ class Judge:
                     raise JudgeError(str(e)) from e
                 except OSError as e:  # 想定外の入出力エラーも、その文だけのエラーにする
                     raise JudgeError(f"{self.label}: {e}") from e
+                finally:
+                    usage = take_usage()
                 if valid(out):
                     self.cache.set(key, out)
-                return out, False
+                return out, False, usage
         finally:
             with self._inflight_guard:
                 if self._inflight.get(key) is lock:
@@ -211,7 +217,8 @@ class Judge:
         if warnings:
             meta["warnings"] = warnings
         if not active or not text.strip():
-            meta.update({"cached": False, "dropped_findings": 0, "chunks": 0})
+            meta.update({"cached": False, "dropped_findings": 0, "dropped_prev_paragraph": 0, "chunks": 0,
+                         "usage": _empty_usage()})
             return Result(text, context, [], meta)
 
         allowed = {c.id for c in active}
@@ -221,6 +228,7 @@ class Judge:
         # 別の分類の指摘は、同じ箇所への指摘として最初の出現から当てる。
         used: dict[str, set[tuple[int, int]]] = {}
         dropped = 0
+        from_prev = 0
         all_cached = True
         chunks = split(text, self.max_chars)
 
@@ -241,8 +249,10 @@ class Judge:
             answers = [ask(ch) for ch in chunks]
         else:
             answers = _map_ordered(ask, chunks, self._chunk_pool())
-        for ch, (raw, cached) in zip(chunks, answers):
+        usage = _empty_usage()
+        for ch, (raw, cached, used_tokens) in zip(chunks, answers):
             all_cached = all_cached and cached
+            _add_usage(usage, cached, used_tokens)
             items = _clean(raw, allowed)
             # 引用のない要素は位置を特定できないので、読み飛ばした指摘として数える
             dropped += sum(1 for it in raw["findings"] if not (isinstance(it.get("quote"), str) and it["quote"].strip()))
@@ -254,6 +264,8 @@ class Judge:
                     pos = locate(ch.text, _unescape_quote(it["quote"]), local_used)
                 if pos is None:
                     dropped += 1
+                    if ch.prev_paragraph and locate(ch.prev_paragraph, it["quote"]) is not None:
+                        from_prev += 1  # 本文ではなく、参考に渡した直前の段落からの引用
                     continue
                 s, e = pos[0] + ch.start, pos[1] + ch.start
                 if (s, e) in cat_used:
@@ -273,14 +285,15 @@ class Judge:
                     )
                 )
         findings.sort(key=lambda f: (f.start, f.end, f.category))
-        meta.update({"cached": all_cached, "dropped_findings": dropped, "chunks": len(chunks)})
+        meta.update({"cached": all_cached, "dropped_findings": dropped, "dropped_prev_paragraph": from_prev,
+                     "chunks": len(chunks), "usage": usage})
         self._param_meta(meta)
         return Result(text, context, findings, meta)
 
     def prefer(self, first: str, second: str, context: str | None = None) -> str:
         """1通りの順で「どちらが自然か」を尋ねる。返り値は "first" / "second" / "tie"。"""
         messages, schema = build_preference_messages(first, second, context)
-        raw, _ = self._call(
+        raw, _, _ = self._call(
             messages, schema, {"kind": "prefer", "first": first, "second": second, "context": context}, "report_preference",
             valid=lambda r: _prefer_answer(r) is not None,
         )
@@ -420,6 +433,28 @@ def merge_votes(results: Sequence[Result], labels: Sequence[str], min_votes: int
     return merged
 
 
+def _empty_usage() -> dict:
+    return {"calls": 0, "cached_calls": 0, "requests": 0, **{k: 0 for k in USAGE_KEYS}}
+
+
+def _add_usage(total: dict, cached: bool, used: dict | None) -> None:
+    total["calls"] += 1
+    if cached:
+        total["cached_calls"] += 1
+    for k, v in (used or {}).items():
+        if k in total and k not in ("calls", "cached_calls"):
+            total[k] += v
+
+
+def _sum_usage(parts) -> dict:
+    total = _empty_usage()
+    for u in parts:
+        for k, v in (u or {}).items():
+            if k in total:
+                total[k] += v
+    return total
+
+
 class Panel:
     """複数ジャッジの多数決 (--judges a,b,c)。"""
 
@@ -432,6 +467,10 @@ class Panel:
     @property
     def label(self) -> str:
         return ",".join(j.label for j in self.judges)
+
+    def close(self) -> None:
+        for j in self.judges:
+            j.close()
 
     @property
     def taxonomy(self) -> Taxonomy:
@@ -451,6 +490,8 @@ class Panel:
                 "min_votes": self.min_votes or len(labels) // 2 + 1,
                 "cached": all(r.meta.get("cached") for r in results),
                 "dropped_findings": sum(r.meta.get("dropped_findings", 0) for r in results),
+                "dropped_prev_paragraph": sum(r.meta.get("dropped_prev_paragraph", 0) for r in results),
+                "usage": _sum_usage(r.meta.get("usage") for r in results),
                 "per_judge_count": {lab: len(r.findings) for lab, r in zip(labels, results)},
             }
         )

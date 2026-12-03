@@ -12,7 +12,8 @@ import os
 import re
 
 from . import _http
-from .base import Messages, Provider, ProviderError, strip_unsupported_for_gemini
+from .base import Messages, Provider, ProviderError, record_usage, strip_unsupported_for_gemini
+from .base import _count as _n
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 THINKING_LEVELS = ("minimal", "low", "medium", "high", "xhigh")
@@ -84,7 +85,17 @@ class GeminiProvider(Provider):
 
     def _post(self, body: dict) -> dict:
         url = f"{self.api_base}/models/{self.model}:generateContent"
-        return _http.post_json(url, body, {"x-goog-api-key": self.api_key}, timeout=self.timeout)
+        data = _http.post_json(url, body, {"x-goog-api-key": self.api_key}, timeout=self.timeout)
+        u = data.get("usageMetadata") if isinstance(data, dict) else None
+        if isinstance(u, dict):
+            thoughts = _n(u.get("thoughtsTokenCount"))
+            record_usage(
+                u.get("promptTokenCount"),
+                u.get("cachedContentTokenCount"),
+                _n(u.get("candidatesTokenCount")) + thoughts,
+                thoughts,
+            )
+        return data
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         def send(msgs: Messages) -> str:

@@ -154,8 +154,15 @@ def _run_429(monkeypatch, headers: dict, body: str = "{}") -> list[float]:
             raise urllib.error.HTTPError(req.full_url, 429, "Too Many", headers, io.BytesIO(body.encode()))
         return Resp(b'{"ok": true}')
 
+    clock = {"t": 1000.0}
+
+    def sleep(s):
+        waits.append(round(s, 3))
+        clock["t"] += s
+
     monkeypatch.setattr(_http.urllib.request, "urlopen", urlopen)
-    monkeypatch.setattr(_http.time, "sleep", waits.append)
+    monkeypatch.setattr(_http.time, "sleep", sleep)
+    monkeypatch.setattr(_http.time, "monotonic", lambda: clock["t"])
     assert _http.post_json("https://example.invalid/x", {}) == {"ok": True}
     return waits
 
@@ -200,3 +207,19 @@ def test_rules_examples_skip_quotes_contained_in_others():
     # 例が足りないときは、含まれる引用も使う
     (rule,) = build_rules(rows, examples=4).rules
     assert [e.bad for e in rule.examples][-1] == "ことができます"
+
+
+def test_429_wait_is_shared_by_other_calls_to_the_same_host(monkeypatch):
+    clock = {"t": 1000.0}
+    waits: list[float] = []
+
+    def sleep(s):
+        waits.append(round(s, 3))
+        clock["t"] += s
+
+    monkeypatch.setattr(_http.time, "sleep", sleep)
+    monkeypatch.setattr(_http.time, "monotonic", lambda: clock["t"])
+    _http._hold_host("api.example.invalid", 9)  # 別のスレッドが 429 を受けた状態
+    _http._wait_for_host("api.example.invalid")
+    _http._wait_for_host("other.example.invalid")  # 別のホストは待たない
+    assert waits == [9.0]

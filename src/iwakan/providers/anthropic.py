@@ -11,7 +11,8 @@ import os
 import threading
 
 from . import _http
-from .base import Messages, Provider, ProviderError
+from .base import Messages, Provider, ProviderError, record_usage
+from .base import _count as _n
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
@@ -61,9 +62,14 @@ class AnthropicProvider(Provider):
     def _post(self, body: dict) -> dict:
         headers = {"x-api-key": self.api_key, "anthropic-version": API_VERSION}
         try:
-            return _http.post_json(self.api_url, body, headers, timeout=self.timeout)
+            data = _http.post_json(self.api_url, body, headers, timeout=self.timeout)
         except _http.HTTPError as e:
             raise ProviderError(str(e)) from e
+        u = data.get("usage") if isinstance(data, dict) else None
+        if isinstance(u, dict):
+            read = _n(u.get("cache_read_input_tokens"))
+            record_usage(_n(u.get("input_tokens")) + read + _n(u.get("cache_creation_input_tokens")), read, u.get("output_tokens"), 0)
+        return data
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         tokens = self.max_tokens

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from typing import Any
 
 from ._http import ProviderError, parse_json_lenient
@@ -9,6 +10,40 @@ from ._http import ProviderError, parse_json_lenient
 Messages = list[dict[str, str]]  # {"role": "system" | "user" | "assistant", "content": str}
 
 RETRY_JSON_MESSAGE = "直前の返答は JSON として読めませんでした。指定の形式の JSON だけを返してください。"
+
+
+USAGE_KEYS = ("input_tokens", "cached_input_tokens", "output_tokens", "thinking_tokens")
+
+_usage = threading.local()
+
+
+def start_usage() -> None:
+    """このスレッドで、これから送るリクエストのトークン数を数え始める。"""
+    _usage.acc = {"requests": 0, **{k: 0 for k in USAGE_KEYS}}
+
+
+def take_usage() -> dict:
+    """start_usage からあとに数えた分を返して、数えるのをやめる。"""
+    acc = getattr(_usage, "acc", None)
+    _usage.acc = None
+    return acc or {"requests": 0, **{k: 0 for k in USAGE_KEYS}}
+
+
+def record_usage(input_tokens=0, cached_input_tokens=0, output_tokens=0, thinking_tokens=0) -> None:
+    """1回の応答のトークン数を足す。数え始めていなければ何もしない。
+
+    input_tokens はキャッシュから読んだ分を含む入力全体、output_tokens は思考を含む課金対象の出力。
+    """
+    acc = getattr(_usage, "acc", None)
+    if acc is None:
+        return
+    acc["requests"] += 1
+    for k, v in zip(USAGE_KEYS, (input_tokens, cached_input_tokens, output_tokens, thinking_tokens)):
+        acc[k] += _count(v)
+
+
+def _count(v: Any) -> int:
+    return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else 0
 
 
 class Provider:

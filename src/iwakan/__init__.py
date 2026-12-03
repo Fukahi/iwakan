@@ -53,6 +53,14 @@ def make_judge(
     return Judge(model, base_url=base_url, taxonomy=tax, cache=shared_cache, **opts)
 
 
+def _release(j) -> None:
+    """関数の中で作ったジャッジのスレッドとキャッシュの接続を閉じる (渡された judge は閉じない)。"""
+    j.close()
+    caches = {id(x.cache): x.cache for x in getattr(j, "judges", [j])}
+    for c in caches.values():
+        c.close()
+
+
 def check(
     text: str,
     context: str | None = None,
@@ -68,7 +76,11 @@ def check(
 ) -> Result:
     """1つの文を診断する。kw: only / skip / use / source_model。"""
     j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
-    return j.check(text, context, **kw)
+    try:
+        return j.check(text, context, **kw)
+    finally:
+        if judge is None:
+            _release(j)
 
 
 def check_many(
@@ -89,15 +101,19 @@ def check_many(
 
     judge を渡したときは、プロバイダへの同時呼び出しはその judge の上限 (既定 4) までになる。
     """
+    contexts = list(contexts) if contexts is not None else [None] * len(texts)
+    if len(contexts) != len(texts):
+        raise ValueError("texts と contexts の長さが違います")
     j = judge or make_judge(
         model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes,
         concurrency=concurrency,
     )
-    contexts = list(contexts) if contexts is not None else [None] * len(texts)
-    if len(contexts) != len(texts):
-        raise ValueError("texts と contexts の長さが違います")
-    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
-        return list(ex.map(lambda tc: j.check(tc[0], tc[1], **kw), zip(texts, contexts)))
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
+            return list(ex.map(lambda tc: j.check(tc[0], tc[1], **kw), zip(texts, contexts)))
+    finally:
+        if judge is None:
+            _release(j)
 
 
 def compare(
@@ -117,7 +133,11 @@ def compare(
     """2つの文を比べる。主な結果は density_winner (単独診断の密度が低い方)。
     winner は 2通りの順の答えが一致したときだけ "a" / "b"、割れたら "tie"。"""
     j = judge or make_judge(model, judges=judges, base_url=base_url, taxonomy=taxonomy, cache=cache, min_votes=min_votes)
-    return compare_with(j, text_a, text_b, context, **kw)
+    try:
+        return compare_with(j, text_a, text_b, context, **kw)
+    finally:
+        if judge is None:
+            _release(j)
 
 
 __all__ = [

@@ -14,6 +14,10 @@ def _isolate_env(monkeypatch, tmp_path):
     monkeypatch.setenv("IWAKAN_CACHE_DIR", str(tmp_path / "cache"))
     # 手元に agy があっても使わない (使うテストは偽の agy を用意する)
     monkeypatch.setenv("IWAKAN_AGY_COMMAND", "iwakan-test-no-such-agy")
+    # 429 の待ちはホストごとにプロセス全体で共有するので、テストの間で持ち越さない
+    from iwakan.providers import _http
+
+    _http._host_wait.clear()
 
 
 def fixed_judge(responses, **kw):
