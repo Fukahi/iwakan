@@ -71,10 +71,8 @@ def _norm(s: str) -> str:
     return "".join(unicodedata.normalize("NFKC", s).split())
 
 
-def iter_results(paths: Iterable[str | Path]) -> Iterable[dict | None]:
-    """結果の JSON / JSONL を読む。ディレクトリは中の *.json と *.jsonl を順に読む。
-    check のエラー行や壊れた行は None を返す (件数として数える)。
-    check の結果でも エラー行でもないもの (リプレイのプロンプトや応答など) は黙って飛ばす。"""
+def input_files(paths: Iterable[str | Path]) -> list[Path]:
+    """入力のファイル一覧。ディレクトリは中の *.json と *.jsonl に展開する。"""
     files: list[Path] = []
     for p in map(Path, paths):
         if p.is_dir():
@@ -83,7 +81,14 @@ def iter_results(paths: Iterable[str | Path]) -> Iterable[dict | None]:
             files.append(p)
         else:
             raise FileNotFoundError(f"見つかりません: {p}")
-    for f in files:
+    return files
+
+
+def iter_results(paths: Iterable[str | Path]) -> Iterable[dict | None]:
+    """結果の JSON / JSONL を読む。ディレクトリは中の *.json と *.jsonl を順に読む。
+    check のエラー行や壊れた行は None を返す (件数として数える)。
+    check の結果でも エラー行でもないもの (リプレイのプロンプトや応答など) は黙って飛ばす。"""
+    for f in input_files(paths):
         text = f.read_text(encoding="utf-8")
         if f.suffix == ".jsonl":
             objs = []

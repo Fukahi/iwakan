@@ -162,6 +162,8 @@ def _add_judge_opts(p: argparse.ArgumentParser) -> None:
 
 
 def _judge_from_args(a):
+    if a.api_key_env and not a.base_url:
+        raise ValueError("--api-key-env は --base-url と一緒に指定してください (OpenAI 本体には OPENAI_API_KEY を使います)")
     return make_judge(
         a.model,
         judges=_split_ids(a.judges),
@@ -239,11 +241,11 @@ def cmd_check(a) -> int:
             if a.out:
                 sink.close()
         print(f"{count}件を診断しました (指摘 {total}件、エラー {errors}件)", file=sys.stderr)
-        if hit_fail:
-            return EXIT_FOUND
-        # --fail-on (CI での実行) では、判定できなかった行が1件でもあれば失敗にする。見落としを防ぐため
+        # --fail-on (CI での実行) では、判定できなかった行が1件でもあれば、指摘の有無より先に終了コード2にする
         if errors and (a.fail_on is not None or errors == count):
             return EXIT_ERROR
+        if hit_fail:
+            return EXIT_FOUND
         return 0
 
     text = content.rstrip("\n") if a.input == "-" else content
@@ -345,9 +347,9 @@ def cmd_taxonomy(a) -> int:
 
 
 def cmd_rules(a) -> int:
-    from .rules import build_rules, iter_results
+    from .rules import build_rules, input_files, iter_results
 
-    _refuse_same_file(a.out, a.inputs)
+    _refuse_same_file(a.out, [str(f) for f in input_files(a.inputs)])  # ディレクトリの中のファイルも含める
     rs = build_rules(
         iter_results(a.inputs), taxonomy=load_taxonomy(a.taxonomy), min_count=a.min_count, top=a.top,
         examples=a.examples, min_confidence=a.min_confidence, min_severity=a.min_severity,

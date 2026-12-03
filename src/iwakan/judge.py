@@ -32,14 +32,24 @@ def _taxonomy_fingerprint(active) -> str:
 
 
 def _has_findings(raw) -> bool:
-    return isinstance(raw, dict) and isinstance(raw.get("findings"), list)
+    items = raw.get("findings") if isinstance(raw, dict) else None
+    return isinstance(items, list) and all(isinstance(it, dict) for it in items)
+
+
+_PREFER_ANSWERS = ("first", "second", "tie")
+
+
+def _prefer_answer(raw) -> str | None:
+    ans = raw.get("more_natural") if isinstance(raw, dict) else None
+    ans = ans.strip().lower() if isinstance(ans, str) else None
+    return ans if ans in _PREFER_ANSWERS else None
 
 
 def _clean(raw: dict, allowed: set[str]) -> list[dict]:
     """ジャッジの返り値を検査し、使える指摘だけを返す。"""
-    items = raw.get("findings") if isinstance(raw, dict) else None
-    if not isinstance(items, list):
-        raise JudgeError(f"findings がありません: {str(raw)[:200]}")
+    if not _has_findings(raw):  # 形式が壊れた応答を「指摘なし」として扱わない
+        raise JudgeError(f"findings の形式が正しくありません: {str(raw)[:200]}")
+    items = raw["findings"]
     out = []
     for it in items:
         if not isinstance(it, dict):
@@ -224,10 +234,13 @@ class Judge:
         """1通りの順で「どちらが自然か」を尋ねる。返り値は "first" / "second" / "tie"。"""
         messages, schema = build_preference_messages(first, second, context)
         raw, _ = self._call(
-            messages, schema, {"kind": "prefer", "first": first, "second": second, "context": context}, "report_preference"
+            messages, schema, {"kind": "prefer", "first": first, "second": second, "context": context}, "report_preference",
+            valid=lambda r: _prefer_answer(r) is not None,
         )
-        ans = str(raw.get("more_natural", "tie")).lower() if isinstance(raw, dict) else "tie"
-        return ans if ans in ("first", "second", "tie") else "tie"
+        ans = _prefer_answer(raw)
+        if ans is None:  # 壊れた応答を引き分けとして扱わない
+            raise JudgeError(f"more_natural の形式が正しくありません: {str(raw)[:200]}")
+        return ans
 
     def compare(self, a: str, b: str, context: str | None = None, **kw) -> CompareResult:
         return compare_with(self, a, b, context, **kw)

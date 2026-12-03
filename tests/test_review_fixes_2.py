@@ -143,3 +143,61 @@ def test_invalid_entry_already_in_cache_is_ignored(tmp_path):
 def _all_keys(cache):
     with cache._lock:
         return [row[0] for row in cache._con.execute("SELECT key FROM responses")]
+
+
+# ---------- 3回目のレビュー ----------
+
+def test_rules_out_inside_input_directory_is_refused(tmp_path):
+    d = tmp_path / "reports"
+    d.mkdir()
+    rep = d / "a.jsonl"
+    original = '{"text": "あ", "findings": []}\n'
+    rep.write_text(original, encoding="utf-8")
+    rc = cli.main(["rules", str(d), "--out", str(rep)])
+    assert rc != 0 and rep.read_text(encoding="utf-8") == original
+
+
+def test_api_key_env_without_base_url_is_refused(monkeypatch):
+    monkeypatch.setenv("MY_ROUTER_KEY", "router-key")
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    with pytest.raises(Exception):
+        make_provider("openai:gpt-4.1-mini", api_key_env="MY_ROUTER_KEY")
+    assert cli.main(["check", "あ", "--model", "openai:gpt-4.1-mini", "--api-key-env", "MY_ROUTER_KEY", "--no-cache"]) != 0
+
+
+def test_fail_on_errors_win_over_findings(tmp_path, monkeypatch, capsys):
+    from iwakan.judge import Judge
+
+    real = Judge.check
+
+    def flaky(self, text, *a, **k):
+        if text == "壊れる":
+            raise JudgeError("判定できませんでした")
+        return real(self, text, *a, **k)
+
+    monkeypatch.setattr(Judge, "check", flaky)
+    src = tmp_path / "in.jsonl"
+    # 2行目は mock が重さ2以上で指摘する文
+    src.write_text('{"text": "壊れる"}\n{"text": "指摘を直して、dev に出し直しました。"}\n', encoding="utf-8")
+    rc = cli.main(["check", str(src), "--model", "mock", "--no-cache", "--fail-on", "1"])
+    rows = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
+    assert rows[1]["findings"] and rc == 2
+
+
+@pytest.mark.parametrize("bad", [{"findings": [None]}, {"findings": ["x"]}])
+def test_broken_finding_items_are_error_not_cached(tmp_path, bad):
+    cache = Cache(tmp_path / "c.sqlite3")
+    j, prov = fixed_judge([bad, {"findings": []}], cache=cache)
+    with pytest.raises(JudgeError):
+        j.check("自然な文です。")
+    j.check("自然な文です。")
+    assert len(prov.calls) == 2
+
+
+@pytest.mark.parametrize("bad", [{}, {"more_natural": "A"}, {"more_natural": None}])
+def test_broken_preference_is_error_not_tie_and_not_cached(tmp_path, bad):
+    cache = Cache(tmp_path / "c.sqlite3")
+    j, prov = fixed_judge([bad, {"more_natural": "first"}], cache=cache)
+    with pytest.raises(JudgeError):
+        j.prefer("あ", "い")
+    assert j.prefer("あ", "い") == "first" and len(prov.calls) == 2
