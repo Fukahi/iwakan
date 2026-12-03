@@ -88,10 +88,12 @@ class GeminiProvider(Provider):
 
     def complete(self, messages: Messages, schema: dict, *, schema_name: str = "result") -> dict:
         def send(msgs: Messages) -> str:
+            # 並列の呼び出しが先に _use_seed を変えても、この呼び出しが実際に送った設定で再試行を判断する
+            with_seed = self._use_seed and not self.thinking_level
             try:
-                data = self._post(self.build_body(msgs, schema, seed=self._use_seed))
+                data = self._post(self.build_body(msgs, schema, seed=with_seed))
             except _http.HTTPError as e:
-                if e.status == 400 and self._use_seed and "seed" in e.body.lower():
+                if e.status == 400 and with_seed and "seed" in e.body.lower():
                     self._use_seed = False
                     data = self._post(self.build_body(msgs, schema, seed=False))
                 else:

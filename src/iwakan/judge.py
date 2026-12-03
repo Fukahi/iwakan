@@ -37,6 +37,16 @@ def _has_findings(raw) -> bool:
     return isinstance(items, list) and all(isinstance(it, dict) for it in items)
 
 
+def _complete_findings(raw) -> bool:
+    """キャッシュしてよい応答か。どの指摘にも引用 (空でない文字列) があること。
+
+    引用のない要素 (空の {} など) は使えないので読み飛ばすが、その応答はキャッシュせず、再実行で尋ね直す。
+    """
+    return _has_findings(raw) and all(
+        isinstance(it.get("quote"), str) and it["quote"].strip() for it in raw["findings"]
+    )
+
+
 _PREFER_ANSWERS = ("first", "second", "tie")
 
 
@@ -122,6 +132,22 @@ class Judge:
             limit = min(limit, max(1, int(cap)))
         self.max_concurrency = limit
         self._slots = threading.BoundedSemaphore(limit)
+        # 長文のチャンク用のスレッドプール。ジャッジごとに1つを共有し、行ごとに作らない (スレッド数を上限の分に抑える)
+        self._pool: ThreadPoolExecutor | None = None
+        self._pool_guard = threading.Lock()
+
+    def _chunk_pool(self) -> ThreadPoolExecutor:
+        with self._pool_guard:
+            if self._pool is None:
+                self._pool = ThreadPoolExecutor(max_workers=self.max_concurrency, thread_name_prefix="iwakan-chunk")
+            return self._pool
+
+    def close(self) -> None:
+        """チャンク用のスレッドプールを閉じる。閉じたあとも check は使える (必要になればプールを作り直す)。"""
+        with self._pool_guard:
+            pool, self._pool = self._pool, None
+        if pool is not None:
+            pool.shutdown(wait=True)
 
     @property
     def label(self) -> str:
@@ -207,14 +233,20 @@ class Judge:
                 schema,
                 {"kind": "check", "text": ch.text, "prev": ch.prev_paragraph, "context": context, "categories": fp},
                 "report_findings",
-                valid=_has_findings,
+                valid=_complete_findings,
             )
 
         # 呼び出しはチャンクごとに並列で送り、引用の位置特定は本文の順に1つずつ行う (結果は直列と同じになる)
-        answers = _map_ordered(ask, chunks, self.max_concurrency)
+        if self.max_concurrency <= 1 or len(chunks) <= 1:
+            answers = [ask(ch) for ch in chunks]
+        else:
+            answers = _map_ordered(ask, chunks, self._chunk_pool())
         for ch, (raw, cached) in zip(chunks, answers):
             all_cached = all_cached and cached
-            for it in _clean(raw, allowed):
+            items = _clean(raw, allowed)
+            # 引用のない要素は位置を特定できないので、読み飛ばした指摘として数える
+            dropped += sum(1 for it in raw["findings"] if not (isinstance(it.get("quote"), str) and it["quote"].strip()))
+            for it in items:
                 cat_used = used.setdefault(it["category"], set())
                 local_used = {(s - ch.start, e - ch.start) for s, e in cat_used if ch.start <= s < ch.end}
                 pos = locate(ch.text, it["quote"], local_used)
@@ -289,18 +321,15 @@ class Judge:
                 meta.pop(k, None)
 
 
-def _map_ordered(fn, items, workers: int) -> list:
-    """items に fn を並列で当て、items と同じ順の結果を返す。
+def _map_ordered(fn, items, pool: ThreadPoolExecutor) -> list:
+    """items に fn を pool で並列に当て、items と同じ順の結果を返す。
 
     すべての呼び出しが終わるのを待ってから、items の順で最初の例外を送出する
     (成功した分はキャッシュに入るので、再実行したときに送り直さない)。
+    fn は pool に別の仕事を投げないこと (同じ pool の中で待つと詰まる)。
     """
-    items = list(items)
-    if workers <= 1 or len(items) <= 1:
-        return [fn(it) for it in items]
-    with ThreadPoolExecutor(max_workers=min(workers, len(items))) as ex:
-        futures = [ex.submit(fn, it) for it in items]
-        wait(futures)
+    futures = [pool.submit(fn, it) for it in items]
+    wait(futures)
     return [f.result() for f in futures]
 
 

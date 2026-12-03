@@ -48,6 +48,24 @@ def _read_input(arg: str, *, literal: bool = False) -> tuple[str, str]:
     return "text", arg
 
 
+def _same_path(out: str | None, path) -> bool:
+    if not out or not os.path.exists(out):
+        return False
+    try:
+        return os.path.samefile(out, path)
+    except OSError:
+        return False
+
+
+def _is_rules_output(path) -> bool:
+    """iwakan rules --format json の出力か。"""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    return isinstance(data, dict) and isinstance(data.get("rules"), list) and "skipped_rows" in data
+
+
 def _refuse_same_file(out: str | None, inputs) -> None:
     """--out が入力と同じファイル (別名やリンクを含む) なら止める。書き込みで入力が消えるため。"""
     if not out or not os.path.exists(out):
@@ -210,6 +228,8 @@ def cmd_check(a) -> int:
     if kind == "jsonl":
         rows = _jsonl_rows(content)
         texts = [str(r.get(a.field, "")) for r in rows]
+        # 本文の列がない行は、空の本文として「指摘なし」にせず、エラー行にする (列名の指定違いで CI が通らないように)
+        missing = {i for i, r in enumerate(rows) if r.get(a.field) is None}
         contexts = [(r.get(a.context_field) if a.context_field else None) or a.context for r in rows]
         _guard_cost(a, texts, contexts)
         judge = _judge_from_args(a)
@@ -217,6 +237,8 @@ def cmd_check(a) -> int:
 
         def run(i: int) -> dict:
             try:
+                if i in missing:
+                    raise JudgeError(f"列 {a.field} がありません。本文の列は --field で指定します")
                 res = judge.check(texts[i], contexts[i], source_model=a.source_model, **kw)
                 d = res.to_dict()
             except JudgeError as e:
@@ -350,9 +372,16 @@ def cmd_taxonomy(a) -> int:
 def cmd_rules(a) -> int:
     from .rules import build_rules, input_files, iter_results
 
-    _refuse_same_file(a.out, [str(f) for f in input_files(a.inputs)])  # ディレクトリの中のファイルも含める
+    # --out が入力と同じファイルなら止める。ただし、ディレクトリの中にある --out が前回の rules の JSON 出力なら、
+    # 入力から外して続ける (同じコマンドを再実行できるように)。直接指定したファイルは外さない
+    explicit = [Path(p) for p in a.inputs if not os.path.isdir(p)]
+    files = [
+        f for f in input_files(a.inputs)
+        if f in explicit or not (_same_path(a.out, f) and _is_rules_output(f))
+    ]
+    _refuse_same_file(a.out, [str(f) for f in files])
     rs = build_rules(
-        iter_results(a.inputs), taxonomy=load_taxonomy(a.taxonomy), min_count=a.min_count, top=a.top,
+        iter_results(files), taxonomy=load_taxonomy(a.taxonomy), min_count=a.min_count, top=a.top,
         examples=a.examples, min_confidence=a.min_confidence, min_severity=a.min_severity,
     )
     text = json.dumps(rs.to_dict(), ensure_ascii=False, indent=2) + "\n" if a.format == "json" else rs.to_markdown(a.title)

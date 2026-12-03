@@ -57,7 +57,7 @@ Anthropic や OpenAI の結果は標準の判定役とは傾向が違うこと�
 
 CLI を入れずに、チャットの AI に同じ基準で診断させる版です。短い文章の推敲向けの簡易版で、CLI と同じ結果になるとは限りません。
 
-- **スキル** (`lite/skill/iwakan-lite/`): Claude Code や Codex など、SKILL.md 形式のスキルに対応したツール向けです。フォルダごとスキルの置き場所にコピーします (Claude Code なら `~/.claude/skills/` かプロジェクトの `.claude/skills/`)。iwakan CLI が使えればそれで診断し、なければ AI 自身が `criteria.md` の基準で判定して、`verify_quotes.py` で引用が本文にあるかを確かめます。
+- **スキル** (`lite/skill/iwakan-lite/`): Claude Code や Codex など、SKILL.md 形式のスキルに対応したツール向けです。フォルダごとスキルの置き場所にコピーします (Claude Code なら `~/.claude/skills/` かプロジェクトの `.claude/skills/`)。AI 自身が `criteria.md` の基準で判定し、`verify_quotes.py` で引用が本文にあるかを確かめます。本文は会話の外へ送りません。iwakan CLI で診断してほしいと頼んだときだけ、AI が本文の送り先 (判定役) を示して選ばせ、選んだ送り先を `--model` で指定して CLI を使います。
 - **貼り付け用のプロンプト** (`lite/prompt.md`): ChatGPT の GPTs やプロジェクトの指示、claude.ai のプロジェクトの指示などに、中身をそのまま貼ります。
 
 CLI と比べて、次の点が弱くなります。
