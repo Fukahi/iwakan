@@ -182,3 +182,21 @@ def test_429_honours_gemini_retry_delay_in_body(monkeypatch):
 def test_429_without_hint_uses_backoff(monkeypatch):
     (w,) = _run_429(monkeypatch, {"Retry-After": "soon"})
     assert 2 <= w < 3
+
+
+# ---------- iwakan rules: 例の選び方 ----------
+
+def test_rules_examples_skip_quotes_contained_in_others():
+    from iwakan.rules import build_rules
+
+    def f(q, s, n=1):
+        return [{"quote": q, "suggestion": s, "category": "R1", "severity": 2, "confidence": 0.9}] * n
+
+    rows = [{"findings": f("確認することができます", "確認できます", 5) + f("ことができます", "できます", 4)
+             + f("実行することができます", "実行できます", 3) + f("させていただきます", "します", 2)}]
+    (rule,) = build_rules(rows, examples=3).rules
+    bads = [e.bad for e in rule.examples]
+    assert bads == ["確認することができます", "実行することができます", "させていただきます"]
+    # 例が足りないときは、含まれる引用も使う
+    (rule,) = build_rules(rows, examples=4).rules
+    assert [e.bad for e in rule.examples][-1] == "ことができます"

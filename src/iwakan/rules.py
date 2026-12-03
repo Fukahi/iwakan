@@ -1,7 +1,7 @@
 """check の結果を集計して、CLAUDE.md などに貼れる書き方ルールを作る (iwakan rules)。
 
 LLM は呼ばない。ルールの文は分類表の rule (なければ名前と説明) から作り、
-例は指摘の quote → suggestion から、よく出るものを選ぶ。
+例は指摘の quote → suggestion から、よく出るものを選ぶ。片方がもう片方を含む引用は、ほかに例がないときだけ使う。
 """
 from __future__ import annotations
 
@@ -172,15 +172,23 @@ def build_rules(
             best = max(int(g.get("severity", 1)) * (g.get("confidence") or 0.5) for g in group)
             return (bool(sug), len(group), best)
 
-        exs = []
-        used_quotes = set()
+        # 同じ引用は1回だけ。片方がもう片方を含む引用 (「ことができます」と「確認することができます」) は
+        # ほぼ同じ例なので後回しにし、例が足りないときだけ使う
+        picked: list[tuple[str, list[dict]]] = []
+        overlapping: list[tuple[str, list[dict]]] = []
+        seen_quotes: set[str] = set()
         for (q, _), group in sorted(pairs.items(), key=score, reverse=True):
-            if q in used_quotes:
+            if q in seen_quotes:
                 continue
-            used_quotes.add(q)
-            exs.append(Example(bad=group[0]["quote"], good=group[0].get("suggestion") or "", count=len(group)))
-            if len(exs) >= examples:
-                break
+            seen_quotes.add(q)
+            if any(q in p or p in q for p, _g in picked):
+                overlapping.append((q, group))
+            else:
+                picked.append((q, group))
+        exs = [
+            Example(bad=group[0]["quote"], good=group[0].get("suggestion") or "", count=len(group))
+            for _q, group in (picked + overlapping)[:examples]
+        ]
         confs = [f["confidence"] for f in fs if isinstance(f.get("confidence"), (int, float))]
         rules.append(Rule(
             id=cat, name=name, rule=sentence, count=len(fs), texts=texts_with[cat],
