@@ -115,21 +115,22 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--workdir", default="/tmp")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--rewrite-only", action="store_true", help="書き直しだけをする (対応づけは scripts/bad_style_expand.py)")
     ap.add_argument("--out", default="runs/b1")
     args = ap.parse_args()
     WORKDIR = args.workdir
     out = Path(args.out)
     CALLS = out / "calls"
     rows = [json.loads(x) for x in Path(args.reports).read_text(encoding="utf-8").splitlines() if x.strip()]
-    rows = [r for r in rows if (r.get("timestamp") or "") < args.before]
+    rows = [r for r in rows if not r.get("timestamp") or r["timestamp"] < args.before]
     random.Random(args.seed).shuffle(rows)
     rows = rows[: args.n]
 
     def one(r):
         T = r["text"]
         bad = (call_raw(args.writer, P_BAD % T) or "").strip()
-        r2 = {"id": r["id"], "text": T, "bad": bad, "items": []}
-        if not bad:
+        r2 = {"id": r["id"], "genre": r.get("genre"), "text": T, "bad": bad, "items": []}
+        if not bad or args.rewrite_only:
             return r2
         items = (call(args.writer, P_ALIGN % (T, bad)) or {}).get("items") or []
         for it in items:
