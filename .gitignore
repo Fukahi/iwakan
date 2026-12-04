@@ -4,3 +4,4 @@ dist/
 __pycache__/
 .pytest_cache/
 annotate/dist/
+data/.cache/

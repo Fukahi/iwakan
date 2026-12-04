@@ -168,6 +168,102 @@ def wiki_items(n: int, rng: random.Random, dev_ratio: float, on_item=None) -> li
     return items
 
 
+DUMP_BASE = "https://archive.org/download/jawiki-20211201/jawiki-20211201-pages-articles-multistream"
+
+
+def _dump_offsets(cache: Path) -> list[int]:
+    """multistream の索引から、ストリーム (約100ページずつ) の開始位置を返す。索引は約27MB。"""
+    import bz2
+    if not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(get(f"{DUMP_BASE}-index.txt.bz2"))
+    offs = []
+    last = None
+    for line in bz2.open(cache, "rt", encoding="utf-8"):
+        o = int(line.split(":", 1)[0])
+        if o != last:
+            offs.append(o)
+            last = o
+    return offs
+
+
+def _get_range(url: str, start: int, end: int) -> bytes:
+    for i in range(6):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": f"bytes={start}-{end - 1}"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            print(f"retry range: {e}", file=sys.stderr)
+            time.sleep(min(60, 5 * 2 ** i))
+    raise RuntimeError("range fetch failed")
+
+
+def _wikitext_paragraphs(wt: str) -> list[str]:
+    """ウィキ記法から本文の段落だけを取り出す。見出し・表・箇条書き・テンプレート・脚注は捨てる。"""
+    import mwparserfromhell
+    code = mwparserfromhell.parse(wt)
+    for node in list(code.ifilter_tags(recursive=False)):
+        if str(node.tag).lower() in ("ref", "table", "gallery", "math", "references", "div", "small"):
+            try:
+                code.remove(node)
+            except ValueError:
+                pass
+    text = code.strip_code(normalize=True, collapse=True)
+    paras = []
+    for block in re.split(r"\n\s*\n", text):
+        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        # 見出し・箇条書き・表の残り・画像の説明らしき行を落とす
+        lines = [ln for ln in lines if not re.match(r"^(=|\*|#|;|:|\||!|\{|thumb|サムネイル)", ln) and "。" in ln]
+        if lines:
+            p = "".join(lines)
+            p = re.sub(r"（\s*[、，,；;]?\s*）|\(\s*\)", "", p)  # テンプレートを消した跡の空の括弧
+            paras.append(p)
+    return paras
+
+
+def wiki_dump_items(n: int, rng: random.Random, dev_ratio: float, skip: set | None = None) -> list[dict]:
+    """archive.org の jawiki-20211201 ダンプ (2021-12-01 時点) から記事を取る。版の日時を記録する。
+    翻訳記事 (「翻訳」テンプレートや「英語版」への言及があるもの) は除く。"""
+    import bz2
+    import xml.etree.ElementTree as ET
+    offs = _dump_offsets(Path("data/.cache/jawiki-20211201-index.txt.bz2"))
+    url = f"{DUMP_BASE}.xml.bz2"
+    items: list[dict] = []
+    while len(items) < n:
+        k = rng.randrange(1, len(offs) - 1)
+        raw = bz2.decompress(_get_range(url, offs[k], offs[k + 1]))
+        root = ET.fromstring(b"<pages>" + raw + b"</pages>")
+        pages = [pg for pg in root.findall("page") if pg.findtext("ns") == "0" and pg.find("redirect") is None]
+        rng.shuffle(pages)
+        for pg in pages:
+            rev = pg.find("revision")
+            wt = rev.findtext("text") or ""
+            ts = rev.findtext("timestamp")
+            if not ts or ts >= CUTOFF or len(wt) < 2000:
+                continue
+            if re.search(r"\{\{\s*(翻訳|Translated|ページ番号|要出典範囲|独自研究|未検証|宣伝|大言壮語|正確性)", wt) or "英語版" in wt[:3000]:
+                continue  # 翻訳記事や、品質に問題の印が付いた記事は使わない
+            chunks = [c for c in merge_blocks(_wikitext_paragraphs(wt)) if ok_japanese(c)]
+            if not chunks:
+                continue
+            iid = f"wiki21-{pg.findtext('id')}"
+            if iid in (skip or ()):
+                continue
+            title = pg.findtext("title")
+            items.append({
+                "id": iid, "use": "tech", "scene": None, "text": rng.choice(chunks),
+                "source": f"https://ja.wikipedia.org/w/index.php?oldid={rev.findtext('id')}", "title": title,
+                "revision_timestamp": ts,
+                "generator": "human", "generator_family": "human",
+                "license": "CC BY-SA 3.0 (Wikipedia dump 2021-12-01)",
+                "split": split_of(iid, dev_ratio),
+            })
+            print(f"wiki-dump {len(items)}/{n} {title} ({ts})", file=sys.stderr)
+            break  # 同じストリームの記事は近いので、1つだけ取る
+    return items
+
+
 HF_ROWS = "https://datasets-server.huggingface.co/rows?dataset=wikimedia/wikipedia&config=20231101.ja&split=train"
 
 
@@ -253,8 +349,8 @@ def main() -> None:
     ap.add_argument("--aozora", type=int, default=150)
     ap.add_argument("--dev-ratio", type=float, default=0.4)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--wiki-source", choices=["hf", "api"], default="hf",
-                    help="hf: HF の 2023-11 ダンプ (速い)。api: 2022 年より前の版を API で取る (429 で遅い)")
+    ap.add_argument("--wiki-source", choices=["dump", "hf", "api"], default="dump",
+                    help="dump: archive.org の 2021-12-01 ダンプ (既定、2022年より前を保証)。hf: HF の 2023-11 ダンプ。api: API で 2022 年より前の版 (429 で遅い)")
     ap.add_argument("--out", default="data/human.jsonl")
     args = ap.parse_args()
     rng = random.Random(args.seed)
@@ -278,7 +374,9 @@ def main() -> None:
     n_wiki = sum(1 for d in existing.values() if d["use"] == "tech")
     if args.aozora > n_aoz:
         save(aozora_items(args.aozora - n_aoz, rng, args.dev_ratio, skip=set(existing)))
-    if args.wiki > n_wiki and args.wiki_source == "hf":
+    if args.wiki > n_wiki and args.wiki_source == "dump":
+        save(wiki_dump_items(args.wiki - n_wiki, rng, args.dev_ratio, skip=set(existing)))
+    elif args.wiki > n_wiki and args.wiki_source == "hf":
         save(wiki_hf_items(args.wiki - n_wiki, rng, args.dev_ratio, skip=set(existing)))
     elif args.wiki > n_wiki:
         wiki_items(args.wiki - n_wiki, rng, args.dev_ratio, on_item=lambda d: save([d]))
