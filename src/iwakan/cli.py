@@ -381,6 +381,51 @@ def cmd_compare(a) -> int:
     return 0
 
 
+def cmd_unfold(a) -> int:
+    from .providers import make_provider
+    from .unfold import render_unfold, unfold
+
+    kind, content = _read_input(a.input, literal=a.text)
+    if a.api_key_env and not a.base_url:
+        raise ValueError("--api-key-env は --base-url と一緒に指定してください")
+    provider = make_provider(a.model, base_url=a.base_url, api_key_env=a.api_key_env)
+    if kind == "jsonl":
+        rows = _jsonl_rows(content)
+        sink = open(a.out, "w", encoding="utf-8") if a.out else sys.stdout
+
+        def run(i: int) -> dict:
+            r = rows[i]
+            try:
+                if r.get(a.field) is None:
+                    raise ValueError(f"列 {a.field} がありません。本文の列は --field で指定します")
+                d = unfold(provider, str(r[a.field]), min_ratio=a.min_ratio, min_chars=a.min_chars).to_dict()
+            except (ProviderError, ValueError) as e:
+                d = {"error": str(e)}
+            return {"index": i, **({"id": r["id"]} if "id" in r else {}), **d}
+
+        n = errors = total = 0
+        try:
+            with ThreadPoolExecutor(max_workers=max(1, a.concurrency)) as ex:
+                for d in ex.map(run, range(len(rows))):
+                    sink.write(json.dumps(d, ensure_ascii=False) + "\n")
+                    sink.flush()
+                    n += 1
+                    errors += "error" in d
+                    total += d.get("summary", {}).get("count", 0)
+        finally:
+            if a.out:
+                sink.close()
+        print(f"{n}件を書き直して比べました (指摘 {total}件、エラー {errors}件)", file=sys.stderr)
+        return EXIT_ERROR if errors and errors == n else 0
+    text = content.rstrip("\n") if a.input == "-" else content
+    res = unfold(provider, text, min_ratio=a.min_ratio, min_chars=a.min_chars)
+    if a.json:
+        print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        print(render_unfold(res, top=a.top))
+    return 0
+
+
 def cmd_estimate(a) -> int:
     kind, content = _read_input(a.input, literal=a.text)
     if kind == "jsonl":
@@ -534,6 +579,22 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--json", action="store_true")
     _add_judge_opts(m)
     m.set_defaults(func=cmd_compare)
+
+    u = sub.add_parser("unfold", help="判定役に「あなたが悪いと思う文体で」書き直させ、大きく書き広げられた文を指摘する")
+    u.add_argument("input", help='文字列、ファイル、"-" (標準入力)、または .jsonl (バッチ)')
+    u.add_argument("--text", action="store_true", help="input を文字列そのものとして扱う")
+    u.add_argument("--json", action="store_true", help="JSON で出力する (書き直しの全文を含む)")
+    u.add_argument("--min-ratio", type=float, default=2.0, help="書き直しでこの倍率以上に広がった文を指摘する (既定: 2.0)")
+    u.add_argument("--min-chars", type=int, default=10, help="これより短い文は指摘しない (既定: 10字)")
+    u.add_argument("--top", type=int, help="広がりの大きい順に、この数だけ表示する")
+    u.add_argument("--model", help="判定役のモデル (check と同じ書き方。例: anthropic:claude-opus-5-5, replay:<フォルダ>)")
+    u.add_argument("--base-url", help="OpenAI 互換サーバーの URL")
+    u.add_argument("--api-key-env", help="--base-url の接続先に送るキーの環境変数名")
+    ub = u.add_argument_group("バッチ (.jsonl)")
+    ub.add_argument("--field", default="text", help="本文の列 (既定: text)")
+    ub.add_argument("--out", help="結果の書き出し先 (.jsonl)。省くと標準出力")
+    ub.add_argument("--concurrency", type=int, default=4, help="同時に処理する行の数 (既定: 4)")
+    u.set_defaults(func=cmd_unfold)
 
     e = sub.add_parser("estimate", help="実行前にトークン数と費用の目安を出す")
     e.add_argument("input")
