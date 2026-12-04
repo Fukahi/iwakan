@@ -85,11 +85,11 @@ def item_stats(gold: dict, row: dict | None, max_span: int) -> dict:
         st["neg_find"] = len(fs)
         st["neg_flag"] = int(bool(fs))
     else:
-        g = gold["findings"][0]
-        hit = [f for f in fs if isinstance(f.get("start"), int) and overlap_ok(f, g)]
-        st["cat"] = g["category"]
+        gs = gold["findings"]  # 1か所以上。どれか1つを拾えば当たり
+        hit = [f for f in fs if isinstance(f.get("start"), int) and any(overlap_ok(f, g) for g in gs)]
+        st["cat"] = gs[0]["category"]
         st["hit"] = int(bool(hit))
-        st["cat_ok"] = int(any(f.get("category") == g["category"] for f in hit))
+        st["cat_ok"] = int(any(f.get("category") == gs[0]["category"] for f in hit))
     st["dropped"] = row.get("meta", {}).get("dropped_findings", 0) or 0
     return st
 
@@ -229,7 +229,8 @@ def main() -> int:
                         fo.write(json.dumps({"run": name, "id": iid, "type": "FP_on_human", **{k: f.get(k) for k in ("category", "severity", "quote", "reason", "suggestion")}}, ensure_ascii=False) + "\n")
                 else:
                     gf = g["findings"][0]
-                    hit = [f for f in row.get("findings", []) if isinstance(f.get("start"), int) and overlap_ok(f, gf)]
+                    hit = [f for f in row.get("findings", []) if isinstance(f.get("start"), int)
+                           and any(overlap_ok(f, x) for x in g["findings"])]
                     if not hit:
                         fo.write(json.dumps({"run": name, "id": iid, "type": "FN_injected", "gold": gf,
                                              "predicted": [{k: f.get(k) for k in ("category", "quote")} for f in row.get("findings", [])]}, ensure_ascii=False) + "\n")

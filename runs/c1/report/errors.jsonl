@@ -1,0 +1,10 @@
+{"run": "0.4.0", "id": "aozora-047430+L4", "type": "FN_injected", "gold": {"start": 605, "end": 616, "quote": "成功（success）", "category": "L4", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-047430+S2", "type": "FN_injected", "gold": {"start": 558, "end": 561, "quote": "彼は、", "category": "S2", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-046142+S2", "type": "FN_injected", "gold": {"start": 329, "end": 333, "quote": "それは、", "category": "S2", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-042445+R2", "type": "FN_injected", "gold": {"start": 207, "end": 209, "quote": "です", "category": "R2", "severity": 2}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-004511+S2", "type": "FN_injected", "gold": {"start": 0, "end": 3, "quote": "彼は、", "category": "S2", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-047758+S2", "type": "FN_injected", "gold": {"start": 356, "end": 359, "quote": "私は、", "category": "S2", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-000572+R2", "type": "FN_injected", "gold": {"start": 620, "end": 622, "quote": "です", "category": "R2", "severity": 2}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-049754+R2", "type": "FN_injected", "gold": {"start": 403, "end": 405, "quote": "です", "category": "R2", "severity": 2}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-000235+S2", "type": "FN_injected", "gold": {"start": 496, "end": 499, "quote": "私は、", "category": "S2", "severity": 1}, "predicted": []}
+{"run": "0.4.0", "id": "aozora-046604+S2", "type": "FN_injected", "gold": {"start": 350, "end": 353, "quote": "私は、", "category": "S2", "severity": 1}, "predicted": []}
