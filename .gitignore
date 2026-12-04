@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 annotate/dist/
 data/.cache/
+# 作業中のキャッシュ。作り終えたら git add -f でまとめて入れる
+runs/s1/calls/
