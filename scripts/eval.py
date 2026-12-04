@@ -87,7 +87,8 @@ def item_stats(gold: dict, row: dict | None, max_span: int) -> dict:
     else:
         gs = gold["findings"]  # 1か所以上。どれか1つを拾えば当たり
         hit = [f for f in fs if isinstance(f.get("start"), int) and any(overlap_ok(f, g) for g in gs)]
-        st["cat"] = gs[0]["category"]
+        src = "llm" if gold.get("annotator", "").startswith("inject:llm") else "rule"
+        st["cat"] = f"{src}:{gs[0]['category']}"
         st["hit"] = int(bool(hit))
         st["cat_ok"] = int(any(f.get("category") == gs[0]["category"] for f in hit))
     st["dropped"] = row.get("meta", {}).get("dropped_findings", 0) or 0
@@ -126,10 +127,16 @@ def aggregate(per_item: dict[str, list[dict]], gold: dict[str, dict]) -> dict:
             hit_n += h
             cat_ok += sum(r["cat_ok"] for r in ok) / k
     recall_by_cat = {c: round(sum(v) / len(v), 3) for c, v in sorted(cat_hit.items())}
+
+    def macro(prefix):
+        v = [x for c, x in recall_by_cat.items() if c.startswith(prefix)]
+        return round(statistics.mean(v), 3) if v else None
     return {
         "neg_fp_per_1k": round(neg_find / neg_chars * 1000, 3) if neg_chars else None,
         "neg_flag_rate": round(neg_flag / neg_n, 3) if neg_n else None,
         "inj_recall_macro": round(statistics.mean(recall_by_cat.values()), 3) if recall_by_cat else None,
+        "inj_recall_rule": macro("rule:"),
+        "inj_recall_llm": macro("llm:"),
         "inj_recall_by_cat": recall_by_cat,
         "inj_cat_acc": round(cat_ok / hit_n, 3) if hit_n else None,
         "spec_ok": round(1 - viol / n_f_total, 4) if n_f_total else 1.0,
@@ -142,9 +149,33 @@ def aggregate(per_item: dict[str, list[dict]], gold: dict[str, dict]) -> dict:
     }
 
 
+def rep_agreement(reps, ids) -> float | None:
+    """反復1と2の指摘の一致率 (位置が重なる組の数 ×2 / 両方の指摘数の和)。判定の揺れの床。"""
+    if len(reps) < 2:
+        return None
+    match = total = 0
+    for iid in ids:
+        a, b = reps[0].get(iid), reps[1].get(iid)
+        if not a or not b or a.get("error") or b.get("error"):
+            continue
+        fa = [f for f in a.get("findings", []) if isinstance(f.get("start"), int)]
+        fb = [f for f in b.get("findings", []) if isinstance(f.get("start"), int)]
+        used = set()
+        for f in fa:
+            for j, g in enumerate(fb):
+                if j not in used and overlap_ok(f, g):
+                    used.add(j)
+                    match += 1
+                    break
+        total += len(fa) + len(fb)
+    return round(2 * match / total, 3) if total else None
+
+
 def score_run(reps, gold, ids, max_span) -> tuple[dict, dict[str, list[dict]]]:
     per_item = {iid: [item_stats(gold[iid], rep.get(iid), max_span) for rep in reps] for iid in ids}
-    return aggregate(per_item, gold), per_item
+    m = aggregate(per_item, gold)
+    m["rep_agreement"] = rep_agreement(reps, ids)
+    return m, per_item
 
 
 def bootstrap_diff(base_pi, cand_pi, gold, ids, key, n=2000, seed=0) -> tuple[float, float]:
@@ -210,7 +241,7 @@ def main() -> int:
     diffs = {}
     for name, _ in runs[1:]:
         diffs[name] = {k: bootstrap_diff(per[base], per[name], gold, ids, k, n=args.boot)
-                       for k in ("neg_fp_per_1k", "inj_recall_macro", "neg_flag_rate")}
+                       for k in ("neg_fp_per_1k", "inj_recall_macro", "inj_recall_llm", "neg_flag_rate")}
     out = {"split": args.split, "n_items": len(ids), "baseline": base, "metrics": report, "diff_ci95_vs_baseline": diffs}
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
@@ -237,9 +268,9 @@ def main() -> int:
                     elif not any(f.get("category") == gf["category"] for f in hit):
                         fo.write(json.dumps({"run": name, "id": iid, "type": "wrong_category", "gold": gf,
                                              "predicted": [{k: f.get(k) for k in ("category", "quote", "reason")} for f in hit]}, ensure_ascii=False) + "\n")
-        lines = [f"# eval ({args.split}, {len(ids)} 文)", "", "| run | 誤検出/1000字 | 指摘された人間文 | 注入の再現率 (分類平均) | 分類一致 | 仕様遵守 | 指摘数比 |", "|---|---|---|---|---|---|---|"]
+        lines = [f"# eval ({args.split}, {len(ids)} 文)", "", "| run | 誤検出/1000字 | 指摘された人間文 | 再現率 (全分類平均) | 規則注入 | LLM 注入 | 分類一致 | 仕様遵守 | 指摘数比 |", "|---|---|---|---|---|---|---|---|---|"]
         for name, m in report.items():
-            lines.append(f"| {name} | {m['neg_fp_per_1k']} | {m['neg_flag_rate']} | {m['inj_recall_macro']} | {m['inj_cat_acc']} | {m['spec_ok']} | {m['count_ratio']} |")
+            lines.append(f"| {name} | {m['neg_fp_per_1k']} | {m['neg_flag_rate']} | {m['inj_recall_macro']} | {m['inj_recall_rule']} | {m['inj_recall_llm']} | {m['inj_cat_acc']} | {m['spec_ok']} | {m['count_ratio']} |")
         for name, d in diffs.items():
             lines += ["", f"## {name} − {base} (95% 区間)", *[f"- {k}: {v}" for k, v in d.items()]]
         (od / "diff.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -7,14 +7,16 @@
    "neg_fp_per_1k": 0.0,
    "neg_flag_rate": 0.0,
    "inj_recall_macro": 0.827,
+   "inj_recall_rule": 0.827,
+   "inj_recall_llm": null,
    "inj_recall_by_cat": {
-    "D1": 1.0,
-    "D2": 1.0,
-    "D3": 1.0,
-    "D4": 1.0,
-    "L4": 1.0,
-    "R2": 0.625,
-    "S2": 0.167
+    "rule:D1": 1.0,
+    "rule:D2": 1.0,
+    "rule:D3": 1.0,
+    "rule:D4": 1.0,
+    "rule:L4": 1.0,
+    "rule:R2": 0.625,
+    "rule:S2": 0.167
    },
    "inj_cat_acc": 1.0,
    "spec_ok": 1.0,
@@ -24,6 +26,7 @@
    "errors": 0,
    "n_negative": 27,
    "n_injected": 54,
+   "rep_agreement": 0.964,
    "repeats": 2,
    "count_ratio": 1.0,
    "goal": {
@@ -36,14 +39,16 @@
    "neg_fp_per_1k": 0.0,
    "neg_flag_rate": 0.0,
    "inj_recall_macro": 0.814,
+   "inj_recall_rule": 0.814,
+   "inj_recall_llm": null,
    "inj_recall_by_cat": {
-    "D1": 1.0,
-    "D2": 1.0,
-    "D3": 1.0,
-    "D4": 1.0,
-    "L4": 0.929,
-    "R2": 0.688,
-    "S2": 0.083
+    "rule:D1": 1.0,
+    "rule:D2": 1.0,
+    "rule:D3": 1.0,
+    "rule:D4": 1.0,
+    "rule:L4": 0.929,
+    "rule:R2": 0.688,
+    "rule:S2": 0.083
    },
    "inj_cat_acc": 1.0,
    "spec_ok": 1.0,
@@ -53,6 +58,7 @@
    "errors": 0,
    "n_negative": 27,
    "n_injected": 54,
+   "rep_agreement": 0.952,
    "repeats": 2,
    "count_ratio": 0.938,
    "goal": {
@@ -70,7 +76,11 @@
    ],
    "inj_recall_macro": [
     -0.045,
-    0.02
+    0.016
+   ],
+   "inj_recall_llm": [
+    NaN,
+    NaN
    ],
    "neg_flag_rate": [
     0.0,
