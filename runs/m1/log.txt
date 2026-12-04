@@ -1,1 +1,23 @@
 指摘 397 件 (claude 279, human 118)
+{
+ "claude": {
+  "findings": 279,
+  "detected": 121,
+  "better": 92,
+  "same_meaning": 182,
+  "mistakes": 33,
+  "chars": 120358,
+  "mistakes_per_1k": 0.27,
+  "pass_rate": 0.118
+ },
+ "human": {
+  "findings": 118,
+  "detected": 81,
+  "better": 79,
+  "same_meaning": 74,
+  "mistakes": 33,
+  "chars": 43725,
+  "mistakes_per_1k": 0.75,
+  "pass_rate": 0.28
+ }
+}
