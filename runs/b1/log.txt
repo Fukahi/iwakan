@@ -1,0 +1,13 @@
+{
+ "texts": 20,
+ "rewritten": 20,
+ "chars_original": 20455,
+ "chars_bad": 40491,
+ "items_by_kind": {
+  "飾り": 272,
+  "言い換え": 168,
+  "情報": 36,
+  "繰り返し": 56
+ },
+ "findings": 27
+}
