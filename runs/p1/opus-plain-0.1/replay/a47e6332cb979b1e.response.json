@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "MD-5500商品概要",
+   "category": "D4",
+   "severity": 2,
+   "reason": "出典表記の残りが本文にそのまま入っており、文として成り立っていない。",
+   "suggestion": "",
+   "confidence": 0.8
+  },
+  {
+   "quote": "作成する事が可能であると知られている",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「〜する事が可能である」に「と知られている」が重なって回りくどく、翻訳調に聞こえる。",
+   "suggestion": "作成できることが知られている",
+   "confidence": 0.75
+  },
+  {
+   "quote": "重用される",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「重用」はふつう人を重要な役職に用いるときの語で、機器に使うと少し座りが悪い。",
+   "suggestion": "重宝される",
+   "confidence": 0.55
+  },
+  {
+   "quote": "特色印刷の機能を有する点は",
+   "category": "R1",
+   "severity": 1,
+   "reason": "「機能を有する点は」が硬く、この長い一文が重く感じられる。",
+   "suggestion": "特色印刷ができる点は",
+   "confidence": 0.4
+  }
+ ]
+}

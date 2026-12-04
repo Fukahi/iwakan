@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "上、のスペイン陣地への攻撃",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「の」の前にあるはずの地名が抜けていて、どこの陣地への攻撃なのかが分からない。",
+   "suggestion": "上、（地名）のスペイン陣地への攻撃",
+   "confidence": 0.85
+  },
+  {
+   "quote": "フアン・アントニオ・ポランコ将軍、、ベニート・モンシオン",
+   "category": "D4",
+   "severity": 3,
+   "reason": "読点が二つ続いている。間にあるはずの人名が抜けたと考えられる。",
+   "suggestion": "フアン・アントニオ・ポランコ将軍、（人名）、ベニート・モンシオン",
+   "confidence": 0.85
+  },
+  {
+   "quote": "1865年1月にはが後任の大統領",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「には」と「が」の間に人名がなく、誰が後任の大統領になったのかが分からない。",
+   "suggestion": "1865年1月には（人名）が後任の大統領",
+   "confidence": 0.85
+  },
+  {
+   "quote": "終局に迎えており",
+   "category": "L2",
+   "severity": 2,
+   "reason": "助詞の誤り。「終局を迎える」とするのが正しい。",
+   "suggestion": "終局を迎えており",
+   "confidence": 0.9
+  },
+  {
+   "quote": "リスクを冒したくなく",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜したくなく」の連用中止は硬く、ぎこちない。",
+   "suggestion": "危険を冒すことを望まず",
+   "confidence": 0.5
+  },
+  {
+   "quote": "各地で反乱を起こした将軍たちが相次いで政府に反旗を翻し",
+   "category": "D2",
+   "severity": 2,
+   "reason": "「反乱を起こした」と「反旗を翻し」が同じことを言っていて、意味が重複している。",
+   "suggestion": "各地で将軍たちが相次いで政府に反旗を翻し",
+   "confidence": 0.75
+  },
+  {
+   "quote": "同年の暮れには",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「1865年末には」と時期の表現が重なり、冗長。",
+   "suggestion": "ほどなく",
+   "confidence": 0.5
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "書き手は、まず Claude（Sonnet と Opus）です。",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「書き手は〜です」は主題と述語のつながりが弱く、少しぎこちない。何をするのかを動詞で書いたほうが自然。",
+   "suggestion": "続きを書かせるのは、まず Claude（Sonnet と Opus）です。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "AI の文に人間の文より多く指摘するか",
+   "category": "S1",
+   "severity": 1,
+   "reason": "指摘する主体（判定役）が書かれておらず、「〜に〜より多く指摘する」という組み立ても読みにくい。",
+   "suggestion": "AI の文のほうが人間の文より指摘が多いか",
+   "confidence": 0.55
+  },
+  {
+   "quote": "それがどの分類で起きるか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「それ」が何を指すのかはっきりせず、「分類で起きる」も意味がぼやけている。",
+   "suggestion": "差がどの分類に表れるか",
+   "confidence": 0.45
+  },
+  {
+   "quote": "不自然に書かせはしません",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「とだけ頼み」と内容が重なる。また「書かせはしません」は、強調の形がやや唐突。",
+   "suggestion": "わざと不自然に書かせることはしません",
+   "confidence": 0.35
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "拾う力は Sonnet と同じで、人間の文への指摘は約4割少なくなります。",
+   "category": "D2",
+   "severity": 1,
+   "reason": "冒頭の「Opus は Sonnet と同じだけ拾い、人間の文への指摘は約4割少なくなりました」とほぼ同じ内容を繰り返している。",
+   "suggestion": "",
+   "confidence": 0.55
+  },
+  {
+   "quote": "人間の文の15%にしか指摘せず",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「〜の15%に指摘する」は、名詞の「指摘」と動詞の「指摘する」がつながらず、すわりが悪い。",
+   "suggestion": "人間の文のうち指摘したのは15%だけで",
+   "confidence": 0.5
+  },
+  {
+   "quote": "Wikipedia には Claude 系が多く指摘する",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜には…が指摘する」は助詞の組み合わせがぎこちない。何を指摘するのかもはっきりしない。",
+   "suggestion": "Claude 系は Wikipedia の文への指摘が多い",
+   "confidence": 0.55
+  },
+  {
+   "quote": "8〜10割に何か指摘します",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「何か指摘します」は話し言葉のような言い方で、報告文では少しくだけて聞こえる。",
+   "suggestion": "8〜10割に何らかの指摘を付けます",
+   "confidence": 0.45
+  }
+ ]
+}

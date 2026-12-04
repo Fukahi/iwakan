@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "その会話は Fukahi/iwakan を取り込むのにあなたの許可が必要で、許可待ちになっています",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「会話」が何を指すのかすぐには分からず、「〜するのに許可が必要で、許可待ち」と「許可」が二度続くので文が重く感じます。",
+   "suggestion": "ただ、その会話で Fukahi/iwakan を取り込もうとしたところ、あなたの許可待ちで止まっています",
+   "confidence": 0.55
+  },
+  {
+   "quote": "確認してもらいました",
+   "category": "S2",
+   "severity": 1,
+   "reason": "誰に確認してもらったのかが書かれていないため、「もらいました」の主体が曖昧です。",
+   "suggestion": "確認できました",
+   "confidence": 0.45
+  },
+  {
+   "quote": "人間の文",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「人間の文」は直訳的で、こなれていません。「人が書いた文」のほうが自然です。",
+   "suggestion": "人が書いた文",
+   "confidence": 0.5
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "民主くんのTwitterアカウントもこれに便乗し、自身のツイッターにて",
+   "category": "S2",
+   "severity": 2,
+   "reason": "主語の「Twitterアカウント」に「自身のツイッターにて」が続き、同じ媒体を二度言っていて重複しています。表記も「Twitter」と「ツイッター」が混ざっています。",
+   "suggestion": "民主くんのTwitterアカウントもこれに便乗し、",
+   "confidence": 0.75
+  },
+  {
+   "quote": "謝罪文を掲載する",
+   "category": "R2",
+   "severity": 1,
+   "reason": "前後の文はすべて過去形なのに、この文だけ現在形で終わっていて時制がそろっていません。",
+   "suggestion": "謝罪文を掲載した",
+   "confidence": 0.5
+  },
+  {
+   "quote": "これを受けて党の広報委員会は",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「これを受けて」はすでに前の文で使われており、同じつなぎ言葉が繰り返されて単調です。",
+   "suggestion": "党の広報委員会はこの事態を受け、",
+   "confidence": 0.5
+  }
+ ]
+}

@@ -40,3 +40,8 @@
 - ChatGPT と Fable のレビューを受けて、周回2までの Wikipedia の人間の文 (HF の 2023-11 ダンプ) は「人間が書いた」保証がないため、今後は使わない。見出しの残りや空の括弧も 44文中 27文に混ざっていた。
 - 代わりに archive.org の jawiki-20211201 ダンプ (2021-12-01 時点) から取る (build_corpus.py --wiki-source dump、既定)。各文に版の日時 (revision_timestamp、すべて 2022-01-01 より前) を記録する。翻訳記事と品質に問題の印が付いた記事は除き、見出し・表・箇条書き・脚注・空の括弧を取り除く。出力は data/human_wiki2021.jsonl。
 - 既存の周回1〜2の結果は記録として残す (runs/c1, runs/c2)。
+
+### 自然な LLM 文での評価 (2026-12-04)
+- data/eval_natural.jsonl (続きの対 360 + Claude Code の報告文 30) を Opus 0.3.0 / Sonnet 0.3.0 / Opus plain-0.1 で判定。runs/p1/。
+- 人間の続きのほうが LLM の続きより多く指摘される (例外: Opus が Sonnet の小説を判定、勝率 0.725)。plain-0.1 と 0.3.0 で区別力に差はない。
+- 次: 12/8 の Gemini の枠回復後に Gemini でも判定。目標指標は「勝率 (LLM > 人間)」と「人間の文の密度」に置き換えるのがよい。

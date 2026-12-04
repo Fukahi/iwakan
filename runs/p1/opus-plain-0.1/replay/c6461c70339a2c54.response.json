@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "今のコードの時点で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「時点で」は時間を表す言い方で、コードの状態を言うにはやや不自然です。",
+   "suggestion": "今のコードのままでも",
+   "confidence": 0.5
+  },
+  {
+   "quote": "人間の文の取り込み",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人間の文」が何を指すのかぼやけていて、伝わりにくいです。",
+   "suggestion": "人間が書いた文の取り込み",
+   "confidence": 0.4
+  }
+ ]
+}

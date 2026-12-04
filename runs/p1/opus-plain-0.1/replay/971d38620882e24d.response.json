@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "重用される",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「重用」は主に人を重要な地位に就けて用いる意味で使う語です。機器や道具に使うと不自然です。",
+   "suggestion": "重宝される",
+   "confidence": 0.7
+  },
+  {
+   "quote": "MD-5500商品概要",
+   "category": "D4",
+   "severity": 2,
+   "reason": "出典の注記が本文に混ざったまま残っており、文として成り立っていません。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "作成する事が可能であると知られている",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜する事が可能である」は翻訳調で回りくどい言い方です。「知られている」とのつながりもぎこちなくなっています。",
+   "suggestion": "作成できることが知られている",
+   "confidence": 0.65
+  }
+ ]
+}

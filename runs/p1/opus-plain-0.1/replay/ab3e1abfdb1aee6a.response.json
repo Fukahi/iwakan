@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "民主くんのTwitterアカウントもこれに便乗し、自身のツイッターにて",
+   "category": "D2",
+   "severity": 2,
+   "reason": "「Twitterアカウント」と「自身のツイッターにて」で同じ内容を二度述べています。また、「Twitter」と「ツイッター」の表記が混ざっています。",
+   "suggestion": "民主くんのTwitterアカウントもこれに便乗し、",
+   "confidence": 0.75
+  },
+  {
+   "quote": "謝罪文を掲載する",
+   "category": "S3",
+   "severity": 1,
+   "reason": "前後が過去形で書かれている中で、この文末だけ現在形になっていて、時制がそろっていません。",
+   "suggestion": "謝罪文を掲載した",
+   "confidence": 0.55
+  },
+  {
+   "quote": "「民主くん（@minshu_kun）」が事実上のなりすましであることを認めた",
+   "category": "S2",
+   "severity": 1,
+   "reason": "同じ文の中でアカウント名を括弧書きで2回繰り返していて、くどく感じます。",
+   "suggestion": "同アカウントが事実上のなりすましであることを認めた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "民主党が民進党として改称・結成された",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「として」と「改称・結成」の組み合わせがかみ合わず、不自然です。",
+   "suggestion": "民主党が改称して民進党が結成された",
+   "confidence": 0.5
+  },
+  {
+   "quote": "公認・引退をかけたゲーム",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「公認・引退をかけた」では、何をかけて争ったのかがはっきりしません。",
+   "suggestion": "公認継続か引退かをかけたゲーム",
+   "confidence": 0.55
+  },
+  {
+   "quote": "今後再就職先を探すとしていた。",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文の主語が「ゲーム」なので、この文の主語が民主くんだと読み取りにくくなっています。",
+   "suggestion": "民主くんは今後再就職先を探すとしていた。",
+   "confidence": 0.4
+  }
+ ]
+}

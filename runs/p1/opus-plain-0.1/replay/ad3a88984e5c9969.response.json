@@ -1,0 +1,116 @@
+{
+ "findings": [
+  {
+   "quote": "（げんそのしゅうき、）",
+   "category": "D4",
+   "severity": 1,
+   "reason": "読み仮名の括弧内に不要な読点が残っており、書式の崩れに見える。",
+   "suggestion": "（げんそのしゅうき）",
+   "confidence": 0.8
+  },
+  {
+   "quote": "列（横1列）",
+   "category": "L3",
+   "severity": 1,
+   "reason": "周期表で「列」は縦の並びを指すことが多い。「列（横1列）」は紛らわしく、後の「同じ行の元素」「同じ縦の列」とも呼び方がそろっていない。",
+   "suggestion": "行（横1列）",
+   "confidence": 0.55
+  },
+  {
+   "quote": "周期表内の横一列を周期という。",
+   "category": "D2",
+   "severity": 1,
+   "reason": "直前の文と同じ定義を言い換えて繰り返しているだけで、冗長。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "１つ",
+   "category": "D4",
+   "severity": 1,
+   "reason": "ほかの箇所は半角数字なのに、ここだけ全角数字になっており表記がそろっていない。",
+   "suggestion": "1つ",
+   "confidence": 0.6
+  },
+  {
+   "quote": "例として最初の列",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「例として」で文を始めるのは硬く、翻訳調に聞こえる。",
+   "suggestion": "例えば最初の列",
+   "confidence": 0.45
+  },
+  {
+   "quote": "同じなる傾向",
+   "category": "L3",
+   "severity": 2,
+   "reason": "助詞「に」が抜けていて、文法的に誤っている。",
+   "suggestion": "同じになる傾向",
+   "confidence": 0.9
+  },
+  {
+   "quote": "同じ周期内の元素には化学的性質に類似はほぼ見られない",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「には」「に」「は」と助詞が重なり、読みにくい。",
+   "suggestion": "同じ周期内の元素どうしの化学的性質はほとんど似ていない",
+   "confidence": 0.55
+  },
+  {
+   "quote": "類似性が顕れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "この文脈では「顕れ」は一般的な表記ではなく、「現れ」と書くのが自然。",
+   "suggestion": "類似性が現れ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "に従う。",
+   "category": "D4",
+   "severity": 3,
+   "reason": "主語も目的語もない断片だけが一文として残っており、意味が通らない。数式などを抜き出したときの残骸と考えられる。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "を表している。",
+   "category": "D4",
+   "severity": 3,
+   "reason": "目的語のない断片だけが一文として残っており、意味が通らない。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "この周期ではsブロック元素の第1族元素の水素と、第18族元素のヘリウムが属する。",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「この周期では〜が属する」は助詞と述語がかみ合っていない。「には」とするほうが自然。",
+   "suggestion": "この周期には、sブロック元素である第1族元素の水素と、第18族元素のヘリウムが属する。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "ブロック元素の分類ではすべて典型元素とされる",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「ブロック元素の分類では」が何を指すのかはっきりせず、意味がぼやけている。",
+   "suggestion": "すべて典型元素である",
+   "confidence": 0.45
+  },
+  {
+   "quote": "第3周期元素までのブロック元素",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「第3周期元素までのブロック元素」では、具体的にどのブロックを指すのかがわかりにくい。",
+   "suggestion": "第3周期までと同じsブロック元素・pブロック元素",
+   "confidence": 0.45
+  },
+  {
+   "quote": "第12元素は",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「族」が抜けており、「第12番目の元素」とも読めてしまう。",
+   "suggestion": "第12族元素は",
+   "confidence": 0.85
+  }
+ ]
+}
