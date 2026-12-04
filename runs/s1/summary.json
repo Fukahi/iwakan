@@ -1,0 +1,20 @@
+{
+ "passages": 100,
+ "human": {
+  "sentences": 872,
+  "mean_score": 7.2,
+  "low": 220,
+  "low_rate": 0.252,
+  "low_kind_error": 104,
+  "mean_spread": 0.45
+ },
+ "claude": {
+  "sentences": 858,
+  "mean_score": 8.3,
+  "low": 49,
+  "low_rate": 0.057,
+  "low_kind_error": 8,
+  "mean_spread": 0.41
+ },
+ "pairs": 116
+}
