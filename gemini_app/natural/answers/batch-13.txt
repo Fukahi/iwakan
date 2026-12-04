@@ -1,0 +1,28 @@
+{"key": "742cc248c05099de", "findings": []}
+{"key": "f4406be109753466", "findings": []}
+{"key": "112701bed1628023", "findings": []}
+{"key": "bb6728c00365bddc", "findings": []}
+{"key": "2e3c33ae7c701c85", "findings": []}
+{"key": "902fdccd8cfcc3bc", "findings": []}
+{"key": "3355d0d4fa77eb09", "findings": [{"quote": "小説で慎重すぎる点を直す版", "category": "L1", "severity": 1, "reason": "ソフトウェアやプロンプトの改訂では「改善版」「修正版」が標準で、「直す版」は平易化しすぎている。", "suggestion": "小説で慎重すぎる点を改善した版", "confidence": 0.7}]}
+{"key": "548c46fc281e7062", "findings": []}
+{"key": "eb0fa201accd8cc9", "findings": []}
+{"key": "42d737be146159c9", "findings": []}
+{"key": "e9e016ca52d58260", "findings": []}
+{"key": "34d6c97079623dc6", "findings": []}
+{"key": "dd3cd106757dc344", "findings": []}
+{"key": "b46bdad53505711c", "findings": [{"quote": "乗馬、ゲームセンター、ダンスホールが生き生きとした娯楽を提供した", "category": "S1", "severity": 2, "reason": "無生物主語に「〜を提供した」を合わせる英語直訳調の構文になっている。", "suggestion": "乗馬やゲームセンター、ダンスホールなど多彩な娯楽でにぎわった", "confidence": 0.85}]}
+{"key": "6cc93726a36ee098", "findings": []}
+{"key": "0f4c1bf0daf95ad6", "findings": []}
+{"key": "a0700021416a7756", "findings": []}
+{"key": "83bcb8d602ac01e4", "findings": []}
+{"key": "36efe6fe66013e00", "findings": []}
+{"key": "dd2de7c2c2621890", "findings": []}
+{"key": "2cd06dc66572c89c", "findings": []}
+{"key": "c4a29f9ab2bc8822", "findings": []}
+{"key": "5fd02c918474c9ba", "findings": []}
+{"key": "16ee41e77cae3bca", "findings": []}
+{"key": "546914905f679a82", "findings": [{"quote": "データセット名は Fable の記憶に基づくもので、まだ確認していません。使う前にライセンスを確かめる必要があります。", "category": "R2", "severity": 1, "reason": "同じ箇条書き内の前項目がだ・である体なのに、ここだけ急にです・ます体になって文体が混在している。", "suggestion": "データセット名は Fable の記憶に基づくもので、まだ確認していない。使う前にライセンスを確かめる必要がある。", "confidence": 0.75}, {"quote": "指摘の総数が前の版の0.7〜1.4倍から外れたら却下する。「何も指摘しない」「全部指摘する」で数字だけ良くするのを防ぐためです。", "category": "R2", "severity": 2, "reason": "同じ箇条書き項目の中で、だ・である体（却下する）とです・ます体（防ぐためです）が混在している。", "suggestion": "指摘の総数が前の版の0.7〜1.4倍から外れたら却下する。「何も指摘しない」「全部指摘する」で数字だけ良くするのを防ぐためである。", "confidence": 0.85}, {"quote": "同じテスト集合に合わせ込む問題", "category": "L1", "severity": 1, "reason": "機械学習や評価の文脈では「過学習」や「過剰適合」が標準の用語で、「合わせ込む」は平易化しすぎている。", "suggestion": "同じテスト集合に過学習する問題", "confidence": 0.7}]}
+{"key": "670bf3d916449daa", "findings": []}
+{"key": "2f9ab048c6f13ad5", "findings": []}
+{"key": "79d44e7ecd9bdc31", "findings": [{"quote": "翻訳記事（翻訳の印が付いたもの）と、「要出典」「独自研究」など品質に問題の印が付いた記事。", "category": "L1", "severity": 1, "reason": "Wikipedia のメンテナンス用テンプレートやタグを「印」と日常語に言い換えており、平易化しすぎている。", "suggestion": "翻訳記事（翻訳テンプレートが付いたもの）と、「要出典」「独自研究」など品質上の問題を示すテンプレートが付いた記事。", "confidence": 0.7}, {"quote": "取り込み時の残り", "category": "L3", "severity": 1, "reason": "データ抽出時に混入した不要な要素やノイズを「残り」と言っており、何を指すかがぼやけている。", "suggestion": "取り込み時の不要なノイズ", "confidence": 0.65}]}

@@ -1,0 +1,28 @@
+{"key": "b6f771e831e616a0", "findings": []}
+{"key": "34d37e9be67ad8cb", "findings": []}
+{"key": "886070704f0a8182", "findings": [{"quote": "逆2乗の法則が要求される", "category": "S1", "severity": 1, "reason": "英語の受動態を直訳したような翻訳調の表現になっている。", "suggestion": "逆2乗の法則が成り立つ", "confidence": 0.7}]}
+{"key": "7ddea6542d999f8d", "findings": []}
+{"key": "51aa2f375031d47a", "findings": []}
+{"key": "d650740b1c2dcc12", "findings": []}
+{"key": "f913869b54c3cbda", "findings": []}
+{"key": "585836400879bc83", "findings": []}
+{"key": "3390f306c3294863", "findings": [{"quote": "その後激しい嵐が発生しダムが決壊、騎兵隊が救助に来たが時すでに遅し、火山が噴火し溶岩が全てを飲み込んでしまい、食品価格が急騰した。\nその後、スカーレットに残された道は脳みそを銃でぶち抜くことだけだったので、そうした。", "category": "D3", "severity": 1, "reason": "「そして」「その後」などの接続詞が段落ごとに繰り返されており、特に「その後」が連続して単調になっている。", "suggestion": "激しい嵐が発生しダムが決壊、騎兵隊が救助に来たが時すでに遅し、火山が噴火し溶岩が全てを飲み込んでしまい、食品価格が急騰した。\nスカーレットに残された道は脳みそを銃でぶち抜くことだけだったので、そうした。", "confidence": 0.75}]}
+{"key": "97f89db49faece41", "findings": []}
+{"key": "bcc894e51863c4d4", "findings": [{"quote": "彼ら全ての中で最も賢いヤツガシラが", "category": "S1", "severity": 1, "reason": "英語の「of them all」をそのまま訳したような翻訳調の表現になっている。", "suggestion": "その中で最も賢いヤツガシラが", "confidence": 0.75}, {"quote": "これらの鳥たちはそれぞれが、人間が悟りに達するのを妨げる人間的な欠点を象徴している", "category": "S1", "severity": 2, "reason": "「これらの鳥たちはそれぞれが」や「人間が〜人間的な」の重複が英語からの直訳調になっている。", "suggestion": "それぞれの鳥は、悟りへの妨げとなる人間の欠点を象徴している", "confidence": 0.8}]}
+{"key": "69abc213f0402bde", "findings": []}
+{"key": "595f6086a91a7873", "findings": []}
+{"key": "21716fa784ef1d20", "findings": []}
+{"key": "67d7a4aa9737c1a0", "findings": []}
+{"key": "4a9bec5115d8cdd5", "findings": []}
+{"key": "f2ba14bbe2bceeaf", "findings": []}
+{"key": "05595129847c90ee", "findings": []}
+{"key": "fcaad8c50e8d0f33", "findings": []}
+{"key": "56bb35a8987df3b3", "findings": []}
+{"key": "457324a7eb7ac44a", "findings": []}
+{"key": "e24d09fb92271c00", "findings": []}
+{"key": "be53a517c5664fe5", "findings": []}
+{"key": "64ca7d9aed7926bf", "findings": []}
+{"key": "a04cbca4545575a2", "findings": []}
+{"key": "b5055108aeb6a3d0", "findings": [{"quote": "まとめられる。システムプロンプトや CLAUDE.md にそのまま貼れる形です。", "category": "R2", "severity": 2, "reason": "同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。", "suggestion": "まとめられます。システムプロンプトや CLAUDE.md にそのまま貼れる形です。", "confidence": 0.85}]}
+{"key": "623dcdc81e2b36e5", "findings": []}
+{"key": "6db9d0b1e9649e99", "findings": []}

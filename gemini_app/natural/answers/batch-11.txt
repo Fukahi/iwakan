@@ -1,0 +1,28 @@
+{"key": "61bca1af8ce4fbe7", "findings": [{"quote": "今の iwakan は1回診断するには使いやすいが、診断を重ねても書き手にも判定役にも何も戻らない。足すべきなのは個別の機能ではなく、プロジェクトごとの置き場所と、そこを通る戻り道です。", "category": "R2", "severity": 2, "reason": "連続する2文で常体（だ・である体）と敬体（です・ます体）が混在している。", "suggestion": "今の iwakan は1回診断するには使いやすいですが、診断を重ねても書き手にも判定役にも何も戻りません。足すべきなのは個別の機能ではなく、プロジェクトごとの置き場所と、そこを通る戻り道です。", "confidence": 0.85}, {"quote": "そこを通る戻り道", "category": "L3", "severity": 1, "reason": "診断結果を次に活かす仕組みを指す比喩だが、何を指すかがぼやけている。", "suggestion": "結果を還元する仕組み", "confidence": 0.75}, {"quote": "あなたの例はここに入ります。ただしエージェントに読ませるのは生の間違いリストではなく、それをまとめた短いルール1ファイルにする。生のリストは長く、古い指摘や誤検出も混ざるためです。", "category": "R2", "severity": 2, "reason": "同じ項目の中で敬体（です・ます体）と常体（だ・である体）が混在している。", "suggestion": "あなたの例はここに入ります。ただしエージェントに読ませるのは生の間違いリストではなく、それをまとめた短いルール1ファイルにします。生のリストは長く、古い指摘や誤検出も混ざるためです。", "confidence": 0.85}]}
+{"key": "2b7dc2a34e4171d7", "findings": []}
+{"key": "e96f0f529fc0f057", "findings": []}
+{"key": "4a487565eff7783f", "findings": []}
+{"key": "decc271c83459f8a", "findings": []}
+{"key": "37f17e24eada6ac4", "findings": []}
+{"key": "48bb274234ee8c77", "findings": [{"quote": "彼ら全ての中で", "category": "L2", "severity": 2, "reason": "英語の「of them all」をそのまま訳したような不自然な語の組み合わせになっている。", "suggestion": "その中で", "confidence": 0.8}, {"quote": "これらの鳥たちはそれぞれが、人間が悟りに達するのを妨げる人間的な欠点を象徴している", "category": "S1", "severity": 1, "reason": "英語の関係節をそのまま訳したような翻訳調の構文で、「人間」も反復されている。", "suggestion": "鳥たちはそれぞれ、悟りの妨げとなる人間の欠点を象徴している", "confidence": 0.75}]}
+{"key": "7eec7ade09206100", "findings": []}
+{"key": "0885c31bcac2f020", "findings": []}
+{"key": "b70a0660a63f1fb3", "findings": []}
+{"key": "666e816f33ff57fb", "findings": []}
+{"key": "8ea1d33afe2c746c", "findings": []}
+{"key": "52d53b8c0cc41a31", "findings": [{"quote": "デメトレを配慮して扱い", "category": "L2", "severity": 1, "reason": "「配慮して扱う」は英語の直訳的な語の組み合わせで、日本語として不自然。", "suggestion": "デメトレを丁重に扱い", "confidence": 0.75}]}
+{"key": "b73d9cb73c752f2c", "findings": []}
+{"key": "d21e532915f11258", "findings": []}
+{"key": "0facd033dd8c751d", "findings": []}
+{"key": "260773dac420f008", "findings": [{"quote": "チャンピオdecisionシップ", "category": "L3", "severity": 3, "reason": "「チャンピオンシップ」に無関係な英単語が混入しており、一般に使われていない不自然な語になっている。", "suggestion": "チャンピオンシップ", "confidence": 0.95}]}
+{"key": "16a7331d7bfd33bf", "findings": []}
+{"key": "874c61388042e530", "findings": []}
+{"key": "1fd6cf68b11adb08", "findings": []}
+{"key": "0fd502137761f9d3", "findings": []}
+{"key": "64c3ae086b7c2a0a", "findings": []}
+{"key": "5b521e319678ef11", "findings": []}
+{"key": "b7f0e513502ce854", "findings": []}
+{"key": "b48e0c6b2c834eda", "findings": []}
+{"key": "b633899642da7a76", "findings": []}
+{"key": "f82c196928f2d24e", "findings": []}
+{"key": "86d57456d56d5d37", "findings": []}

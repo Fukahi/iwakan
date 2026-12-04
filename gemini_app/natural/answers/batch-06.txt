@@ -1,0 +1,28 @@
+{"key": "ad677e2e2574c4d7", "findings": []}
+{"key": "8213940270ea2321", "findings": []}
+{"key": "d0d8b6bd061277cc", "findings": []}
+{"key": "9af4399f0c43293c", "findings": []}
+{"key": "9193ddf65a14f4ed", "findings": []}
+{"key": "bc1c7274f10f1688", "findings": []}
+{"key": "1cba5a9332e59ea3", "findings": []}
+{"key": "15467f2acb92d0c6", "findings": []}
+{"key": "905970f8716bb2d0", "findings": []}
+{"key": "ab3629c8d9876566", "findings": [{"quote": "主な撮影", "category": "L2", "severity": 1, "reason": "映画制作の「principal photography」を直訳した不自然な語の組み合わせになっている。", "suggestion": "主要撮影", "confidence": 0.75}, {"quote": "彼等の所有者", "category": "L2", "severity": 2, "reason": "スポーツチームのオーナーを「所有者」とし、チームを「彼等」と指すのは英語の直訳で不自然。", "suggestion": "チームのオーナー", "confidence": 0.9}, {"quote": "アンダーズの圧倒する力", "category": "L3", "severity": 2, "reason": "「圧倒的な力」と言うべきところを普段見かけない言い回しにしている。", "suggestion": "アンダーズの圧倒的な力", "confidence": 0.8}]}
+{"key": "e97e50b47dce3245", "findings": []}
+{"key": "38d9bfe1d7c90077", "findings": []}
+{"key": "66eaa6d44ff7f28c", "findings": []}
+{"key": "82d4dec43ed1b524", "findings": [{"quote": "2人のサーの称号を持つ人物を持つ", "category": "L2", "severity": 2, "reason": "英語の「have」をそのまま訳したような「人物を持つ」が不自然で、「持つ」も重複している。", "suggestion": "2人のサーの称号を持つ親族がいる", "confidence": 0.85}, {"quote": "完成させられた", "category": "S1", "severity": 1, "reason": "英語の受動態を直訳したような不自然な使役受身になっている。", "suggestion": "仕上げられた", "confidence": 0.7}]}
+{"key": "59da4af65ee08f5a", "findings": []}
+{"key": "c616ed23cdf8c145", "findings": []}
+{"key": "9221fa201ba107e8", "findings": []}
+{"key": "1689c4c8265e953b", "findings": []}
+{"key": "128ac0e813d7df8f", "findings": []}
+{"key": "d803a83ae2b80153", "findings": []}
+{"key": "5818d449a2bee2f0", "findings": []}
+{"key": "3be90ddf3d3da906", "findings": []}
+{"key": "e599260866bd052a", "findings": []}
+{"key": "8ea2cf528fb5e2d4", "findings": [{"quote": "いちばん多い原因を1つだけ直す。1周に複数を直すと、何が効いたか分からなくなるためです。", "category": "R2", "severity": 1, "reason": "同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。", "suggestion": "いちばん多い原因を1つだけ直す。1周に複数を直すと、何が効いたか分からなくなるため。", "confidence": 0.85}, {"quote": "主指標は1つに固定する。周回のたびに都合のいい指標を選ぶと、偽の改善を拾うためです。", "category": "R2", "severity": 1, "reason": "同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。", "suggestion": "主指標は1つに固定する。周回のたびに都合のいい指標を選ぶと、偽の改善を拾うため。", "confidence": 0.85}]}
+{"key": "d0719d1b0195a6ee", "findings": []}
+{"key": "cbbf94cfc4ce42a7", "findings": []}
+{"key": "eb740b8aca7e9d67", "findings": []}
+{"key": "800207c76f41308c", "findings": [{"quote": "拡大的な覚書", "category": "L2", "severity": 2, "reason": "英語の「extended note」などを直訳したような不自然な語の組み合わせになっている。", "suggestion": "長大な覚書", "confidence": 0.85}, {"quote": "この本の大筋の流れは、いかにして「まっとうな」と考えられていた教育と彼の青春時代の思惑が時間の浪費になってしまったか、そして彼の経験、友情、そして読書による自己教育の探究に充てられている", "category": "S1", "severity": 2, "reason": "「流れが〜に充てられている」という英語直訳調の無生物主語構文で、並列のつながりも不自然。", "suggestion": "この本は主に、「まっとうな」教育や青春時代の期待がいかに時間の浪費に終わったか、そして経験や友情、読書を通じていかに独学を探究したかを描いている", "confidence": 0.8}]}

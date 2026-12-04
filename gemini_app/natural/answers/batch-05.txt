@@ -1,0 +1,28 @@
+{"key": "c5e428a078d48f18", "findings": []}
+{"key": "7c0b48d267a25315", "findings": []}
+{"key": "3435ec6fb49b9aa8", "findings": []}
+{"key": "a50bfca22a9353ec", "findings": []}
+{"key": "a755977797d44d29", "findings": []}
+{"key": "7196768a64efe1d8", "findings": []}
+{"key": "c32d41a6b0828ae9", "findings": []}
+{"key": "456cb90451ef2739", "findings": []}
+{"key": "13578a147cb49d04", "findings": []}
+{"key": "ad3b009acc957952", "findings": [{"quote": "2009年8月号から2011年6月号まで、『ニコ☆プチ』の専属モデルを務める。2011年5月号から2012年3月号まで、『ラブベリー』の専属モデルを務める。2012年6月号から2015年1月号まで、『ピチレモン』の専属モデルを務める。2014年2月から2015年2月まで、『烈車戦隊トッキュウジャー』の女戦士・カグラ / トッキュウ5号役でレギュラー出演を務める。2019年11月から『Ray』のWebモデル・Raygirlを務める。", "category": "S3", "severity": 1, "reason": "同じ構文と「〜を務める。」という文末が5回連続しており、リズムが単調になっている。", "suggestion": "2009年8月号から『ニコ☆プチ』、2011年5月号から『ラブベリー』、2012年6月号から『ピチレモン』の専属モデルを歴任。2014年2月から1年間『烈車戦隊トッキュウジャー』に女戦士・カグラ / トッキュウ5号役でレギュラー出演し、2019年11月からは『Ray』のWebモデル・Raygirlを務めている。", "confidence": 0.75}]}
+{"key": "2742cca245adb6e4", "findings": [{"quote": "周回を進めていました", "category": "L1", "severity": 2, "reason": "検証や改善の反復を指す場面で「イテレーション」や「検証サイクル」を避け、日常語の「周回」に平易化しすぎている。", "suggestion": "検証サイクルを進めていました", "confidence": 0.8}, {"quote": "安く測れて", "category": "L1", "severity": 1, "reason": "技術報告では「低コストで検証できて」などが自然で、「安く測れて」は平易化しすぎている。", "suggestion": "低コストで検証できて", "confidence": 0.75}, {"quote": "私は", "category": "S2", "severity": 1, "reason": "文脈から話し手が明らかなので、主語は不要。", "suggestion": "", "confidence": 0.75}, {"quote": "判定役どうしの一致", "category": "L3", "severity": 2, "reason": "評価モデルやジャッジを指すのに、一般的でない「判定役」という言い換えを使っている。", "suggestion": "評価モデルどうしの一致", "confidence": 0.85}, {"quote": "あなたに", "category": "S2", "severity": 1, "reason": "相手が明らかな場面で不要な二人称代名詞を入れており、翻訳調の響きがある。", "suggestion": "", "confidence": 0.75}, {"quote": "判定役どうしで一致するか", "category": "L3", "severity": 2, "reason": "評価モデルやジャッジを指すのに、一般的でない「判定役」という言い換えを使っている。", "suggestion": "評価モデルどうしで一致するか", "confidence": 0.85}]}
+{"key": "611610c4cd8f82d3", "findings": []}
+{"key": "751371f63afc2802", "findings": []}
+{"key": "d63bb7fc5ce3fe09", "findings": []}
+{"key": "20f3a242485fa8dd", "findings": [{"quote": "判定役にした判定", "category": "L3", "severity": 2, "reason": "評価モデルやジャッジを一般的でない「判定役」と言い換えたうえ、「判定」が重複して不自然。", "suggestion": "評価モデルにした検証", "confidence": 0.85}, {"quote": "同時に何本動かすかを指定する", "category": "L1", "severity": 1, "reason": "技術文では「同時実行数」や「並列数」が標準の用語で、平易化しすぎている。", "suggestion": "同時実行数を指定する", "confidence": 0.8}, {"quote": "足しました", "category": "L1", "severity": 1, "reason": "オプションや機能の導入は「追加しました」が標準の用語。", "suggestion": "追加しました", "confidence": 0.8}]}
+{"key": "8fd3451855d603b3", "findings": []}
+{"key": "57357923c3c19c43", "findings": []}
+{"key": "0a5fe2d92caa8bb5", "findings": []}
+{"key": "f0b07d17ffd2a127", "findings": []}
+{"key": "db18d00d6a658545", "findings": []}
+{"key": "abd74e07d75df81b", "findings": []}
+{"key": "3b2da4bef4e6d293", "findings": []}
+{"key": "f49e9172116d8a51", "findings": []}
+{"key": "21a319ad9058f910", "findings": []}
+{"key": "0016a9553212f657", "findings": []}
+{"key": "d46d09c7b4ba4297", "findings": []}
+{"key": "c7560364e474a279", "findings": [{"quote": "再現率の差の95%区間は −0.045〜+0.02 で、差はない。0.4.0 は指摘が6%少なく、プロンプトも約1割短い。ただし小説と露骨な注入だけで測った結果です。", "category": "R2", "severity": 2, "reason": "同じ項目の中で、だ・である体とです・ます体が混在している。", "suggestion": "再現率の差の95%区間は −0.045〜+0.02 で、差はありません。0.4.0 は指摘が6%少なく、プロンプトも約1割短いです。ただし小説と露骨な注入だけで測った結果です。", "confidence": 0.85}, {"quote": "0.3.0 で足した", "category": "L1", "severity": 1, "reason": "プロンプトへの指示の導入は「追加した」が標準の用語。", "suggestion": "0.3.0 で追加した", "confidence": 0.8}, {"quote": "会話文（chat）", "category": "L4", "severity": 1, "reason": "日本語の「会話文」で意味が通じるのに、不要な英語を括弧で添えている。", "suggestion": "会話文", "confidence": 0.75}, {"quote": "判定役", "category": "L3", "severity": 2, "reason": "評価モデルやジャッジを指すのに、一般的でない「判定役」という言い換えを使っている。", "suggestion": "評価モデル", "confidence": 0.85}, {"quote": "次の改善の的は", "category": "L3", "severity": 2, "reason": "改善の対象やターゲットを「改善の的」と表現するのは一般的でなく不自然。", "suggestion": "次の改善の対象は", "confidence": 0.8}, {"quote": "変えたプロンプトの版", "category": "L1", "severity": 2, "reason": "技術文では「修正したバージョン」などが標準で、「変えた〜の版」は平易化しすぎている。", "suggestion": "修正したプロンプトのバージョン", "confidence": 0.8}]}
+{"key": "60808facdf8f1b42", "findings": []}

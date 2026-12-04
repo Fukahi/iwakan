@@ -1,0 +1,28 @@
+{"key": "5b652a2dc45e71e3", "findings": []}
+{"key": "ec1627336643df3f", "findings": []}
+{"key": "cd67103dbf5e1366", "findings": []}
+{"key": "75c87d1aec28d028", "findings": []}
+{"key": "b347921b818e281b", "findings": [{"quote": "第11回金馬奨の優秀演技特別賞を獲得。それと同時に、第19回アジア映画祭の表現特出性格男優賞をも獲得した。この後、『冷血十三鷹』（1979年）で第25回アジア太平洋映画祭の演技最特出男優賞を獲得した。卓越した演技力とアクションにより武侠映画のトップスターとなり、多くの賞を獲得した。", "category": "S3", "severity": 1, "reason": "「獲得」「獲得した」という同じ文末が4文連続していて単調に響く。", "suggestion": "第11回金馬奨の優秀演技特別賞と第19回アジア映画祭の表現特出性格男優賞を同時に受賞した。さらに『冷血十三鷹』（1979年）で第25回アジア太平洋映画祭の演技最特出男優賞に輝くなど、卓越した演技力とアクションにより武侠映画のトップスターとして多くの賞を受賞した。", "confidence": 0.8}]}
+{"key": "f781d7d1429c7906", "findings": []}
+{"key": "b4c89d819b5d24fd", "findings": []}
+{"key": "351c08073402aeb0", "findings": []}
+{"key": "417a9d1c0710a6f3", "findings": [{"quote": "ホテルに客室を提供してきた", "category": "S1", "severity": 1, "reason": "建物である邸宅を主語にして「客室を提供してきた」とする無生物主語の翻訳調の表現になっている。", "suggestion": "ホテルとして客室を備えてきた", "confidence": 0.7}, {"quote": "オトゥール祖父", "category": "L2", "severity": 2, "reason": "英語の直訳のような語の組み合わせで、人物の呼び方として不自然。", "suggestion": "祖父のオトゥール", "confidence": 0.85}, {"quote": "オトゥール祖父の父", "category": "L2", "severity": 2, "reason": "「オトゥール祖父」という直訳調の呼び方が繰り返されていて不自然。", "suggestion": "祖父オトゥールの父", "confidence": 0.85}]}
+{"key": "71c92e5604b54df5", "findings": []}
+{"key": "dd560ae50c57eaa5", "findings": []}
+{"key": "f644cbae522b9a18", "findings": []}
+{"key": "335e94af97ab40b2", "findings": []}
+{"key": "ab2fa51c9ff2d479", "findings": []}
+{"key": "8a58d2edffe24fe2", "findings": [{"quote": "主な撮影", "category": "L2", "severity": 2, "reason": "英語の principal photography を直訳した表現で、映画の文脈では不自然。", "suggestion": "主要撮影", "confidence": 0.85}, {"quote": "彼等の所有者", "category": "L2", "severity": 2, "reason": "スポーツチームのオーナーを「彼等の所有者」と直訳しており不自然。", "suggestion": "チームのオーナー", "confidence": 0.9}, {"quote": "アンダーズの圧倒する力", "category": "L2", "severity": 1, "reason": "英語の直訳のような語の組み合わせで、日本語としては「圧倒的な力」が自然。", "suggestion": "アンダーズの圧倒的な力", "confidence": 0.8}]}
+{"key": "65b923a6de4cfa67", "findings": []}
+{"key": "724a34262639ceec", "findings": []}
+{"key": "3d6e0873cfa924f2", "findings": []}
+{"key": "e13f2f9e89f9045d", "findings": []}
+{"key": "da0ee6c6aed58085", "findings": []}
+{"key": "d3857d2014dc3072", "findings": []}
+{"key": "baeaf3697d527710", "findings": []}
+{"key": "2b9d11babbef919b", "findings": [{"quote": "天にアクセスする道", "category": "L4", "severity": 2, "reason": "神学的な文脈で日本語で言える表現に不要なカタカナ語の「アクセスする」を使っている。", "suggestion": "天に通じる道", "confidence": 0.85}]}
+{"key": "46ce5d23c90957d0", "findings": []}
+{"key": "089602048d460c4f", "findings": []}
+{"key": "25b261c5783068cc", "findings": []}
+{"key": "23d569b0f3188a9d", "findings": []}
+{"key": "10487f96b8f3d6c0", "findings": []}

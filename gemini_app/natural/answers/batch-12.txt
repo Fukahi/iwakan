@@ -1,0 +1,28 @@
+{"key": "62c80b5a94bc7f60", "findings": [{"quote": "スペインのコルテスはなくてもよい領土のために米国の介入というリスクを冒したくなく", "category": "S1", "severity": 1, "reason": "「〜したくなく」で文をつなぐ翻訳調の構文になっている。", "suggestion": "スペインのコルテスは、手放してもよい領土のために米国が介入するリスクを冒す気はなく", "confidence": 0.75}, {"quote": "ドミニカの勝利はキューバとプエルトリコの国家主義者に対し、スペイン軍に対する勝利が可能であることを証明した", "category": "S1", "severity": 2, "reason": "無生物主語と「〜であることを証明した」を組み合わせた翻訳調の構文。", "suggestion": "ドミニカが勝利したことで、キューバとプエルトリコの国家主義者にもスペイン軍に勝てることが示された", "confidence": 0.85}]}
+{"key": "042e9d379241b18a", "findings": []}
+{"key": "b5b274bb7b2c576d", "findings": [{"quote": "3つのレビューが一致して「欠けている」と言ったもので", "category": "S1", "severity": 1, "reason": "無生物である「レビュー」が「言った」とする翻訳調の表現になっている。", "suggestion": "3つのレビューで共通して不足を指摘されたもので", "confidence": 0.7}]}
+{"key": "2ca750d9ddc0a253", "findings": []}
+{"key": "14e11faeb6571119", "findings": [{"quote": "ここでの向きの定式化と基底の変換行列の行列式との関係は、V上の線形変換の行列式が最高次外積上に引き起こすスカラー作用と理解できることによって与えられる。", "category": "S1", "severity": 2, "reason": "「〜との関係は、〜ことによって与えられる」という英語の受動態を直訳した翻訳調の構文。", "suggestion": "ここでの向きの定式化と基底の変換行列の行列式との関係は、V上の線形変換の行列式を最高次外積上のスカラー作用として捉えることで説明できる。", "confidence": 0.85}]}
+{"key": "00f780633a69a00d", "findings": []}
+{"key": "0af88928037be002", "findings": [{"quote": "主な撮影", "category": "L2", "severity": 2, "reason": "映画制作の「principal photography」を「主な撮影」と直訳している。", "suggestion": "主要撮影", "confidence": 0.85}, {"quote": "彼等の所有者", "category": "L2", "severity": 3, "reason": "スポーツチームのオーナーを「所有者」と直訳しており不自然。", "suggestion": "チームのオーナー", "confidence": 0.9}, {"quote": "アンダーズに署名する", "category": "L2", "severity": 3, "reason": "選手との契約を意味する英語の「sign」を「署名する」と直訳している。", "suggestion": "アンダーズと契約する", "confidence": 0.95}]}
+{"key": "00ecd49e08a14dc6", "findings": []}
+{"key": "b54891c43f1db718", "findings": []}
+{"key": "8770c2b72aac2028", "findings": [{"quote": "職から解かれ", "category": "L2", "severity": 1, "reason": "英語の「removed from office」を直訳したような不自然な格助詞の組み合わせ。", "suggestion": "職を解かれ", "confidence": 0.75}, {"quote": "処刑されることにより、自身が大粛清の犠牲となった", "category": "S1", "severity": 1, "reason": "「〜されることにより」という翻訳調の受動構文になっている。", "suggestion": "処刑され、自身も大粛清の犠牲となった", "confidence": 0.75}]}
+{"key": "42a40e75a0f4a362", "findings": [{"quote": "のちに栗本が箱館を離れてのちも", "category": "S3", "severity": 1, "reason": "「のちに」と「のちも」が近接して重複し、リズムが不自然になっている。", "suggestion": "栗本が箱館を離れたのちも", "confidence": 0.75}]}
+{"key": "0a7bff8ce5fc61da", "findings": []}
+{"key": "7d5dd4c1ee1c86c1", "findings": []}
+{"key": "1d2e3824b6503d9f", "findings": []}
+{"key": "9c41a80c5f39959d", "findings": []}
+{"key": "26abc5d962ffe4e4", "findings": []}
+{"key": "d5595ecc10a153b2", "findings": []}
+{"key": "c91e22ee2754e5a0", "findings": []}
+{"key": "cca81fba4477cbfc", "findings": []}
+{"key": "6d3b314e0ca360e8", "findings": []}
+{"key": "32ac444c09c4b1d1", "findings": []}
+{"key": "ff0c9f01eba6c2b7", "findings": []}
+{"key": "e558fb8b151b3928", "findings": [{"quote": "採点器づくり", "category": "L1", "severity": 1, "reason": "技術文で評価スクリプトの作成を「採点器づくり」と平易化しすぎている。", "suggestion": "評価スクリプトの作成", "confidence": 0.75}, {"quote": "人が付けた印の書き出し", "category": "L1", "severity": 2, "reason": "評価データの文脈では「人手アノテーションの出力」が標準的で、「人が付けた印」は平易化しすぎている。", "suggestion": "人手アノテーションの出力", "confidence": 0.85}, {"quote": "プロンプトを直している間は", "category": "L1", "severity": 1, "reason": "技術文では「調整」や「修正」が標準的で、「直す」はやや平易化しすぎている。", "suggestion": "プロンプトを調整している間は", "confidence": 0.75}]}
+{"key": "3c67b321e94b9198", "findings": []}
+{"key": "16c8176af1cb6ba5", "findings": []}
+{"key": "96b4cd131ed2f478", "findings": [{"quote": "ここで測った誤検出率は実際の使用での誤検出率を予測しません", "category": "S1", "severity": 2, "reason": "「誤検出率は〜を予測しません」という無生物主語の翻訳調の構文になっている。", "suggestion": "ここで測った誤検出率から、実際の使用での誤検出率は予測できません", "confidence": 0.85}, {"quote": "配線が正しいかの確認にすぎません", "category": "L3", "severity": 2, "reason": "処理経路や仕組みを指して「配線」と言うのは、英語の比喩を持ち込んだ意味のぼやけた言い回し。", "suggestion": "仕組みが正しく動くかの確認にすぎません", "confidence": 0.8}, {"quote": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）がある。iwakan の対象は「文法的には正しい文」です。", "category": "R2", "severity": 2, "reason": "全体がです・ます体で書かれている中に、だ・である体が混在している。", "suggestion": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）があります。iwakan の対象は「文法的には正しい文」です。", "confidence": 0.85}, {"quote": "自然なままのもの（「足を運び」「配備する」）が、検証で有効と判定されている。", "category": "R2", "severity": 2, "reason": "全体がです・ます体で書かれている中に、だ・である体が混在している。", "suggestion": "自然なままのもの（「足を運び」「配備する」）が、検証で有効と判定されています。", "confidence": 0.85}]}
+{"key": "598e70cbde3a0196", "findings": [{"quote": "2人のサーの称号を持つ人物を持つ", "category": "L2", "severity": 2, "reason": "親族がいることを「人物を持つ」とするのは英語の直訳で、「持つ」も重複して不自然。", "suggestion": "サーの称号を持つ人物が2人いる", "confidence": 0.9}]}
+{"key": "fe5861efbba36dbd", "findings": [{"quote": "地獄の上に勝利を告げている", "category": "L2", "severity": 2, "reason": "英語の「victory over hell」の前置詞「over」を「〜の上に」と直訳している。", "suggestion": "地獄に対する勝利を告げている", "confidence": 0.85}, {"quote": "天にアクセスする道", "category": "L4", "severity": 2, "reason": "神学の文脈で、日本語で言える表現を不要なカタカナ語の「アクセスする」にしている。", "suggestion": "天へ至る道", "confidence": 0.85}]}

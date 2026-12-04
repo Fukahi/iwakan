@@ -1,0 +1,28 @@
+{"key": "1a301306b7f348f2", "findings": []}
+{"key": "dfab9ae1bc2cfe71", "findings": []}
+{"key": "477626884df21d6a", "findings": []}
+{"key": "55f439f18c3f7fb9", "findings": []}
+{"key": "2d642ed43fe19d03", "findings": []}
+{"key": "d9825b69aa55f91d", "findings": []}
+{"key": "345d43bd62c24aa2", "findings": []}
+{"key": "fce86b2d55902757", "findings": []}
+{"key": "f8747122ca7ca82d", "findings": []}
+{"key": "7ed7306169458616", "findings": [{"quote": "バートリーは彼の子であるトーマス・バートリーの後を継いだという、アメリカ合衆国の高い地位で起きた珍しい例である。", "category": "S1", "severity": 2, "reason": "英語の構文をそのまま直訳した形になっており、「彼の子」や人物を「高い地位で起きた珍しい例」とする表現が不自然。", "suggestion": "バートリーは息子のトーマス・バートリーの後任として知事に就いており、アメリカ合衆国の要職で親が子の後を継ぐのは珍しい例である。", "confidence": 0.85}]}
+{"key": "69d67ae4f50733be", "findings": []}
+{"key": "2a5d4646077e7111", "findings": [{"quote": "2009年8月号から2011年6月号まで、『ニコ☆プチ』の専属モデルを務める。2011年5月号から2012年3月号まで、『ラブベリー』の専属モデルを務める。2012年6月号から2015年1月号まで、『ピチレモン』の専属モデルを務める。2014年2月から2015年2月まで、『烈車戦隊トッキュウジャー』の女戦士・カグラ / トッキュウ5号役でレギュラー出演を務める。2019年11月から『Ray』のWebモデル・Raygirlを務める。", "category": "S3", "severity": 2, "reason": "同じ「〜を務める。」という文末が5文連続で続いており、リズムが単調になっている。", "suggestion": "2009年8月号から2011年6月号まで『ニコ☆プチ』、2011年5月号から2012年3月号まで『ラブベリー』、2012年6月号から2015年1月号まで『ピチレモン』の専属モデルを歴任した。2014年2月から2015年2月までは『烈車戦隊トッキュウジャー』に女戦士・カグラ / トッキュウ5号役でレギュラー出演し、2019年11月からは『Ray』のWebモデル・Raygirlとして活動している。", "confidence": 0.85}]}
+{"key": "900abca93a4e642d", "findings": []}
+{"key": "2bba2e60fbd21c45", "findings": [{"quote": "2019年未明より", "category": "L3", "severity": 2, "reason": "「未明」は夜明け前の時間帯を指す語であり、年と組み合わせた「2019年未明」は一般に使われない不自然な表現。", "suggestion": "2019年初頭より", "confidence": 0.85}]}
+{"key": "729e4297686384d8", "findings": []}
+{"key": "38b3325d1e1bc4b4", "findings": []}
+{"key": "0d546dab95a07d6b", "findings": []}
+{"key": "cb335cc7d1160fb0", "findings": []}
+{"key": "31b06599c1756ffb", "findings": []}
+{"key": "9c9530d58f99a18a", "findings": []}
+{"key": "7d43ed8cb3346aa8", "findings": []}
+{"key": "5af84a2fef0f4cf4", "findings": []}
+{"key": "dc5baf1c4ba621ad", "findings": []}
+{"key": "2fdb4982d3bbad0d", "findings": []}
+{"key": "7e6d3795e547817f", "findings": []}
+{"key": "88f5b73c6c9875b1", "findings": []}
+{"key": "5217cac2e7b2cdc6", "findings": [{"quote": "2019年未明より", "category": "L3", "severity": 2, "reason": "「未明」は夜明け前の時間帯を指す語であり、年と組み合わせた「2019年未明」は一般に使われない不自然な表現。", "suggestion": "2019年初頭より", "confidence": 0.85}]}
+{"key": "a8f3aba057e811d7", "findings": []}

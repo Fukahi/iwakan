@@ -1,0 +1,28 @@
+{"key": "12169edbc41774b9", "findings": []}
+{"key": "3a7aaf25e39880e0", "findings": []}
+{"key": "4f46ec387a3bf209", "findings": []}
+{"key": "a06f66a40098b308", "findings": [{"quote": "2人のサーの称号を持つ人物を持つ", "category": "L2", "severity": 2, "reason": "親族がいることを「人物を持つ」と表現しており、英語の have の直訳で不自然なうえ「持つ」が重複している。", "suggestion": "サーの称号を持つ人物が2人いる", "confidence": 0.9}]}
+{"key": "fec8a0510676aadc", "findings": []}
+{"key": "77e5f423d24508e4", "findings": []}
+{"key": "aa5a5186a7b3b690", "findings": []}
+{"key": "76c8badeeea9a26a", "findings": []}
+{"key": "42145616b3341e37", "findings": []}
+{"key": "bc646d14cebdb97f", "findings": []}
+{"key": "91d7caba6e1f37f9", "findings": []}
+{"key": "18e189586ae16017", "findings": []}
+{"key": "b2b0ad694af4430c", "findings": []}
+{"key": "5557b8c42b572ebc", "findings": []}
+{"key": "39620e7c9b412d8a", "findings": []}
+{"key": "333013a890c3fc7d", "findings": []}
+{"key": "df56dfe6e9620245", "findings": [{"quote": "その最小の形", "category": "L1", "severity": 1, "reason": "ソフトウェア設計の文脈では「最小構成」や「最小実装」が標準の用語で、「最小の形」は平易化しすぎている。", "suggestion": "その最小構成", "confidence": 0.7}, {"quote": "道具の目的", "category": "L1", "severity": 1, "reason": "CLIやソフトウェアの文脈では「ツール」が標準の用語で、「道具」は日常語に言い換えすぎている。", "suggestion": "ツールの目的", "confidence": 0.75}, {"quote": "エージェント向けの軽い版", "category": "L1", "severity": 2, "reason": "ソフトウェアのlite版を指す場合、「軽量版」が標準の用語で、「軽い版」は平易化しすぎている。", "suggestion": "エージェント向けの軽量版", "confidence": 0.85}]}
+{"key": "a5aab21970f9372e", "findings": []}
+{"key": "ea0404fe2f0545c7", "findings": []}
+{"key": "291d32dcfae0d018", "findings": []}
+{"key": "cc9564c3ca8cc0bc", "findings": [{"quote": "データを直す。", "category": "L1", "severity": 1, "reason": "技術文ではデータの修正やクリーニングを「直す」と書くのは平易化しすぎている。", "suggestion": "データを修正する。", "confidence": 0.7}, {"quote": "注入したテスト", "category": "L3", "severity": 2, "reason": "何を注入したのかが省かれており、何を指すのか意味がぼやけている。", "suggestion": "不自然な表現を注入したテストデータ", "confidence": 0.75}, {"quote": "判定役", "category": "L1", "severity": 1, "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。", "suggestion": "評価モデル", "confidence": 0.7}, {"quote": "人間の文の取り込みを直す", "category": "L1", "severity": 1, "reason": "技術文では処理の不具合対応に「修正」を使うのが標準で、「直す」は平易化しすぎている。", "suggestion": "人間の文の取り込み処理を修正する", "confidence": 0.7}]}
+{"key": "4eb2aa24e8362118", "findings": []}
+{"key": "dfccf2aee7f01328", "findings": [{"quote": "笑わせたり奇妙なポーズをさせることができる。サッカー以外にも野球や剣道、弓道等で遊ぶこともできる。学校には様々な遊具が配置されており、チェスやマージャンなどといったボードゲーム、他にも楽器の操作や黒板に落書きをすることもできる。", "category": "S3", "severity": 1, "reason": "「〜ことができる」という同じ文末が3文続けて繰り返されており、単調になっている。", "suggestion": "笑わせたり奇妙なポーズを取らせたりできる。サッカー以外にも野球や剣道、弓道などで遊べるほか、学校には様々な遊具が配置されており、チェスやマージャンといったボードゲーム、楽器の演奏や黒板への落書きも楽しめる。", "confidence": 0.8}, {"quote": "楽器の操作", "category": "L3", "severity": 1, "reason": "楽器に対して「操作」を使うのは不自然な語の組み合わせで、通常は「演奏」と言う。", "suggestion": "楽器の演奏", "confidence": 0.75}]}
+{"key": "4e34bb8f66533c82", "findings": []}
+{"key": "221612b832954279", "findings": []}
+{"key": "6d2de3510882278f", "findings": []}
+{"key": "ccbbb1ff2b69d135", "findings": []}
+{"key": "54123a634af85bb5", "findings": [{"quote": "3つの判定役", "category": "L1", "severity": 1, "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。", "suggestion": "3つの評価モデル", "confidence": 0.7}, {"quote": "判定役ごと", "category": "L1", "severity": 1, "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。", "suggestion": "評価モデルごと", "confidence": 0.7}]}
