@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "和歌の本",
+   "category": "L1",
+   "severity": 1,
+   "reason": "和歌の理論や作法を扱う書物には「歌学書」という標準の用語があり、「和歌の本」は平易にしすぎている。",
+   "suggestion": "歌学書",
+   "confidence": 0.6
+  },
+  {
+   "quote": "隠れこもって",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「隠れこもる」は書き言葉としてあまり定着しておらず、「こもる」か「隠れ住む」のほうが自然。",
+   "suggestion": "こもって",
+   "confidence": 0.5
+  },
+  {
+   "quote": "満を持してから発表した",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「満を持して」は副詞的に使う慣用句で、「から」を付けると不自然になる。",
+   "suggestion": "満を持して発表した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "和歌に対する強い情熱から",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「強い関心」に続けて「強い」が繰り返され、単調になっている。",
+   "suggestion": "和歌への情熱から",
+   "confidence": 0.45
+  }
+ ]
+}

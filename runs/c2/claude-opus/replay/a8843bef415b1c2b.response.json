@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "（success）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の「成功」で十分に意味が通じるのに、英語を括弧で添えていて、地の文の調子を崩している。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞「が」と「だが」が重なっていて、どちらか一方で足りる。",
+   "suggestion": "だが",
+   "confidence": 0.75
+  }
+ ]
+}

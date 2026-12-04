@@ -1,0 +1,92 @@
+{
+ "findings": [
+  {
+   "quote": "問題（issue）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の「問題」で十分に意味が通じるのに、英語を括弧で添えている。",
+   "suggestion": "問題",
+   "confidence": 0.85
+  },
+  {
+   "quote": "1972年に入った4カ月間に",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「the first four months of 1972」を直訳した言い回しで、日本語として不自然。",
+   "suggestion": "1972年の最初の4カ月間に",
+   "confidence": 0.75
+  },
+  {
+   "quote": "依然ビートルは消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「lose appeal to consumers」の直訳で、ビートルが購買欲を失うという不自然な主述関係になっている。",
+   "suggestion": "依然ビートルは消費者の支持を失い続け",
+   "confidence": 0.8
+  },
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「疑わしい舵取り」は何を指すのかが曖昧で、日本語として定着していない言い回し。",
+   "suggestion": "危うい舵取りを担っていた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "別の事由でも正念場の年",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「for another reason」の直訳で、法律用語の「事由」もこの文脈では硬すぎて浮いている。",
+   "suggestion": "別の理由でも節目となる年",
+   "confidence": 0.65
+  },
+  {
+   "quote": "10億DMの利益を享受することとなった",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「enjoy a profit」の直訳で、企業の業績を述べる文では不自然。",
+   "suggestion": "10億DMの利益を計上した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "ライディング采配の下で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「采配の下で」は一般的な組み合わせではなく、助詞「の」も抜けている。",
+   "suggestion": "ライディングの指揮の下で",
+   "confidence": 0.6
+  },
+  {
+   "quote": "北アメリカ市場に導入された",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「introduced to the market」の直訳で、製品については「投入」「発売」が自然。",
+   "suggestion": "北アメリカ市場に投入された",
+   "confidence": 0.65
+  },
+  {
+   "quote": "会社があまりにも長い期間ビートルに頼りきりだった後に襲った破産の危機から",
+   "category": "S1",
+   "severity": 2,
+   "reason": "英文の関係節をそのまま連体修飾にした翻訳調の構文で、何が会社を襲ったのかが読み取りにくい。",
+   "suggestion": "ビートルに長く頼りきっていたために陥った破産の危機から",
+   "confidence": 0.75
+  },
+  {
+   "quote": "救った救世主となった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「救った」と「救世主」で意味が重なっていて冗長。",
+   "suggestion": "救った",
+   "confidence": 0.7
+  },
+  {
+   "quote": "出典・参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文がないまま見出しだけが地の文に残っている。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

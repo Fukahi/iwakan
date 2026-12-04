@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "経験（experience）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「経験」は日本語で十分に伝わる語なのに、不要な英語が括弧で添えられている。",
+   "suggestion": "経験",
+   "confidence": 0.9
+  },
+  {
+   "quote": "就任する。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "年表の各項目が同じ「〜に就任する。」「〜する。」で終わり、文末が単調になっている。",
+   "suggestion": "就任",
+   "confidence": 0.35
+  }
+ ]
+}

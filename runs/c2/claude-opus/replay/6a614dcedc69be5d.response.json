@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**外又恐**るべく",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の語の途中に太字の記号が入り込んでいて、文章の流れを壊している。",
+   "suggestion": "外又恐るべく",
+   "confidence": 0.75
+  }
+ ]
+}

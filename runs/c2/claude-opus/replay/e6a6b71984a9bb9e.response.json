@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**登山服着**た",
+   "category": "D4",
+   "severity": 2,
+   "reason": "小説の地の文に太字の記号が入り込んでいて、文章の流れを壊している。",
+   "suggestion": "登山服着た",
+   "confidence": 0.7
+  }
+ ]
+}

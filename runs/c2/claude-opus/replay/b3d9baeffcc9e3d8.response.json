@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**ザイレムジャパン**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に Markdown の太字記号がそのまま持ち込まれている。",
+   "suggestion": "ザイレムジャパン",
+   "confidence": 0.8
+  }
+ ]
+}

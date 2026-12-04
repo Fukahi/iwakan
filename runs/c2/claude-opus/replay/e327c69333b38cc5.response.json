@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "ご質問ありがとうございます。それでは、ご質問の内容について詳しく説明していきます。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "礼の言葉とこれから話す内容の予告が前置きになっていて、本題までが遠い。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "説明していきます。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前置きはです・ます体なのに、続く本文はだ・である体で、文体が混在している。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "出典",
+   "category": "D4",
+   "severity": 1,
+   "reason": "中身のない見出しが文末にそのまま残っていて、文章の流れから浮いている。",
+   "suggestion": "",
+   "confidence": 0.55
+  }
+ ]
+}

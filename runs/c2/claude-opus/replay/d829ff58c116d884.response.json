@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "俳優対観察者",
+   "category": "L2",
+   "severity": 3,
+   "reason": "心理学の actor-observer を直訳しており、日本語の定訳「行為者－観察者」になっていないので意味が通らない。",
+   "suggestion": "行為者と観察者",
+   "confidence": 0.9
+  },
+  {
+   "quote": "これは、共変動モデルでは考慮されていません。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後がだ・である体なのに、この文だけです・ます体になっている。",
+   "suggestion": "これらは共変モデルでは考慮されていない。",
+   "confidence": 0.85
+  },
+  {
+   "quote": "共変動モデル",
+   "category": "L3",
+   "severity": 1,
+   "reason": "同じ文章の中で「共変動モデル」と「共変モデル」が混ざっていて、同じものを指すのかが分かりにくい。",
+   "suggestion": "共変モデル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "新しい理論的枠組みを供給する",
+   "category": "L2",
+   "severity": 2,
+   "reason": "provide を直訳したもので、理論的枠組みを「供給する」とは言わない。",
+   "suggestion": "新しい理論的枠組みを提示した",
+   "confidence": 0.8
+  },
+  {
+   "quote": "より広く、より包括的に理解する",
+   "category": "L2",
+   "severity": 1,
+   "reason": "broader and more comprehensive を直訳した重ね言葉で、言い回しがくどい。",
+   "suggestion": "より包括的に理解する",
+   "confidence": 0.55
+  },
+  {
+   "quote": "行動の帰属に作用する重要な要因",
+   "category": "L2",
+   "severity": 1,
+   "reason": "factors affecting の直訳で、帰属について「作用する」とは普通言わない。",
+   "suggestion": "行動の帰属に影響する重要な要因",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ノート",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「Notes」をカタカナにしたまま残っており、本文中に置く語として不自然である。",
+   "suggestion": "注",
+   "confidence": 0.5
+  }
+ ]
+}

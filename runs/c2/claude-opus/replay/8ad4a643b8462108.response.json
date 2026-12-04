@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "初戦果です。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "本文はだ・である体なのに、この文だけです・ます体になっている。",
+   "suggestion": "初戦果である。",
+   "confidence": 0.9
+  },
+  {
+   "quote": "被弾15発を受けながら",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「被弾」に「受ける」の意味が含まれており、「被弾〜を受ける」は意味が重なっている。",
+   "suggestion": "15発被弾しながら",
+   "confidence": 0.65
+  }
+ ]
+}

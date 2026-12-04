@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "俳優対観察者であることの異なる効果",
+   "category": "L2",
+   "severity": 3,
+   "reason": "英語の actor-observer と differential effects をそのまま訳しており、社会心理学で標準の「行為者－観察者」とは異なるうえ、意味も取りにくい。",
+   "suggestion": "行為者か観察者かによる効果の違い",
+   "confidence": 0.85
+  },
+  {
+   "quote": "これは、共変動モデルでは考慮されていません。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後がだ・である体なのに、この文だけです・ます体になっている。",
+   "suggestion": "これらは共変モデルでは考慮されていない。",
+   "confidence": 0.9
+  },
+  {
+   "quote": "共変動モデル",
+   "category": "L3",
+   "severity": 1,
+   "reason": "後の文では「共変モデル」と書いており、同じ理論の呼び名が揃っていない。",
+   "suggestion": "共変モデル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "因果関係（relationship）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で足りる語に英語を括弧で添えている。しかも relationship は「因果関係」の訳語として合っていない。",
+   "suggestion": "因果関係",
+   "confidence": 0.85
+  },
+  {
+   "quote": "行動の帰属に作用する",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「帰属に作用する」は英語の act on をそのまま訳した組み合わせで、「影響する」が自然。",
+   "suggestion": "行動の帰属に影響する",
+   "confidence": 0.55
+  },
+  {
+   "quote": "新しい理論的枠組みを提供する。",
+   "category": "S1",
+   "severity": 1,
+   "reason": "先行研究を述べる文脈で現在形の「提供する」は翻訳調で、文末の時制が前の文と合わない。",
+   "suggestion": "新しい理論的枠組みを示した。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ノート",
+   "category": "D4",
+   "severity": 2,
+   "reason": "本文の末尾に見出しのような語がつながりなく残っている。",
+   "suggestion": "",
+   "confidence": 0.65
+  }
+ ]
+}

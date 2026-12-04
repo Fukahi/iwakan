@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**従来気**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "小説の地の文に太字の記号が入っていて、文章の流れを妨げている。",
+   "suggestion": "従来気",
+   "confidence": 0.85
+  }
+ ]
+}

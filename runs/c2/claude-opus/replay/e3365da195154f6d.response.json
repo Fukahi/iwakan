@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "いかがでしたか？この記事が少しでも参考になれば幸いです。",
+   "category": "D3",
+   "severity": 3,
+   "reason": "戦史を淡々と記述した文章の末尾に、ブログ記事風の定型の締めが付いていて文体が崩れている。",
+   "suggestion": "",
+   "confidence": 0.95
+  },
+  {
+   "quote": "中部イタリア防衛戦",
+   "category": "D4",
+   "severity": 1,
+   "reason": "見出しだけが地の文に紛れ込み、その後に本文が続かないまま締めの文が来ている。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

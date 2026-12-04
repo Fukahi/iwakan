@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "アメリカ合衆国（米国）およびその領土外で従事している",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「outside the United States and its territories」をそのまま訳した形で、「米国およびその領土外」が「米国と領土外」とも読めてしまい、目的語のない「従事している」も落ち着かない。",
+   "suggestion": "アメリカ合衆国本土とその領土の外で任務に就いている",
+   "confidence": 0.65
+  },
+  {
+   "quote": "軍属または扶養家族は含まれていない",
+   "category": "L2",
+   "severity": 1,
+   "reason": "否定文で除外するものを並べる場面では「および」「や」が自然で、「または」は英語の「or」の直訳に見える。",
+   "suggestion": "軍属や扶養家族は含まれていない",
+   "confidence": 0.4
+  }
+ ]
+}

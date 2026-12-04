@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "ご質問ありがとうございます。それでは、ご質問の内容について詳しく説明していきます。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "礼とこれから話す内容の予告が前置きになっていて、本題に入るまでが遠い。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "説明していきます。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前置きはです・ます体なのに、本文はだ・である体で書かれていて文体が混在している。",
+   "suggestion": "説明する。",
+   "confidence": 0.75
+  },
+  {
+   "quote": "古代には、トラキア人の首都セウトポリス近郊にも位置していた。",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「にも位置していた」は何に対する「も」なのかが分からず、翻訳調でつながりの悪い文になっている。",
+   "suggestion": "古代にはトラキア人の首都セウトポリスの近くにあった。",
+   "confidence": 0.65
+  },
+  {
+   "quote": "この墓地は紀元前4世紀",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文と同じ「この墓地は」を繰り返しており、主語を省ける。",
+   "suggestion": "紀元前4世紀",
+   "confidence": 0.6
+  },
+  {
+   "quote": "慣例的な葬儀の宴における",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の ritual funeral feast を直訳したような語の組み合わせで、日本語として座りが悪い。",
+   "suggestion": "葬送の儀礼の宴に臨む",
+   "confidence": 0.6
+  },
+  {
+   "quote": "素晴らしい馬",
+   "category": "L2",
+   "severity": 1,
+   "reason": "美術の解説文で「素晴らしい馬」は英語の magnificent horses の直訳調で、何が優れているのかがぼやけている。",
+   "suggestion": "見事な馬",
+   "confidence": 0.5
+  },
+  {
+   "quote": "（テンプレート内の画像参照）",
+   "category": "D4",
+   "severity": 2,
+   "reason": "元のページの書式に関する注記が持ち込まれていて、この文章の中では何を指すのか分からない。",
+   "suggestion": "",
+   "confidence": 0.8
+  },
+  {
+   "quote": "登録基準",
+   "category": "D4",
+   "severity": 2,
+   "reason": "中身のない見出しだけが末尾に残っていて、文章が途中で切れている。",
+   "suggestion": "",
+   "confidence": 0.8
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "水関連機器製造会社です",
+   "category": "R2",
+   "severity": 2,
+   "reason": "この文だけがです・ます体で、後の文はすべてだ・である体なので、文体が混在している。",
+   "suggestion": "水関連機器製造会社である",
+   "confidence": 0.85
+  },
+  {
+   "quote": "日本に於いては",
+   "category": "L3",
+   "severity": 1,
+   "reason": "現代の説明文では「於いて」と漢字で書くことは少なく、古めかしく硬い表記になっている。",
+   "suggestion": "日本では",
+   "confidence": 0.5
+  },
+  {
+   "quote": "買収された事によって",
+   "category": "S1",
+   "severity": 1,
+   "reason": "形式名詞を漢字の「事」で書いた「〜された事によって」は回りくどく、硬い言い回しになっている。",
+   "suggestion": "買収されたことにより",
+   "confidence": 0.45
+  },
+  {
+   "quote": "参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に見出しだけが残り、地の文に書式の要素が入り込んでいる。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

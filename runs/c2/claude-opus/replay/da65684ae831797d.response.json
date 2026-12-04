@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "成功（success）しなかった",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で十分に伝わる語に、不要な英語が括弧で添えられている。",
+   "suggestion": "成功しなかった",
+   "confidence": 0.9
+  }
+ ]
+}

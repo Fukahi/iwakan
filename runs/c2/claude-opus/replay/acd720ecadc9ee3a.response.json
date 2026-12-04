@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "戦後は、彼は",
+   "category": "S2",
+   "severity": 2,
+   "reason": "人物記事で主語が明らかなのに「彼は」を入れていて、翻訳調に聞こえる。",
+   "suggestion": "戦後は",
+   "confidence": 0.8
+  },
+  {
+   "quote": "1953年に彼は",
+   "category": "S2",
+   "severity": 2,
+   "reason": "前の文に続いて省略できる「彼は」をまた入れている。",
+   "suggestion": "1953年に",
+   "confidence": 0.8
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "その後、彼女は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "記事全体の主語が明らかなので、「彼女は」は要らず、翻訳調に見える。",
+   "suggestion": "その後、",
+   "confidence": 0.65
+  },
+  {
+   "quote": "以後、彼女は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文に続いて「彼女は」を繰り返しており、省略できる。",
+   "suggestion": "以後、",
+   "confidence": 0.7
+  },
+  {
+   "quote": "アーティスト歌手に転向する",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「アーティスト歌手」は一般に使わない語の組み合わせで、アイドル歌手と何が違うのかがはっきりしない。",
+   "suggestion": "アーティスト路線に転向する",
+   "confidence": 0.65
+  },
+  {
+   "quote": "元マネージャーで西口秀男",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「元マネージャーで」が名前の前に置かれていて、つながりがぎこちない。",
+   "suggestion": "元マネージャーの西口秀男",
+   "confidence": 0.6
+  },
+  {
+   "quote": "（長男と次男の2人）",
+   "category": "D2",
+   "severity": 1,
+   "reason": "「二児」と言えば人数は伝わるので、「2人」まで補うのは説明しすぎ。",
+   "suggestion": "（長男と次男）",
+   "confidence": 0.55
+  },
+  {
+   "quote": "レギュラー出演を行う等",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「出演を行う」は動作を名詞にして「行う」で受けた硬い言い回しで、「出演する」で十分。",
+   "suggestion": "レギュラー出演する等",
+   "confidence": 0.5
+  }
+ ]
+}

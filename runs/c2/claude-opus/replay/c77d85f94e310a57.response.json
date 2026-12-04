@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "計画（plan）通り",
+   "category": "L4",
+   "severity": 2,
+   "reason": "時代小説の地の文に、不要な英語の併記が入り込んでいて場面を壊している。",
+   "suggestion": "計画通り",
+   "confidence": 0.95
+  },
+  {
+   "quote": "知識の喧嘩屋の店",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「知識の喧嘩屋」は一般に使われない語の組み合わせで、どんな店を指すのかがはっきりしない。",
+   "suggestion": "喧嘩屋の店",
+   "confidence": 0.5
+  }
+ ]
+}

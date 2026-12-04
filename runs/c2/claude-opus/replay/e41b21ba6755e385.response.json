@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**ライト級**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "階級名の一覧のうち一つだけにMarkdownの太字記号が残っていて、本文の書式に合わない。",
+   "suggestion": "ライト級",
+   "confidence": 0.5
+  }
+ ]
+}

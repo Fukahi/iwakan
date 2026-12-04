@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "成功（success）した",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で十分に通じる「成功」に、英語を括弧で添えていて、地の文の文体にも合わない。",
+   "suggestion": "成功した",
+   "confidence": 0.85
+  }
+ ]
+}

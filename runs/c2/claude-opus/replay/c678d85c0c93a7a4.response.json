@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "R2",
+   "severity": 3,
+   "reason": "だ・である体の文章に、急にです・ます体の文が入っている。しかも何が重要なのか中身がなく、前の文を言い直しているだけになっている。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "ビートルは消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「lose appeal to consumers」をそのまま訳した組み合わせで、製品が消費者の購買欲を「失う」という言い方は日本語では不自然。",
+   "suggestion": "ビートルは消費者の支持を失い続け",
+   "confidence": 0.75
+  },
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「played a dubious role」をそのまま訳した言い回しで、日本語の経営史の書き方として不自然。",
+   "suggestion": "危うい舵取りを担っていた",
+   "confidence": 0.75
+  },
+  {
+   "quote": "別の事由でも",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「事由」は法律文書で使う語で、この文脈には合わない。",
+   "suggestion": "別の理由でも",
+   "confidence": 0.6
+  },
+  {
+   "quote": "10億DMの利益を享受することとなった",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「enjoy a profit」をそのまま訳した表現で、利益を「享受する」は企業業績の記述として不自然。",
+   "suggestion": "10億DMの利益を計上した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "会社があまりにも長い期間ビートルに頼りきりだった後に襲った破産の危機",
+   "category": "S1",
+   "severity": 2,
+   "reason": "長い修飾節に「後に襲った」がつながる翻訳調の構文で、読みにくい。",
+   "suggestion": "長年ビートルに頼りきりだったために陥った破産の危機",
+   "confidence": 0.65
+  },
+  {
+   "quote": "救った救世主となった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「救った」と「救世主」で意味が重なっている。",
+   "suggestion": "救う存在となった",
+   "confidence": 0.55
+  }
+ ]
+}

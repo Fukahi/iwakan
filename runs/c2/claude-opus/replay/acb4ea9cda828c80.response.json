@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**上人自身**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "地の文の強調に Markdown の太字記号が使われていて、和文の書き言葉の表記になじまない。",
+   "suggestion": "上人自身",
+   "confidence": 0.5
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**隅田川**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に Markdown の太字記号が入っていて、文章の体裁を壊している。",
+   "suggestion": "隅田川",
+   "confidence": 0.9
+  }
+ ]
+}

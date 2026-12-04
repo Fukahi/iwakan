@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "この墓地は紀元前4世紀にまで遡るものであり、この墓地は1979年には",
+   "category": "S2",
+   "severity": 2,
+   "reason": "一文の中で「この墓地は」が繰り返され、前の文の主語とも重なっている。",
+   "suggestion": "紀元前4世紀にまで遡るもので、1979年には",
+   "confidence": 0.85
+  },
+  {
+   "quote": "古代には、トラキア人の首都セウトポリス近郊にも位置していた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「〜にも位置していた」は英語の \"was also located near\" をそのまま訳した言い回しで、「も」の意味もはっきりしない。",
+   "suggestion": "古代には、トラキア人の首都セウトポリスの近くにあった",
+   "confidence": 0.7
+  },
+  {
+   "quote": "慣例的な葬儀の宴における",
+   "category": "L2",
+   "severity": 2,
+   "reason": "\"ritual funeral feast\" の直訳で、日本語では「慣例的な」と「葬儀の宴」を組み合わせない。",
+   "suggestion": "葬送の儀式としての宴に臨む",
+   "confidence": 0.7
+  },
+  {
+   "quote": "素晴らしい馬が描かれていて目を惹くが",
+   "category": "L2",
+   "severity": 1,
+   "reason": "\"magnificent horses\" を「素晴らしい」と直訳していて、解説文としては評価がぼやけている。",
+   "suggestion": "見事な馬が描かれていて目を惹くが",
+   "confidence": 0.5
+  },
+  {
+   "quote": "（テンプレート内の画像参照）",
+   "category": "D4",
+   "severity": 2,
+   "reason": "元のWebページの書式に依存した注記が本文に残っていて、文章として意味をなさない。",
+   "suggestion": "",
+   "confidence": 0.6
+  }
+ ]
+}

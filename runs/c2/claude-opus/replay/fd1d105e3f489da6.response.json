@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**手甲脚絆**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "小説の地の文に、Markdownの太字記号が入り込んでいる。",
+   "suggestion": "手甲脚絆",
+   "confidence": 0.85
+  }
+ ]
+}

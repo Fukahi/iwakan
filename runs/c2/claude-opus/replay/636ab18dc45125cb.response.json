@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D2",
+   "severity": 2,
+   "reason": "経歴を淡々と記す文の中に、中身のない意味づけの説明が唐突に挟まっている。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "ということです",
+   "category": "R2",
+   "severity": 2,
+   "reason": "だ・である体の本文の中で、この文だけがです・ます体になっている。",
+   "suggestion": "ということである",
+   "confidence": 0.8
+  }
+ ]
+}

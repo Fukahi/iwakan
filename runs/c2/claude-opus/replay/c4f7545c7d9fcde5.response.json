@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "1972年に入った4カ月間に",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「the first four months of 1972」をそのまま訳したような言い方で、日本語としてはぎこちない。",
+   "suggestion": "1972年の最初の4カ月間に",
+   "confidence": 0.75
+  },
+  {
+   "quote": "問題の大きさは",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「the extent of the problem became apparent」の直訳で、「大きさ」と「表面化した」の組み合わせが座りが悪い。",
+   "suggestion": "問題の深刻さは",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ビートルは消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「lose consumer appeal」の直訳で、商品が購買欲を失うという主語と述語の組み合わせが不自然。",
+   "suggestion": "ビートルは消費者の支持を失い続け",
+   "confidence": 0.75
+  },
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「played a questionable role at the helm」の直訳で、何を言いたいのかがぼやけている。",
+   "suggestion": "危うい舵取りを担っていた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "別の事由でも",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「事由」は法律文書の語で、社史を語る文には合わない。",
+   "suggestion": "別の理由でも",
+   "confidence": 0.55
+  },
+  {
+   "quote": "10億DMの利益を享受することとなった",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「enjoy a profit」の直訳で、企業の業績を述べるのに「享受する」は不自然。",
+   "suggestion": "10億DMの利益を計上した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "ライディング采配の下で",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「under Leiding's direction」を直訳した、こなれない言い方。",
+   "suggestion": "ライディングの指揮の下で",
+   "confidence": 0.5
+  },
+  {
+   "quote": "会社があまりにも長い期間ビートルに頼りきりだった後に襲った破産の危機からフォルクスワーゲン社を救った救世主となった",
+   "category": "S1",
+   "severity": 2,
+   "reason": "長い連体修飾が続く翻訳調の構文で、「救った救世主」と同じ意味の言葉が重なっている。",
+   "suggestion": "長年ビートルに頼りきりだったフォルクスワーゲン社を破産の危機から救った",
+   "confidence": 0.65
+  }
+ ]
+}

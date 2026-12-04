@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "いかがでしたか？この記事が少しでも参考になれば幸いです。",
+   "category": "D3",
+   "severity": 2,
+   "reason": "百科事典風の人物記事の末尾に、ブログ調の定型の締めが付いていて文体に合わない。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "重点政策エリアの中心を阪神から西部へシフト",
+   "category": "L4",
+   "severity": 1,
+   "reason": "歴史記述の文体で「エリア」「シフト」というカタカナ語を使う必要がなく、日本語で言える。",
+   "suggestion": "重点政策地域の中心を阪神から西部へ移した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ダブらせ",
+   "category": "L4",
+   "severity": 1,
+   "reason": "人物記事の地の文で俗っぽいカタカナ語が浮いている。",
+   "suggestion": "重ね合わせ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "再び輝きを増した",
+   "category": "L3",
+   "severity": 1,
+   "reason": "記事の地の文に比喩的な言い回しが入り、何がどうなったのかがぼやけている。",
+   "suggestion": "再び注目された",
+   "confidence": 0.45
+  }
+ ]
+}
