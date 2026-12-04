@@ -13,6 +13,7 @@ import argparse
 import json
 import shlex
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 from pathlib import Path
 
@@ -38,15 +39,14 @@ def main() -> int:
     ap.add_argument("folder")
     ap.add_argument("--cmd", required=True, help="プロンプトを標準入力で受け取り、回答を標準出力に出すコマンド")
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--concurrency", type=int, default=1, help="同時に動かすコマンドの数")
     a = ap.parse_args()
     cmd = shlex.split(a.cmd)
-    done = failed = 0
-    for p in sorted(Path(a.folder).glob("*.prompt.json")):
+
+    def one(p: Path) -> bool:
         out = p.with_name(p.name.replace(".prompt.json", ".response.json"))
-        if out.exists():
-            continue
         text = render(json.loads(p.read_text(encoding="utf-8")))
-        raw = ""
+        raw, err = "", ""
         for attempt in range(2):
             try:
                 raw = run(cmd, text if attempt == 0 else text + "\n\nJSON 1つだけを出力してください。", a.timeout)
@@ -54,13 +54,17 @@ def main() -> int:
                 if not isinstance(data, dict):
                     raise ValueError("JSON オブジェクトではない")
                 out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-                done += 1
-                break
+                return True
             except Exception as e:  # noqa: BLE001
                 err = f"{e}\n---\n{raw}"
-        else:
-            p.with_name(p.name.replace(".prompt.json", ".error.txt")).write_text(err, encoding="utf-8")
-            failed += 1
+        p.with_name(p.name.replace(".prompt.json", ".error.txt")).write_text(err, encoding="utf-8")
+        return False
+
+    todo = [p for p in sorted(Path(a.folder).glob("*.prompt.json"))
+            if not p.with_name(p.name.replace(".prompt.json", ".response.json")).exists()]
+    with ThreadPoolExecutor(max(1, a.concurrency)) as ex:
+        results = list(ex.map(one, todo))
+    done, failed = sum(results), len(results) - sum(results)
     print(f"応答を作成: {done}件、失敗: {failed}件", file=sys.stderr)
     return 1 if failed else 0
 
