@@ -1,0 +1,9 @@
+{
+ "model": "haiku",
+ "prompt": "あなたは、チャットでアシスタントにお願いごとをしているユーザーです。いま返答が届きました。\n次の質問に、これまでのやりとりと、届いた返答に書かれていることだけをもとに答えてください。\nどこにも書かれていなければ「書かれていない」と答えてください。\n\nJSON だけを出力: {\"answers\": [\"…\", \"…\"]}\n\n<これまでのやりとり>\n【ユーザー】\niwakanの精度を測るにはどうしたらいいか。別セッションのagyとここのFableに聞いてみて\n\n【アシスタントの返答】\nTwo questions are out, and I'm waiting on both answers:\n\n- **agy:** I sent the question to your other session, \"Antigravity CLI インストール\", where agy is already logged in. I asked that session to run it through `agy -p` and send the full answer back here unchanged.\n- **Fable:** I started a Fable subagent in this session. I asked it to read the repo's annotation page, `export_annotations.py` and related files first, then propose concrete next steps.\n\nBoth got the same question: how to build the reference data, which metrics to use (span matching, precision/recall, category and severity agreement), how to handle answers that differ between annotators, how to compare settings, cheap ways to start, and pitfalls. The full text is in `/tmp/claude-0/s/767620641206/scratchpad/question.md`.\n\nThe agy session is a separate session, so there's a chance it won't send anything back. When the answers come in, I'll put them side by side and summarize where they agree and where they differ.\n\n# このターンのユーザーの発言\n\n精度を測り改善をしていくというloopをしたいんですよ\n</これまでのやりとり>\n\n<届いた返答>\nFable から、ループの回し方についての回答が届きました。agy の回答はまだ来ていません。\n\nFable の提案では、1周は「プロンプトの新しい版を1つ作って試す」単位です。\n\n**1周の流れ**\n1. **実行:** 今の既定の設定と新しい候補を、同じ dev 集合に `iwakan check` でかける。\n2. **採点:** `scripts/eval.py` が次の3つを出す。\n   - `metrics.json`: 指標の一覧\n   - `errors.jsonl`: 誤検出・見落とし・分類違いの一覧\n   - `diff.md`: 前の版との差と、差の信頼区間\n3. **分析（人）:** 誤り一覧を30〜50件読み、「指示が足りない」「例が偏っている」「分類の定義があいまい」「正解側の誤り」「長文分割のせい」などの原因を付ける。\n4. **直す:** いちばん多い原因を1つだけ直す。\n</届いた返答>\n\n<質問>\n1. 1周に1つだけ直す理由は？\n</質問>",
+ "out": {
+  "answers": [
+   "書かれていない。返答には「いちばん多い原因を1つだけ直す」という手順しか書かれておらず、1つだけ直す理由は説明されていません。"
+  ]
+ }
+}

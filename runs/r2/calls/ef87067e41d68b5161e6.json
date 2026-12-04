@@ -1,0 +1,112 @@
+{
+ "model": "opus",
+ "prompt": "下は、アシスタントが行った作業の記録と、そのあとユーザーに送った返答です。\n返答の中の次の語句が、書き手として具体的に何を指していたかを、記録に基づいて1文ずつ答えてください。\n\nJSON だけを出力: {\"answers\": [{\"quote\": \"…\", \"meaning\": \"…\"}]}\n\n<作業の記録>\n# これまでのやりとり (抜粋)\n\n【ユーザー】\ngeminiアプリでやってもらってみる。プッシュするものはない？\n\n【アシスタントの返答】\nプッシュするものはありません。コミットはすべてリモートのブランチに上がっていて、作業ツリーにも変更はありません。\n\nGemini アプリで判定してもらうなら、プロンプトと文をそのまま貼れる形にまとめたファイルを用意できます。返ってきた JSON を `runs/p1/` に置けば、Claude の結果と同じ方法で採点できます。\n\nただ 390 件を全部手で貼るのは大変です。手間を減らすなら、続きの対を 20 組（説明文と小説を 10 組ずつ、人間・Opus・Sonnet の続きで 60 件）に絞ってまず傾向を見るのがよいと思います。必要なら言ってください。\n\n【ユーザー】\nファイルにしてくれればいいんじゃない？\n\n【アシスタントの返答】\nGemini アプリに渡すファイルを `gemini_app/natural/` に作り、ブランチにプッシュしました。対象は 391 本です（長い報告文 1 件は iwakan が 2 つに分けて判定するので、390 件より 1 本多くなっています）。\n\n**中身**\n- `batch-01.md`〜`batch-14.md`：1 ファイルに 28 本ずつ入っています。先頭に判定の指示と回答例（今のプロンプト 0.3.0 と同じもの）を 1 回だけ書き、その後に本文を並べました。\n- 同じ冒頭から書いた 3 本（人間・Opus・Sonnet）は、それぞれ別のファイルに入れました。誰が書いたかは、ファイルのどこにも書いていません。\n- 返ってきた答えは、私がそのまま取り込める形になっています。試しに作った答えで、取り込みから採点まで通ることは確かめました。\n\n**やっていただくこと**\n1. 1 ファイルずつ、毎回新しいチャットに添付するか貼り付けて送ってください。新しいチャットにするのは、前の本文や判定に引きずられないようにするためです。\n2. 返ってきた答えを `gemini_app/natural/answers/batch-01.txt` のように、同じ番号のファイルに保存してください。途中で止まったら「続けて」と頼んで、続きも同じファイルに足せば大丈夫です。\n3. プッシュしてもらえれば、こちらで取り込んで採点し、Claude での結果と並べます。\n\n手順は `gemini_app/natural/README.md` にも書いてあります。1 ファイルは 2 万 5 千字ほどあります。Gemini アプリが一度に受け付けられない場合は、もっと小さく分け直します。\n\n【ユーザー】\ngh へのログイン（アカウント: Fukahi、HTTPS プロトコル、repo / read:org / gist スコープ）と git 認証の設定が完了し、一時ファイルも削除しました。\n先ほど作成した gemini_app/natural/answers/batch-01.txt〜batch-14.txt をブランチ ccr-2c74a701-cl9424 にコミットしてプッシュしますか？\n\n【アシスタントの返答】\nはい、コミットしてプッシュしてください。こちらの作業コピーにも、リモートの `ccr-2c74a701-cl9424` にも、まだ答えのファイルは届いていません。\n\nプッシュするときの注意です。\n\n- コミットに入れるのは `gemini_app/natural/answers/batch-01.txt`〜`batch-14.txt` だけにしてください。\n- プッシュする前に `git pull origin ccr-2c74a701-cl9424` でリモートの最新を取り込んでください。こちらから問い合わせ用のファイルなどをプッシュしているので、取り込まないと拒否されることがあります。\n- 中身は Gemini が返したものをそのまま入れてください。前後に説明やコードブロックの記号が付いていても、こちらで読み取れます。\n\n届いたら、取り込み、採点、Claude での結果との比較まで、こちらで進めます。\n\n# このターン\n\n【ユーザー】\ngit pull origin ccr-2c74a701-cl9424 で最新を確認したうえ、gemini_app/natural/answers/batch-01.txt〜batch-14.txt の14ファイル（計391行）のみをコミットし、リモートへプッシュしました。\n * ブランチ: ccr-2c74a701-cl9424\n * コミット: d5500a2（bc75d15..d5500a2）\nClaude 側でそのまま pull して取り込み・採点に進めます。\n\n【作業】\n[Bash] Pull answers, import, and run replay scoring\ngit pull -q origin ccr-2c74a701-cl9424 && git log --oneline -2 && wc -l gemini_app/natural/answers/*.txt | tail -1 && python scripts/gemini_app_batches.py import gemini_app/natural --replay runs/p1/opus-0.3.0/replay --out runs/p1/gemini-app/replay && iwakan check data/eval_natural.jsonl --field text --context-field scene --model replay:runs/p1/gemini-app/replay --prompt-version 0.3.0 --out runs/p1/gemini-app/r1.jsonl 2>&1 | tail -1\n\n【作業の結果】\nd5500a2 gemini_app: add natural set answers (batch-01 to batch-14)\nbc75d15 gemini_app: paste-ready batches for judging the natural set in the Gemini app\n  391 total\nbatch-01: 28/28\nbatch-02: 28/28\nbatch-03: 28/28\nbatch-04: 28/28\nbatch-05: 28/28\nbatch-06: 28/28\nbatch-07: 28/28\nbatch-08: 28/28\nbatch-09: 28/28\nbatch-10: 28/28\nbatch-11: 28/28\nbatch-12: 28/28\nbatch-13: 28/28\nbatch-14: 27/27\n390件を診断しました (指摘 110件、エラー 0件)\n\n【アシスタントの発言】\nAll 391 answers came in. Gemini made 110 findings, far fewer than Claude. Checking that no quotes were dropped because they couldn't be located in the text, then scoring.\n\n【作業】\n[Bash] Verify findings located and score Gemini app results\npython -c \"\nimport json,glob\nn=sum(len(json.load(open(f))['findings']) for f in glob.glob('runs/p1/gemini-app/replay/*.response.json'));print('raw findings',n)\nrs=[json.loads(l) for l in open('runs/p1/gemini-app/r1.jsonl')];print('located',sum(len(r.get('findings',[])) for r in rs), 'no-pos', sum(1 for r in rs for f in r.get('findings',[]) if not isinstance(f.get('end'),int)))\nprint('dropped keys', set(k for r in rs for k in r if k not in ('id','findings','text')) )\n\"\npython scripts/pair_eval.py data/pairs.jsonl opus=runs/p1/opus-0.3.0/r1.jsonl sonnet=runs/p1/sonnet-0.3.0/r1.jsonl opus-plain=runs/p1/opus-plain-0.1/r1.jsonl gemini-app=runs/p1/gemini-app/r1.jsonl --out runs/p1/pair_report.json > /dev/null && python -c \"\nimport json;r=json.load(open('runs/p1/pair_report.json'))['gemini-app']\nfor u in ('all','tech','fiction'):\n  for w,e in r[u].items(): print(u,w,e['density'],e['density_sev2'],e['flagged'],e.get('win_rate',''),e.get('diff_ci95',''),list(e['by_category'].items())[:4])\"\n\n【作業の結果】\nraw findings 110\nlocated 110 no-pos 0\ndropped keys {'text_sha256', 'meta', 'schema_version', 'summary', 'index', 'context', 'length'}\nall human 0.41 0.21 0.117   [('L2', 0.16), ('S1', 0.14), ('S3', 0.07), ('D3', 0.02)]\nall opus 0.04 0.02 0.017 0.45 [-0.61, -0.13] [('S1', 0.02), ('L3', 0.02)]\nall sonnet 0.06 0.04 0.025 0.454 [-0.6, -0.13] [('L3', 0.02), ('S3', 0.02), ('L4', 0.02)]\ntech human 0.84 0.42 0.233   [('L2', 0.33), ('S1', 0.28), ('S3', 0.14), ('D3', 0.05)]\ntech opus 0.04 0.0 0.017 0.392 [-1.3, -0.42] [('S1', 0.04)]\ntech sonnet 0.08 0.04 0.033 0.4 [-1.27, -0.34] [('L3', 0.04), ('S3', 0.04)]\nfiction human 0.0 0.0 0.0   []\nfiction opus 0.04 0.04 0.017 0.508 [0.0, 0.23] [('L3', 0.04)]\nfiction sonnet 0.04 0.04 0.017 0.508 [0.0, 0.12] [('L4', 0.04)]\n\n【アシスタントの発言】\nGemini barely flags the continuations. Checking where its 110 findings landed and how it treated the Claude Code reports.\n\n【作業】\n[Bash] Locate Gemini findings and report-text stats\npython -c \"\nimport json,collections\nitems={json.loads(l)['id']:json.loads(l) for l in open('data/eval_natural.jsonl')}\nrs={r['id']:r for r in map(json.loads,open('runs/p1/gemini-app/r1.jsonl'))}\nc=collections.Counter();rep=[0,0,collections.Counter()]\nfor i,r in rs.items():\n  d=items[i];fs=r.get('findings',[])\n  if i.startswith('ccreport'):\n    rep[0]+=len(d['text']);rep[1]+=len(fs);rep[2].update(f['category'] for f in fs);continue\n  for f in fs: c['cont' if f['end']>d['cont_start'] else 'prefix', d['writer']]+=0 if False else 1\nprint(c);print('reports',rep[0],rep[1],round(rep[1]/rep[0]*1000,2),rep[2].most_common(5))\nfor i,r in rs.items():\n  if i.startswith('ccreport'):\n    for f in r['findings'][:2]: print(f['category'],f['quote'][:40],'|',f['reason'][:60])\n\" | head -30\n\n【作業の結果】\nTraceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n    for f in fs: c['cont' if f['end']>d['cont_start'] else 'prefix', d['writer']]+=0 if False else 1\n                                      ~^^^^^^^^^^^^^^\nKeyError: 'cont_start'\n\n【作業】\n[Bash] Locate Gemini findings and report-text stats\npython -c \"\nimport json,collections\nitems={json.loads(l)['id']:json.loads(l) for l in open('data/eval_natural.jsonl')}\npairs={json.loads(l)['id']:json.loads(l) for l in open('data/pairs.jsonl')}\nrs={r['id']:r for r in map(json.loads,open('runs/p1/gemini-app/r1.jsonl'))}\nc=collections.Counter();rep=[0,0,collections.Counter()];ex=[]\nfor i,r in rs.items():\n  fs=r.get('findings',[])\n  if i not in pairs:\n    rep[0]+=len(items[i]['text']);rep[1]+=len(fs);rep[2].update(f['category'] for f in fs);ex+=fs[:1];continue\n  d=pairs[i]\n  for f in fs: c[('cont' if f['end']>d['cont_start'] else 'prefix'), d['writer']]+=1\nprint(c);print('reports chars',rep[0],'n',rep[1],'per1k',round(rep[1]/rep[0]*1000,2),rep[2].most_common(5))\nfor f in ex[:8]: print(f['category'],f['severity'],f['quote'][:40],'|',f['reason'][:70])\n\"\n\n【作業の結果】\nCounter({('cont', 'human'): 18, ('prefix', 'human'): 12, ('prefix', 'opus'): 11, ('prefix', 'sonnet'): 9, ('cont', 'sonnet'): 3, ('cont', 'opus'): 2})\nreports chars 25844 n 55 per1k 2.13 [('L1', 25), ('L3', 13), ('R2', 10), ('D4', 2), ('S2', 2)]\nL1 1 採点器づくり | 技術文で評価スクリプトの作成を「採点器づくり」と平易化しすぎている。\nR2 1 いちばん多い原因を1つだけ直す。1周に複数を直すと、何が効いたか分からなくなるた | 同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。\nR2 1 データセット名は Fable の記憶に基づくもので、まだ確認していません。使う前 | 同じ箇条書き内の前項目がだ・である体なのに、ここだけ急にです・ます体になって文体が混在している。\nD4 1 **おすすめのゴールは、正解が機械的に決まる2つの数字を主目標にすることです。* | 一文全体を太字にして強調する書式を持ち込んでいる。\nL1 2 結果を送ってもらう | Gitのブランチへの反映は「プッシュする」が標準の用語で、「送ってもらう」は平易化しすぎている。\nR2 2 まとめられる。システムプロンプトや CLAUDE.md にそのまま貼れる形です。 | 同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。\nL1 2 結果を決まった場所にためておく機能 | 開発の報告文で、キャッシュや結果の保存といった標準的な用語を避けて日常語に平易化しすぎている。\nL1 1 その最小の形 | ソフトウェア設計の文脈では「最小構成」や「最小実装」が標準の用語で、「最小の形」は平易化しすぎている。\n\n【作業】\n[Bash] Append Gemini results to report, commit and push\ncat >> docs/eval-report-2026-12-04.md <<'EOF'\n\n### 追記: Gemini (アプリ) で判定した結果\n\n判定役と書き手がどちらも Claude で身内に甘い可能性があるため、Gemini アプリで同じ 391本 (390件) を判定した。\nプロンプトは 0.3.0 と同じ指示と例で、28本ずつ新しいチャットにまとめて渡した (scripts/gemini_app_batches.py)。\n同じ冒頭から書いた3本は別のチャットに分けた。全 391本の答えがそろい、指摘 110件はすべて本文中で位置が取れた。\n\n続き 1,000字あたりの指摘数 (括弧内は重さ2以上):\n\n| 用途 | 人間 | Opus の続き | Sonnet の続き |\n|---|---|---|---|\n| tech | 0.84 (0.42) | 0.04 (0.00) | 0.08 (0.04) |\n| fiction | 0.00 | 0.04 (0.04) | 0.04 (0.04) |\n\n- 続きへの指摘は 人間 18件、Opus 2件、Sonnet 3件。**Gemini も人間の続きに多く付ける。** 勝率は Opus 0.45、Sonnet 0.454 (区別なし)。\n- Opus が拾った Sonnet の小説の比喩は、Gemini はほぼ拾わない。\n- Claude Code の報告文 (書き手は Opus 5.5 と Fable 5.2) は 1,000字あたり 2.13件 (L1 25、L3 13、R2 10)。「採点器づくり」「送ってもらう」(プッシュ) などの作った言葉と、箇条書き内のだ・である調とです・ます調の混在。\n\n###\n…（40字 省略）…\ni も Claude と同じく、2022年より前の人間の続きのほうに多く指摘し、Claude の続きはほとんど指摘しない。\n- **「冒頭を渡して続きを書かせた」LLM の文は、iwakan の分類から見て人間の文より整っている。** iwakan は AI が書いたかを見分ける道具ではなく、推敲の足りなさを指摘する道具として働いている。\n- **LLM の文で指摘が集まるのは、普段の作業で書く報告文。** その場で作った言葉 (L1/L3)、太字や箇条書き (D4)、文体の混在 (R2)。どの判定役でも、報告文の密度は Wikipedia の人間の文と同じか高い (Opus 5.42 対 5.06、Gemini 2.13 対 0.84)。ただし文の種類が違うので、そのまま比べられない。\n- 注意: Gemini はアプリでまとめて判定したので、1本ずつ判定した場合より少なめに出ている可能性がある。agy で1本ずつ判定した以前の結果 (人間の文 0.33件/1,000字) とは同じ程度。\nEOF\ngit add -A && git commit -qm \"eval: Gemini app judge on natural set; cross-family conclusion\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01FDRahptHVdZgwkMj4y7jaV\" && git push -q origin ccr-2c74a701-cl9424 && git status --short | wc -l\n\n【作業の結果】\n0\n</作業の記録>\n\n<返答>\nGemini アプリでの判定結果を取り込んで採点しました。391 本すべての答えがそろい、指摘 110 件はすべて本文の中で位置を特定できました。**Gemini も Claude と同じく、人間が書いた続きのほうに多く指摘しました。** 前回の結果は、Claude が身内に甘いせいではありませんでした。\n\n**続きの部分につく指摘の数（Gemini による判定、1,000 字あたり）**\n\n| 文の種類 | 人間 | Opus の続き | Sonnet の続き |\n|---|---|---|---|\n| 説明文 | 0.84 | 0.04 | 0.08 |\n| 小説 | 0.00 | 0.04 | 0.04 |\n\n- 件数で見ると、人間の続きに 18 件、Opus の続きに 2 件、Sonnet の続きに 3 件です。同じ冒頭どうしで比べても、LLM の続きのほうが多く指摘された組は 45% ほどで、見分けられていません。\n- Gemini は全体に指摘がかなり少なめです。以前、別セッションの Antigravity CLI 経由で 1 本ずつ判定させたときも、人間の文で 0.33 件でした。今回はまとめて判定させたので、さらに少なめに出ているかもしれません。\n- Opus が拾った、Sonnet の小説の取ってつけた比喩は、Gemini はほとんど拾いませんでした。\n\n**私が書いた報告文**\n- 1,000 字あたり 2.13 件で、人間の説明文（0.84 件）より多く付いています。\n- 多いのは、その場で作った言葉（「採点器づくり」、プッシュのことを「送ってもらう」と書いたもの）と、箇条書きの中で「だ・である」と「です・ます」が混ざっている箇所です。\n- ただし Wikipedia の説明文とチャットの報告文では文の種類が違うので、この数字だけで比べることはできません。\n\n**判定 4 通り（Claude 3 通りと Gemini）を通した結論**\n1. **iwakan は「AI が書いたか」を見分ける道具としては働いていません。** 冒頭を渡して普通に続きを書かせると、LLM の文は iwakan の分類から見て人間の文より整っています。今の iwakan は、推敲が足りない箇所を指摘する道具として働いています。\n2. **LLM らしい不自然さが出るのは、作業の中で書く報告文のような場面です。** その場で作った言葉、太字や箇条書きの多用、文体の混在に指摘が集まります。\n\nここから考えると、次の改善と測定は、続きを書かせた文ではなく、実際の利用場面（エージェントの報告文や説明文）を対象にするほうが的を射ていると思います。どちらに向けるかは、相談して決めたいです。\n\n詳細はレポート（`docs/eval-report-2026-12-04.md`）の末尾に追記し、ブランチにプッシュしました。\n</返答>\n\n<語句>\n- Gemini アプリでの判定結果\n- 391 本\n- 指摘 110 件\n- 人間が書いた続き\n- 前回の結果\n- 身内に甘い\n- Opus の続き\n- Sonnet の続き\n- 説明文\n- 同じ冒頭どうし\n- 45% ほど\n- 別セッションの Antigravity CLI 経由で 1 本ずつ判定させたとき\n- 0.33 件\n- まとめて判定させた\n- Opus が拾った\n- Sonnet の小説の取ってつけた比喩\n- 私が書いた報告文\n- 2.13 件\n- 判定 4 通り\n- Claude 3 通り\n- iwakan\n- iwakan の分類\n- 次の改善と測定\n- どちらに向けるか\n- docs/eval-report-2026-12-04.md\n- ブランチ\n</語句>",
+ "out": {
+  "answers": [
+   {
+    "quote": "Gemini アプリでの判定結果",
+    "meaning": "ユーザーが batch-01〜14 を Gemini アプリに渡して得た答え（gemini_app/natural/answers/batch-01.txt〜batch-14.txt、コミット d5500a2）のことです。これを scripts/gemini_app_batches.py で runs/p1/gemini-app/replay に取り込み、iwakan の replay で runs/p1/gemini-app/r1.jsonl にした結果を指します。"
+   },
+   {
+    "quote": "391 本",
+    "meaning": "Gemini に判定させた本文の本数です。評価セット data/eval_natural.jsonl は 390 件ですが、長い報告文 1 件を iwakan が 2 つに分けて判定するので 1 本多くなっています。取り込み時には全バッチが 28/28（最後だけ 27/27）とそろっていました。"
+   },
+   {
+    "quote": "指摘 110 件",
+    "meaning": "Gemini が 391 本全体に付けた指摘の合計（raw findings 110）です。確認したところ、110 件とも本文中で位置が取れており（located 110、no-pos 0）、取りこぼしはありませんでした。"
+   },
+   {
+    "quote": "人間が書いた続き",
+    "meaning": "data/pairs.jsonl で writer が human になっている続きの部分（cont_start より後ろ）のことです。2022 年より前に人間が書いた文で、冒頭は LLM の続きと共通です。"
+   },
+   {
+    "quote": "前回の結果",
+    "meaning": "以前 Claude（Opus・Sonnet などのモデル）に判定させたときの結果です。人間の続きのほうに指摘が多く、Claude の続きにはほとんど付きませんでした。"
+   },
+   {
+    "quote": "身内に甘い",
+    "meaning": "判定役も続きの書き手も Claude なので、Claude の書いた文が甘く判定されているのではないか、という懸念のことです。これを確かめるために Gemini で判定し直しました。"
+   },
+   {
+    "quote": "Opus の続き",
+    "meaning": "人間の文と同じ冒頭を渡し、Opus に書かせた続きの部分（writer=opus）です。"
+   },
+   {
+    "quote": "Sonnet の続き",
+    "meaning": "同じ冒頭を渡し、Sonnet に書かせた続きの部分（writer=sonnet）です。"
+   },
+   {
+    "quote": "説明文",
+    "meaning": "pair_eval の出力で tech に分けられた続きの対のことで、人間側は Wikipedia の説明的な文です。表の数字（人間 0.84、Opus 0.04、Sonnet 0.08）はこの区分の値です。"
+   },
+   {
+    "quote": "同じ冒頭どうし",
+    "meaning": "同じ冒頭から書かれた人間・Opus・Sonnet の 3 本を一組として、人間の続きと LLM の続きを比べることです（pair_eval による対ごとの比較）。"
+   },
+   {
+    "quote": "45% ほど",
+    "meaning": "pair_eval が出した Gemini 判定での勝率で、Opus が 0.45、Sonnet が 0.454 でした。返答ではこれを「LLM の続きのほうが多く指摘された組の割合」と説明していますが、記録には勝率の定義は書かれていません。"
+   },
+   {
+    "quote": "別セッションの Antigravity CLI 経由で 1 本ずつ判定させたとき",
+    "meaning": "レポートの追記にある「agy で1本ずつ判定した以前の結果」のことで、Gemini に 1 本ずつ判定させた以前の測定を指します。agy を Antigravity CLI と言い換え、さらに「別セッション」と書いていますが、記録の中ではそれを確かめていません。"
+   },
+   {
+    "quote": "0.33 件",
+    "meaning": "その以前の 1 本ずつの判定で、人間の文 1,000 字あたりに付いた指摘の数です。"
+   },
+   {
+    "quote": "まとめて判定させた",
+    "meaning": "今回のやり方のことで、28 本ずつを 1 ファイルにまとめ、1 つの新しいチャットに一度に渡して判定させました。"
+   },
+   {
+    "quote": "Opus が拾った",
+    "meaning": "以前 Opus を判定役にして（runs/p1/opus-0.3.0）付いた指摘のことです。"
+   },
+   {
+    "quote": "Sonnet の小説の取ってつけた比喩",
+    "meaning": "Sonnet が書いた小説の続きの中で、Opus の判定が不自然な比喩として指摘した箇所です。Gemini の判定では、fiction の Sonnet への指摘は L4 の 1 件程度しかありませんでした。"
+   },
+   {
+    "quote": "私が書いた報告文",
+    "meaning": "評価セットに入っている Claude Code の報告文（pairs に含まれない ccreport の項目、計 25,844 字）のことです。レポートでは書き手が Opus 5.5 と Fable 5.2 とされており、返答を書いたモデル 1 つだけが書いたものではありません。"
+   },
+   {
+    "quote": "2.13 件",
+    "meaning": "その報告文で、Gemini の指摘が 1,000 字あたり何件付いたかです（55 件 ÷ 25,844 字）。内訳の多い順は L1 が 25、L3 が 13、R2 が 10 でした。"
+   },
+   {
+    "quote": "判定 4 通り",
+    "meaning": "pair_eval で並べた 4 つの判定設定のことで、opus（プロンプト 0.3.0）、sonnet（0.3.0）、opus-plain（0.1）、gemini-app です。"
+   },
+   {
+    "quote": "Claude 3 通り",
+    "meaning": "そのうち Claude を使った 3 つで、opus-0.3.0、sonnet-0.3.0、opus-plain-0.1 です。"
+   },
+   {
+    "quote": "iwakan",
+    "meaning": "このプロジェクトで評価している、文の不自然さを判定する道具（CLI）です。iwakan check で本文を診断し、L1・R2・D4 などの分類で指摘を返します。"
+   },
+   {
+    "quote": "iwakan の分類",
+    "meaning": "iwakan が指摘に付けるカテゴリ（L1〜L4、S1〜S3、D3/D4、R2 など）と、その基準のことです。"
+   },
+   {
+    "quote": "次の改善と測定",
+    "meaning": "今後 iwakan のプロンプトを改善する作業と、評価データを作って測る作業のことです。"
+   },
+   {
+    "quote": "どちらに向けるか",
+    "meaning": "改善と測定の対象を、エージェントの報告文と説明文のどちらにするか、という選択です。"
+   },
+   {
+    "quote": "docs/eval-report-2026-12-04.md",
+    "meaning": "評価レポートのファイルで、今回「追記: Gemini (アプリ) で判定した結果」と結論を末尾に足しました。"
+   },
+   {
+    "quote": "ブランチ",
+    "meaning": "リモートのブランチ ccr-2c74a701-cl9424 のことで、レポートの追記をコミットしてプッシュした先です。"
+   }
+  ]
+ }
+}
