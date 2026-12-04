@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "第2周の途中",
+   "category": "L3",
+   "severity": 1,
+   "reason": "反復の回数を「第2周」と数えるのは一般的でなく、「2周目」と言うのが普通。",
+   "suggestion": "2周目の途中",
+   "confidence": 0.55
+  },
+  {
+   "quote": "第1周で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「第1周」は普段見かけない数え方で、「1周目」が自然。",
+   "suggestion": "1周目で",
+   "confidence": 0.5
+  },
+  {
+   "quote": "規則で露骨な不自然さを入れたもの",
+   "category": "L1",
+   "severity": 1,
+   "reason": "機械的な生成方法は技術文では「ルールベース」と言うのが標準で、「規則で」は平易化しすぎている。",
+   "suggestion": "ルールベースで露骨な不自然さを入れたもの",
+   "confidence": 0.45
+  },
+  {
+   "quote": "第2周の基準",
+   "category": "L1",
+   "severity": 1,
+   "reason": "比較のもとになる実験条件は「ベースライン」が標準の用語。",
+   "suggestion": "2周目のベースライン",
+   "confidence": 0.4
+  }
+ ]
+}

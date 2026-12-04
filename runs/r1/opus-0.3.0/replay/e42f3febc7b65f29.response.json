@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "あなたの許可が必要で",
+   "category": "S2",
+   "severity": 2,
+   "reason": "日本語のチャットで相手を「あなた」と呼ぶのは不自然で、省略しても誰の許可か分かる。",
+   "suggestion": "許可が必要で",
+   "confidence": 0.75
+  },
+  {
+   "quote": "その会話は Fukahi/iwakan を取り込むのに",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「会話」が取り込む主体になっており、無生物主語の翻訳調になっている。",
+   "suggestion": "その会話で Fukahi/iwakan を追加するには",
+   "confidence": 0.5
+  },
+  {
+   "quote": "結果を送ってもらうブランチ名",
+   "category": "L1",
+   "severity": 2,
+   "reason": "ブランチへの反映は「プッシュ」が標準の用語で、「送る」は平易化しすぎている。",
+   "suggestion": "結果をプッシュしてもらうブランチ名",
+   "confidence": 0.7
+  },
+  {
+   "quote": "**お願い:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの報告文に太字の見出しを持ち込んでいる。",
+   "suggestion": "お願いです。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "人間の文",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人間の文」は定着した言い方ではなく、何を指すかが少しぼやけている。",
+   "suggestion": "人が書いた文",
+   "confidence": 0.55
+  },
+  {
+   "quote": "判定役の成績",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は造語的で、評価に使うモデルを指していることが伝わりにくい。",
+   "suggestion": "判定モデルの精度",
+   "confidence": 0.65
+  }
+ ]
+}

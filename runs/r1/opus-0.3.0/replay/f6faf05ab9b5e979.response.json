@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "**言えること**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットでの作業報告に、太字の見出しを持ち込んでいる。",
+   "suggestion": "言えることは次の2点です。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**人間の文に指摘が多すぎることは本当です。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書きの各項目で文全体を太字にしていて、強調の意味が薄れている。",
+   "suggestion": "人間の文に指摘が多すぎることは本当です。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "身内びいき",
+   "category": "L1",
+   "severity": 1,
+   "reason": "LLMの評価では「自己選好バイアス」が標準の用語で、日常語に言い換えすぎている。",
+   "suggestion": "自己選好バイアス",
+   "confidence": 0.45
+  },
+  {
+   "quote": "推敲の粗さ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「推敲の粗さ」は普段あまり見かけない組み合わせで、何を指すかがぼやけている。",
+   "suggestion": "文章の粗さ",
+   "confidence": 0.4
+  },
+  {
+   "quote": "結論のどこまでが言えるか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「結論のどこまでが言えるか」は語のつながりがぎこちない。",
+   "suggestion": "結論のうちどこまで言えるか",
+   "confidence": 0.4
+  }
+ ]
+}

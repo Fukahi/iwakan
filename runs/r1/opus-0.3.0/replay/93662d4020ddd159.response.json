@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "**Fable の案と骨格は同じで、agy の指摘を受けてゴールに条件を3つ足すことを勧めます。**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットの報告で、冒頭の一文がまるごと太字になっていて、強調として不自然。",
+   "suggestion": "Fable の案と骨格は同じで、agy の指摘を受けてゴールに条件を3つ足すことを勧めます。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "- **正解データ:** ",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書きの各項目に「太字の見出し＋コロン」を付けていて、チャットの文面が資料のような書式になっている。",
+   "suggestion": "- 正解データ: ",
+   "confidence": 0.45
+  },
+  {
+   "quote": "dev への合わせ込みを見張る",
+   "category": "L1",
+   "severity": 2,
+   "reason": "機械学習の評価では「過学習」「過適合」が標準の用語で、「合わせ込みを見張る」は言い換えすぎている。",
+   "suggestion": "dev への過学習を監視する",
+   "confidence": 0.7
+  },
+  {
+   "quote": "位置と分類が分かった誤り",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価データの文脈では「既知の」「正解ラベル付きの」と言うのが普通で、「分かった」は落ち着かない。",
+   "suggestion": "位置と分類が既知の誤り",
+   "confidence": 0.55
+  },
+  {
+   "quote": "広すぎる指摘の抜け道",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「指摘の抜け道」という組み合わせがこなれておらず、何の抜け道なのかがすぐには分からない。",
+   "suggestion": "指摘範囲を広げて検出数を水増しする抜け道",
+   "confidence": 0.5
+  },
+  {
+   "quote": "見落としの率",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価指標としては「再現率」か「見落とし率」が標準で、「見落としの率」は言い方が崩れている。",
+   "suggestion": "再現率",
+   "confidence": 0.55
+  },
+  {
+   "quote": "修正案を当てた文",
+   "category": "L1",
+   "severity": 1,
+   "reason": "修正案については「適用した」が標準の言い方。",
+   "suggestion": "修正案を適用した文",
+   "confidence": 0.45
+  }
+ ]
+}

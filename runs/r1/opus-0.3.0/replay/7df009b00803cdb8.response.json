@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "差はない。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "直後の「測った結果です」などのです・ます体と、だ・である体の文末が同じ段落で混ざっている。",
+   "suggestion": "差はありません。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "判定役は",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価に使うモデルを「判定役」と呼ぶのは一般的な言い方ではなく、指すものがぼやける。",
+   "suggestion": "判定モデルは",
+   "confidence": 0.5
+  },
+  {
+   "quote": "次の改善の的は",
+   "category": "L3",
+   "severity": 1,
+   "reason": "技術報告で「改善の的」という比喩はあまり使わず、「対象」のほうが自然。",
+   "suggestion": "次の改善の対象は",
+   "confidence": 0.4
+  },
+  {
+   "quote": "改善が判定しやすい",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「判定しやすい」の目的語が「が」で示されていて、座りが悪い。",
+   "suggestion": "改善を判定しやすい",
+   "confidence": 0.4
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "翻訳の印が付いたもの",
+   "category": "L1",
+   "severity": 2,
+   "reason": "Wikipedia の記事に付ける目印は「テンプレート」が標準の呼び方で、「印」は言葉をやさしくしすぎている。",
+   "suggestion": "翻訳テンプレートが付いたもの",
+   "confidence": 0.75
+  },
+  {
+   "quote": "品質に問題の印が付いた記事",
+   "category": "L1",
+   "severity": 2,
+   "reason": "「品質に問題の印」は助詞のつながりがぎこちなく、標準の「テンプレート」という語も避けている。",
+   "suggestion": "品質問題のテンプレートが付いた記事",
+   "confidence": 0.75
+  },
+  {
+   "quote": "取り込み時の残り",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「残り」が何を指すのかはっきりせず、混入したノイズのことだと伝わりにくい。",
+   "suggestion": "取り込み時に混入していたノイズ",
+   "confidence": 0.7
+  },
+  {
+   "quote": "周回1〜2",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「周回」は作業の回数を表す言葉として一般的ではなく、何を指すのかがあいまい。",
+   "suggestion": "1〜2回目のループ",
+   "confidence": 0.55
+  },
+  {
+   "quote": "一つ残る点:",
+   "category": "L3",
+   "severity": 1,
+   "reason": "作業報告の見出しとしてはこなれておらず、「残課題」と言うのが普通。",
+   "suggestion": "残課題:",
+   "confidence": 0.5
+  },
+  {
+   "quote": "除去を足します",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「除去を足す」は語の組み合わせが不自然で、処理を追加するという意味がぼやけている。",
+   "suggestion": "除去処理を追加します",
+   "confidence": 0.6
+  },
+  {
+   "quote": "人間の文にも効いてきます",
+   "category": "L3",
+   "severity": 1,
+   "reason": "問題が及ぶことを「効いてくる」と表していて、良い影響とも悪い影響とも読めてしまう。",
+   "suggestion": "人間の文にも影響します",
+   "confidence": 0.5
+  }
+ ]
+}

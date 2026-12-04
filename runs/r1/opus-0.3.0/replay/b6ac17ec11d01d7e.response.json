@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "**Gemini も Claude と同じく、人間が書いた続きのほうに多く指摘しました。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの段落の途中で一文だけを太字にしていて、強調が過剰に見える。",
+   "suggestion": "Gemini も Claude と同じく、人間が書いた続きのほうに多く指摘を付けました。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "人間が書いた続きのほうに多く指摘しました",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「〜に指摘する」は語の結びつきが不自然で、「指摘を付ける」とするのが普通。",
+   "suggestion": "人間が書いた続きのほうに多くの指摘を付けました",
+   "confidence": 0.45
+  },
+  {
+   "quote": "Opus が拾った、Sonnet の小説の取ってつけた比喩は、Gemini はほとんど拾いませんでした",
+   "category": "S3",
+   "severity": 1,
+   "reason": "一文に「は」が二つ重なっていて、何が主題なのかが読み取りにくい。",
+   "suggestion": "Opus が拾った Sonnet の小説の取ってつけた比喩を、Gemini はほとんど拾いませんでした",
+   "confidence": 0.5
+  },
+  {
+   "quote": "見分ける道具としては働いていません",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「道具として働く」は英語の work as a tool を直訳したような言い方で、「機能する」とするのが普通。",
+   "suggestion": "見分ける道具としては機能していません",
+   "confidence": 0.55
+  },
+  {
+   "quote": "指摘する道具として働いています",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「道具として働く」は直訳調の語の組み合わせ。",
+   "suggestion": "指摘する道具として機能しています",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**iwakan は「AI が書いたか」を見分ける道具としては働いていません。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "番号付きの箇条書きの中で、さらに太字を重ねていて、チャットの報告としては書式が多すぎる。",
+   "suggestion": "iwakan は「AI が書いたか」を見分ける道具としては機能していません。",
+   "confidence": 0.4
+  }
+ ]
+}

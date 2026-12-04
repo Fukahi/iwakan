@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "この条件でも聞くなら",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「でも」だと「この条件の下でもなお」という意味に読め、「この条件を加えて agy に質問するなら」という意図がぼやけている。",
+   "suggestion": "この条件も加えて聞くなら",
+   "confidence": 0.6
+  },
+  {
+   "quote": "agy の入った別セッション",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「agy の入った」が、インストール済みなのか実行中なのかはっきりしない言い方になっている。",
+   "suggestion": "agy をインストールした別セッション",
+   "confidence": 0.45
+  }
+ ]
+}

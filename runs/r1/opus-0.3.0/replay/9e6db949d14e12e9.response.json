@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "dev 集合",
+   "category": "L1",
+   "severity": 1,
+   "reason": "機械学習の評価データは「dev セット」「開発セット」と呼ぶのが一般的で、「集合」は英語 set を直訳した硬い言い方になっている。",
+   "suggestion": "dev セット",
+   "confidence": 0.55
+  },
+  {
+   "quote": "固定の回帰集合",
+   "category": "L1",
+   "severity": 1,
+   "reason": "この分野では「回帰テストセット」が普通で、「回帰集合」はあまり使われない。",
+   "suggestion": "固定の回帰テストセット",
+   "confidence": 0.5
+  },
+  {
+   "quote": "正解側の誤り",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「正解側」が何を指すのかがあいまいで、評価データの正解ラベルの誤りだと伝わりにくい。",
+   "suggestion": "正解ラベルの誤り",
+   "confidence": 0.6
+  },
+  {
+   "quote": "人どうしの一致度",
+   "category": "L1",
+   "severity": 2,
+   "reason": "注釈作業での一致度には「アノテーター間の一致率」という標準の用語がある。",
+   "suggestion": "アノテーター間の一致率",
+   "confidence": 0.65
+  },
+  {
+   "quote": "原因付け",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「原因付け」は一般的な語ではなく、造語のように聞こえる。",
+   "suggestion": "原因の分類",
+   "confidence": 0.5
+  },
+  {
+   "quote": "test を開くかの判断",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「test を開く」は普段見かけない言い回しで、test セットの数値を見ることを指すと分かりにくい。",
+   "suggestion": "test セットの数値を見るかの判断",
+   "confidence": 0.6
+  },
+  {
+   "quote": "偽の改善を拾う",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の false improvement を直訳した組み合わせで、日本語では不自然に聞こえる。",
+   "suggestion": "見かけだけの改善を採用してしまう",
+   "confidence": 0.5
+  },
+  {
+   "quote": "dev に合わせ込む速度が上がる",
+   "category": "L1",
+   "severity": 1,
+   "reason": "この現象には「過適合」という標準の用語があり、「合わせ込む速度が上がる」では意味がぼやける。",
+   "suggestion": "dev への過適合が進みやすい",
+   "confidence": 0.5
+  }
+ ]
+}

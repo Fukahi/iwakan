@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "**得意なこと:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの報告なのに、太字の見出しラベルを持ち込んでいる。",
+   "suggestion": "得意なこと：",
+   "confidence": 0.5
+  },
+  {
+   "quote": "結論を3行でまとめるとこうなります。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから要約するという予告の前置きで、なくても伝わる。",
+   "suggestion": "結論は次の3点です。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "小説で慎重すぎる点を直す版を作ることです",
+   "category": "L3",
+   "severity": 1,
+   "reason": "何が慎重すぎるのか、何の版なのかがぼやけていて、指している対象が分かりにくい。",
+   "suggestion": "小説での判定が慎重すぎる点を改善した版を作ることです",
+   "confidence": 0.5
+  },
+  {
+   "quote": "第1周と第2周",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価の実施回を「周」と呼ぶのは一般的でなく、何の単位かが曖昧。",
+   "suggestion": "1回目と2回目の評価",
+   "confidence": 0.35
+  },
+  {
+   "quote": "作った仕組み",
+   "category": "L1",
+   "severity": 1,
+   "reason": "エンジニア向けの報告では「仕組み」が漠然としており、実装したツールやスクリプトと言うのが普通。",
+   "suggestion": "実装したツール",
+   "confidence": 0.35
+  }
+ ]
+}

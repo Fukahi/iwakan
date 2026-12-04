@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "**分かったこと**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの作業報告に、太字の見出しを持ち込んでいる。",
+   "suggestion": "分かったことは次のとおりです。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "**Opus が中間に位置する:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書きの各項目の頭に、太字とコロンのラベルを付けていて、チャットの文としては書式が過剰。",
+   "suggestion": "Opus は中間です。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "自然に紛れた不自然さ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「自然」と「不自然さ」が並んで矛盾しているように読め、何を指すのかが分かりにくい。",
+   "suggestion": "目立たないように混ぜた不自然さ",
+   "confidence": 0.6
+  },
+  {
+   "quote": "Wikipedia には Claude 系が多く指摘する",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「〜には…が多く指摘する」という語の組み合わせがこなれておらず、何が多いのかがぼやけている。",
+   "suggestion": "Wikipedia の文には Claude 系の指摘が多い",
+   "confidence": 0.5
+  }
+ ]
+}

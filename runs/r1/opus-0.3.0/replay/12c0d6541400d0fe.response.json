@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "周回を進めていました",
+   "category": "L3",
+   "severity": 2,
+   "reason": "反復改善を「周回」と呼ぶのは一般的でない言い回しで、何を指すかが曖昧。",
+   "suggestion": "改善を繰り返していました",
+   "confidence": 0.7
+  },
+  {
+   "quote": "判定役どうしの一致",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般に使われない造語で、評価に使うモデルを指すことが分かりにくい。",
+   "suggestion": "判定モデル間の一致",
+   "confidence": 0.65
+  },
+  {
+   "quote": "判定役どうしで一致するか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は造語で、指しているものがぼやけている。",
+   "suggestion": "判定モデル間で一致するか",
+   "confidence": 0.55
+  },
+  {
+   "quote": "枠が戻れば",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「枠」だけでは利用上限のことだと分かりにくい。",
+   "suggestion": "利用枠が回復すれば",
+   "confidence": 0.55
+  },
+  {
+   "quote": "安く測れて重要です",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「安く測れて」と「重要です」を並べた形が座りが悪く、報告の文として不自然。",
+   "suggestion": "低コストで測れるうえに重要です",
+   "confidence": 0.5
+  },
+  {
+   "quote": "重さ（severity）が代わりをしきれていません",
+   "category": "L4",
+   "severity": 1,
+   "reason": "英語の併記が要らないうえ、「代わりをしきれていません」も言い回しがこなれていない。",
+   "suggestion": "重さ（severity）では代用しきれていません",
+   "confidence": 0.45
+  },
+  {
+   "quote": "回帰テスト（悪くなっていないかの確認）",
+   "category": "D2",
+   "severity": 1,
+   "reason": "エンジニア向けの報告で、標準の用語である「回帰テスト」をわざわざ言い換えて説明している。",
+   "suggestion": "回帰テスト",
+   "confidence": 0.6
+  },
+  {
+   "quote": "## 正しいと思う点",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットでの報告に見出し記号を持ち込んでおり、やや文書調になっている。",
+   "suggestion": "正しいと思う点",
+   "confidence": 0.35
+  },
+  {
+   "quote": "**Claude Code の実際の作業報告:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの文中に太字とコロンの見出し的な書式を多用している。",
+   "suggestion": "Claude Code の実際の作業報告。",
+   "confidence": 0.35
+  }
+ ]
+}

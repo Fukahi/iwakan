@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "試しに作った答え",
+   "category": "L1",
+   "severity": 1,
+   "reason": "エンジニア向けの報告では、検証用に作った回答は「ダミーの回答」や「テスト用の回答」と呼ぶのが一般的で、言い方が平易すぎる。",
+   "suggestion": "ダミーの回答",
+   "confidence": 0.5
+  },
+  {
+   "quote": "私がそのまま取り込める形",
+   "category": "S2",
+   "severity": 1,
+   "reason": "取り込むのが書き手であることは文脈から分かるので、「私が」は要らない。",
+   "suggestion": "そのまま取り込める形",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**中身**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの報告に、太字の見出しを持ち込んでいる。",
+   "suggestion": "中身は次のとおりです。",
+   "confidence": 0.3
+  }
+ ]
+}

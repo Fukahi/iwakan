@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "出てくる回数",
+   "category": "L1",
+   "severity": 1,
+   "reason": "エンジニア向けの報告では「出現頻度」が標準の用語で、日常語に寄せすぎている。",
+   "suggestion": "出現頻度",
+   "confidence": 0.5
+  },
+  {
+   "quote": "よく出る表現の一覧",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「頻出表現リスト」のような言い方が普通で、言い換えが平易すぎる。",
+   "suggestion": "頻出表現のリスト",
+   "confidence": 0.4
+  },
+  {
+   "quote": "読み手役の AI",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「読み手役」はその場で作った呼び名で、本文が批判している「判定役」と同じ種類の造語になっている。",
+   "suggestion": "本文だけを渡した AI",
+   "confidence": 0.45
+  },
+  {
+   "quote": "読み手役の成績が上がるか",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「読み手役の成績」が何の指標を指すのか、説明なしでは分かりにくい。",
+   "suggestion": "読み手役の AI の正答率が上がるか",
+   "confidence": 0.5
+  },
+  {
+   "quote": "損として出るか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「損として出る」は意味がぼやけていて、検出されるという意味だと読み取りにくい。",
+   "suggestion": "損として検出されるか",
+   "confidence": 0.45
+  },
+  {
+   "quote": "決まった手順で数えます",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「ルールベースで」「機械的に」と言うのが普通で、平易にしすぎている。",
+   "suggestion": "ルールベースで数えます",
+   "confidence": 0.35
+  },
+  {
+   "quote": "「意味は通るけど気持ち悪い」という感覚の違和感",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「感覚の違和感」は意味が重なっていて、ぼやけた言い回しになっている。",
+   "suggestion": "「意味は通るけど気持ち悪い」という違和感",
+   "confidence": 0.4
+  },
+  {
+   "quote": "私の意見です。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから意見を述べるという予告だけの短い前置きで、唐突に聞こえる。",
+   "suggestion": "私としては、",
+   "confidence": 0.35
+  }
+ ]
+}

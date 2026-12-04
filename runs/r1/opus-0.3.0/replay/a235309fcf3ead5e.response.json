@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "**考え方**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットでの返答に、太字の見出しを持ち込んでいる。",
+   "suggestion": "考え方としては、",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**同じお題で AI に書かせる。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの箇条書きの各項目に太字を重ねていて、記号が多い。",
+   "suggestion": "同じお題で AI に書かせる。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "件数の少ないものは割り引いて計算します",
+   "category": "L1",
+   "severity": 1,
+   "reason": "統計処理の話なので、「割り引いて計算する」より「重みを下げる」や「補正する」のほうが技術文として標準的。",
+   "suggestion": "件数の少ないものは重みを下げて計算します",
+   "confidence": 0.35
+  },
+  {
+   "quote": "作った言葉は",
+   "category": "L1",
+   "severity": 1,
+   "reason": "言語の分析では「造語」が標準の用語で、「作った言葉」は平易にしすぎている。",
+   "suggestion": "造語は",
+   "confidence": 0.4
+  }
+ ]
+}
