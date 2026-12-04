@@ -1,0 +1,22 @@
+{
+ "claude": {
+  "findings": 277,
+  "detected": 119,
+  "better": 72,
+  "same_meaning": 224,
+  "mistakes": 63,
+  "chars": 120358,
+  "mistakes_per_1k": 0.52,
+  "pass_rate": 0.227
+ },
+ "human": {
+  "findings": 118,
+  "detected": 81,
+  "better": 78,
+  "same_meaning": 90,
+  "mistakes": 59,
+  "chars": 43725,
+  "mistakes_per_1k": 1.35,
+  "pass_rate": 0.5
+ }
+}
