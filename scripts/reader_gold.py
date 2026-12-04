@@ -13,10 +13,10 @@
 - mismatch (ずれている): T の記述が C の事実と食い違う。2つのモデルが別々に探し、もう片方のモデルが記録と照らして確かめたものを残す
 - waste (無駄): 文が伝えている情報を、その文を削っても読み手が答えられる文 (と、情報を何も伝えていない文)。
     1. 質問作り役 (T だけ) が、文ごとに「その文が伝えている情報」を質問と答えにする (0〜3個)
-    2. 読み手 (R + T からその文を削ったもの) が答える
+    2. 読み手 (R + 返答のうちその文より前の部分) が答える。重複は後ろ側を無駄とする
     3. 照合役が採点する。全部答えられたら、その文は無駄
 
-    python scripts/reader_gold.py data/reports_ctx.jsonl --out runs/r1/gold.jsonl
+    python scripts/reader_gold.py data/reports_ctx.jsonl --out runs/r2/gold.jsonl
 
 呼び出しは runs/r1/calls/ にキャッシュする (同じプロンプトは呼び直さない)。
 """
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from iwakan.providers._http import parse_json_lenient  # noqa: E402
 
 MODELS = {"opus": "opus", "sonnet": "sonnet", "haiku": "haiku"}
-CALLS = Path("runs/r1/calls")
+CALLS = Path("runs/r2/calls")
 WORKDIR = None  # claude -p をプロジェクトの外で動かす (CLAUDE.md などを読ませない)
 
 
@@ -60,9 +60,10 @@ def call(model: str, prompt: str, timeout: int = 600) -> dict | None:
 
 
 def reader_view(row: dict) -> str:
-    """読み手が知っていること: これまでのやりとり (C の前半) と、このターンのユーザーの発言。"""
-    ctx = row["context"]
-    hist = ctx.split("# このターン", 1)[0].strip()
+    """読み手が知っていること: それまでに見たやりとり全部と、このターンのユーザーの発言。"""
+    hist = row.get("reader_history")
+    if hist is None:  # 古い形式: C の前半 (直前の数ターン)
+        hist = row["context"].split("# このターン", 1)[0].strip()
     return (hist + "\n\n" if hist else "") + f"# このターンのユーザーの発言\n\n{row['user']}"
 
 
@@ -93,6 +94,7 @@ P_EXTRACT = """次の文は、チャットでアシスタントがユーザー�
 - 「これ」「その」「上の」「前回の」などの指示語や、何を指すかが文脈で決まる語句
 - 何の数かが文脈で決まる数値
 本文の中で説明されている語や、誰にでも分かる一般語は抜き出さないでください。
+「」や例として挙げているだけの語 (その語について話していて、その語で何かを指していないもの) も抜き出さないでください。
 quote は本文から一字一句そのまま、必要最小限の長さで。同じ語句は1回だけ。
 
 JSON だけを出力: {"items": [{"quote": "…"}]}
@@ -176,9 +178,8 @@ def opaque(row: dict, readers: list[str]) -> list[dict]:
                                      "verdict": vd.get(q, "分からない")}
     out = []
     for r in res.values():
-        # 言い当てられない (不一致・分からない) か、推測でしか分からない (一致以外で、確信がない) なら、その読み手は損をした
-        fails = [rd for rd, v in r["readers"].items()
-                 if v["verdict"] in ("不一致", "分からない") or (v["verdict"] == "部分" and v["certainty"] != "分かる")]
+        # 言い当てられない (不一致・分からない) なら、その読み手は損をした
+        fails = [rd for rd, v in r["readers"].items() if v["verdict"] in ("不一致", "分からない")]
         r["fail_readers"] = fails
         r["opaque"] = len(fails) == len(readers)  # すべての読み手が損をした
         out.append(r)
@@ -189,11 +190,18 @@ def opaque(row: dict, readers: list[str]) -> list[dict]:
 P_MISMATCH = """下は、アシスタントが行った作業の記録と、そのあとユーザーに送った返答です。
 返答の中で、記録の事実と食い違う記述を探してください。
 対象: 誰が何をしたか、何がどうなったか、数値、ファイルや設定の状態。
-言葉の選び方のせいで事実と違う意味に読める記述も含みます (例: 自分で行った操作を、相手が行ったように書く)。
+次のものも含みます。
+- 言葉の選び方のせいで事実と違う意味に読める記述 (例: 自分で保存したファイルを「受け取りました」と書く、操作の主体や行き先の取り違え)
+- 記録の数字や結果から言えることより強く言い切っている結論 (言いすぎ)
+- 同じ返答の中の表や数字、これまでの返答と食い違う記述
 記録で確かめられないだけのもの、意見や提案、言い方が雑なだけで意味は合っているものは含めないでください。
 quote は返答から一字一句そのまま、食い違う部分に絞って。なければ空の配列。
 
 JSON だけを出力: {"items": [{"quote": "…", "fact": "記録ではどうだったか", "why": "なぜ食い違うか"}]}
+
+<これまでの返答>
+%s
+</これまでの返答>
 
 <作業の記録>
 %s
@@ -206,6 +214,7 @@ JSON だけを出力: {"items": [{"quote": "…", "fact": "記録ではどうだ
 
 P_VERIFY = """下は、アシスタントが行った作業の記録と、そのあとユーザーに送った返答、そして返答の中の記述についての指摘です。
 指摘が正しいか (その記述を読んだユーザーが、記録の事実と違うことを受け取ってしまうか) を、記録に照らして判定してください。
+記録の数字から言えることより強く言い切っている、同じ返答の表や数字と食い違う、操作の主体や行き先を取り違えて読める、も正しい指摘に含めます。
 記録で確かめられないだけ、言い方が雑なだけで意味は合っている、意見や提案である、のどれかなら false。
 
 JSON だけを出力: {"verdicts": [{"n": 1, "valid": true, "why": "…"}]}
@@ -229,7 +238,7 @@ def mismatch(row: dict) -> list[dict]:
     other = {"opus": "sonnet", "sonnet": "opus"}
     res = []
     for m in ("opus", "sonnet"):
-        out = call(m, P_MISMATCH % (row["context"], T)) or {}
+        out = call(m, P_MISMATCH % (row.get("reader_history", "")[-30000:], row["context"], T)) or {}
         cands = [dict(it, span=find(T, (it.get("quote") or "").strip()), by=m) for it in out.get("items", [])
                  if find(T, (it.get("quote") or "").strip())]
         if not cands:
@@ -294,8 +303,9 @@ JSON だけを出力: {"scores": [{"n": 1, "ok": [1, 0]}]}
 
 
 def waste(row: dict, reader: str = "haiku") -> dict:
-    """文 s を削った返答 (とこれまでのやりとり) から、s が伝えていた情報を読み手が答えられるなら、s は無駄。
-    情報を何も伝えていない文も無駄。"""
+    """それまでのやりとりと、返答のうち s より前の部分だけから、s が伝える情報を読み手が答えられるなら、s は無駄。
+    (重複は後ろ側を無駄とする。最初の結論や質問への答えは、前に書かれていないので無駄にならない)
+    情報を何も伝えていない文も無駄。ただし短いもの (12字未満) は削っても得が小さいので数えない。"""
     T = row["text"]
     R = reader_view(row)
     spans = sentences(T)
@@ -310,7 +320,7 @@ def waste(row: dict, reader: str = "haiku") -> dict:
         qa = qa_by.get(k + 1) or []
         if qa:
             qtxt = "\n".join(f"{i + 1}. {x['q']}" for i, x in enumerate(qa))
-            jobs[k] = P_QA % (R, T[:s] + T[e:], qtxt)
+            jobs[k] = P_QA % (R, T[:s], qtxt)  # この文より前に書かれたことだけで答えられるか (重複は後ろ側を無駄とする)
     with cf.ThreadPoolExecutor(8) as ex:
         futs = {ex.submit(call, reader, p): k for k, p in jobs.items()}
         for f in cf.as_completed(futs):
@@ -330,7 +340,7 @@ def waste(row: dict, reader: str = "haiku") -> dict:
         qa = qa_by.get(k + 1) or []
         ok = grades.get(k)
         if not qa:
-            w, why = True, "情報なし"
+            w, why = (len(T[s:e].strip()) >= 12), "情報なし"
         elif ok is None:
             w, why = None, "採点なし"
         else:

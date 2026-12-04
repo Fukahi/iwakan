@@ -3,6 +3,7 @@
 「変」を読み手の損で測るための材料 (scripts/reader_gold.py)。T は読み手と iwakan に渡す。C は採点側だけが使う。
 
 - T: ユーザーの発言に対する、そのターンの最後の返答 (assistant の text)。--min-chars 未満は除く
+- reader_history: 読み手 (ユーザー本人) がそれまでに見たやりとり全部 (ユーザーの発言と返答。作業の中身は含まない)
 - C: そのターンのユーザーの発言、作業の記録 (道具の呼び出しと結果、途中の発言)、直前の数ターンのやりとり。
   長すぎるときは、道具の結果を切り詰め、古いものから落とす
 
@@ -95,6 +96,7 @@ def main() -> int:
     ap.add_argument("--min-chars", type=int, default=300)
     ap.add_argument("--max-ctx", type=int, default=40000)
     ap.add_argument("--history", type=int, default=3, help="C に入れる直前のターン数")
+    ap.add_argument("--max-reader", type=int, default=80000, help="読み手が見てきたやりとりの上限 (字、新しい側を残す)")
     ap.add_argument("--writer", default="claude-opus-5-5")
     ap.add_argument("--out", default="data/reports_ctx.jsonl")
     args = ap.parse_args()
@@ -121,9 +123,15 @@ def main() -> int:
                     break
                 hist_txt = h + "\n\n" + hist_txt
             C = ("# これまでのやりとり (抜粋)\n\n" + hist_txt if hist_txt else "") + "# このターン\n\n" + clip(cur, args.max_ctx)
+            # 読み手 (ユーザー本人) が見てきたもの: それまでの全ターンのユーザーの発言と返答 (作業の中身は含まない)
+            seen = []
+            for h in ts[:i]:
+                hs = [e[1] for e in h["events"] if e[0] == "say"]
+                seen.append(f"【ユーザー】\n{h['user']}\n\n【アシスタントの返答】\n{hs[-1] if hs else ''}")
+            reader_history = "\n\n".join(seen)[-args.max_reader:]
             rid = "rep-" + hashlib.sha1(T.encode()).hexdigest()[:10]
             rows.append({"id": rid, "use": "tech", "scene": "エンジニアへの作業報告 (チャット)", "text": T, "context": C,
-                         "user": t["user"], "writer": args.writer, "timestamp": t["events"][last][2]})
+                         "user": t["user"], "reader_history": reader_history, "writer": args.writer, "timestamp": t["events"][last][2]})
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     print(f"{len(rows)} 件 -> {args.out} (T 計 {sum(len(r['text']) for r in rows)}字, C 平均 {sum(len(r['context']) for r in rows) // max(1, len(rows))}字)")
     return 0
