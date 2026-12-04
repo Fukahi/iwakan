@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "データを直す。",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文ではデータの修正やクリーニングを「直す」と書くのは平易化しすぎている。",
+   "suggestion": "データを修正する。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "注入したテスト",
+   "category": "L3",
+   "severity": 2,
+   "reason": "何を注入したのかが省かれており、何を指すのか意味がぼやけている。",
+   "suggestion": "不自然な表現を注入したテストデータ",
+   "confidence": 0.75
+  },
+  {
+   "quote": "判定役",
+   "category": "L1",
+   "severity": 1,
+   "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。",
+   "suggestion": "評価モデル",
+   "confidence": 0.7
+  },
+  {
+   "quote": "人間の文の取り込みを直す",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では処理の不具合対応に「修正」を使うのが標準で、「直す」は平易化しすぎている。",
+   "suggestion": "人間の文の取り込み処理を修正する",
+   "confidence": 0.7
+  }
+ ]
+}

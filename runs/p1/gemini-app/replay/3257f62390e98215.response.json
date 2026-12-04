@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "窓の framing にも",
+   "category": "L4",
+   "severity": 3,
+   "reason": "日本語で「窓枠」と言える箇所に不要な英語が混ざっており、小説の文体を壊している。",
+   "suggestion": "窓の枠にも",
+   "confidence": 0.95
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "デメトレを配慮して扱い",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「配慮して扱う」は英語の直訳的な語の組み合わせで、日本語として不自然。",
+   "suggestion": "デメトレを丁重に扱い",
+   "confidence": 0.75
+  }
+ ]
+}

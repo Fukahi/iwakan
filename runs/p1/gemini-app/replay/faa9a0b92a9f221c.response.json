@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "結果を送ってもらう",
+   "category": "L1",
+   "severity": 2,
+   "reason": "Gitのブランチへの反映は「プッシュする」が標準の用語で、「送ってもらう」は平易化しすぎている。",
+   "suggestion": "結果をプッシュする",
+   "confidence": 0.75
+  },
+  {
+   "quote": "**お願い:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "連絡文の地の文にマークダウンの太字とコロンによるラベルを持ち込んでいる。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 2,
+   "reason": "一般に使われない言い換えで、モデルやスクリプトなど何を指すかが曖昧になっている。",
+   "suggestion": "判定モデル",
+   "confidence": 0.8
+  },
+  {
+   "quote": "成績を測ります",
+   "category": "L1",
+   "severity": 2,
+   "reason": "モデルの評価では「精度を評価する」などが標準の用語で、「成績を測る」は日常語に平易化しすぎている。",
+   "suggestion": "精度を評価します",
+   "confidence": 0.8
+  }
+ ]
+}

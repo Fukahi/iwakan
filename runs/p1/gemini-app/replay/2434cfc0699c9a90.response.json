@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "2019年未明",
+   "category": "L3",
+   "severity": 2,
+   "reason": "時刻に用いる「未明」を年と組み合わせており、一般に使われない曖昧な言い回しになっている。",
+   "suggestion": "2019年初頭",
+   "confidence": 0.8
+  }
+ ]
+}

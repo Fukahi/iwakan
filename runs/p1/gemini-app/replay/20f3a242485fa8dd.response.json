@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "判定役にした判定",
+   "category": "L3",
+   "severity": 2,
+   "reason": "評価モデルやジャッジを一般的でない「判定役」と言い換えたうえ、「判定」が重複して不自然。",
+   "suggestion": "評価モデルにした検証",
+   "confidence": 0.85
+  },
+  {
+   "quote": "同時に何本動かすかを指定する",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「同時実行数」や「並列数」が標準の用語で、平易化しすぎている。",
+   "suggestion": "同時実行数を指定する",
+   "confidence": 0.8
+  },
+  {
+   "quote": "足しました",
+   "category": "L1",
+   "severity": 1,
+   "reason": "オプションや機能の導入は「追加しました」が標準の用語。",
+   "suggestion": "追加しました",
+   "confidence": 0.8
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "職から解かれ",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「removed from office」を直訳したような不自然な格助詞の組み合わせ。",
+   "suggestion": "職を解かれ",
+   "confidence": 0.75
+  },
+  {
+   "quote": "処刑されることにより、自身が大粛清の犠牲となった",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜されることにより」という翻訳調の受動構文になっている。",
+   "suggestion": "処刑され、自身も大粛清の犠牲となった",
+   "confidence": 0.75
+  }
+ ]
+}

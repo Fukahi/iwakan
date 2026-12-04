@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "まとめられる。システムプロンプトや CLAUDE.md にそのまま貼れる形です。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "同じ箇条書きの項目内で、だ・である体とです・ます体が混在している。",
+   "suggestion": "まとめられます。システムプロンプトや CLAUDE.md にそのまま貼れる形です。",
+   "confidence": 0.85
+  }
+ ]
+}

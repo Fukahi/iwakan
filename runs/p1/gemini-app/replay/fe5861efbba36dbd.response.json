@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "地獄の上に勝利を告げている",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「victory over hell」の前置詞「over」を「〜の上に」と直訳している。",
+   "suggestion": "地獄に対する勝利を告げている",
+   "confidence": 0.85
+  },
+  {
+   "quote": "天にアクセスする道",
+   "category": "L4",
+   "severity": 2,
+   "reason": "神学の文脈で、日本語で言える表現を不要なカタカナ語の「アクセスする」にしている。",
+   "suggestion": "天へ至る道",
+   "confidence": 0.85
+  }
+ ]
+}

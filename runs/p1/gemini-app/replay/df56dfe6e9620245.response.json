@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "その最小の形",
+   "category": "L1",
+   "severity": 1,
+   "reason": "ソフトウェア設計の文脈では「最小構成」や「最小実装」が標準の用語で、「最小の形」は平易化しすぎている。",
+   "suggestion": "その最小構成",
+   "confidence": 0.7
+  },
+  {
+   "quote": "道具の目的",
+   "category": "L1",
+   "severity": 1,
+   "reason": "CLIやソフトウェアの文脈では「ツール」が標準の用語で、「道具」は日常語に言い換えすぎている。",
+   "suggestion": "ツールの目的",
+   "confidence": 0.75
+  },
+  {
+   "quote": "エージェント向けの軽い版",
+   "category": "L1",
+   "severity": 2,
+   "reason": "ソフトウェアのlite版を指す場合、「軽量版」が標準の用語で、「軽い版」は平易化しすぎている。",
+   "suggestion": "エージェント向けの軽量版",
+   "confidence": 0.85
+  }
+ ]
+}

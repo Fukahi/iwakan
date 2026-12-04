@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "2人のサーの称号を持つ人物を持つ",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「have」をそのまま訳したような「人物を持つ」が不自然で、「持つ」も重複している。",
+   "suggestion": "2人のサーの称号を持つ親族がいる",
+   "confidence": 0.85
+  },
+  {
+   "quote": "完成させられた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "英語の受動態を直訳したような不自然な使役受身になっている。",
+   "suggestion": "仕上げられた",
+   "confidence": 0.7
+  }
+ ]
+}

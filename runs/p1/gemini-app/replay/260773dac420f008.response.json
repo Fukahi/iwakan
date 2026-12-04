@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "チャンピオdecisionシップ",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「チャンピオンシップ」に無関係な英単語が混入しており、一般に使われていない不自然な語になっている。",
+   "suggestion": "チャンピオンシップ",
+   "confidence": 0.95
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "彼ら全ての中で",
+   "category": "S1",
+   "severity": 1,
+   "reason": "英語の直訳調の表現で、日本語としてはやや不自然。",
+   "suggestion": "鳥たちの中で",
+   "confidence": 0.7
+  }
+ ]
+}

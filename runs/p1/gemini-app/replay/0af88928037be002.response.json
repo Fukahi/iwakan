@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "主な撮影",
+   "category": "L2",
+   "severity": 2,
+   "reason": "映画制作の「principal photography」を「主な撮影」と直訳している。",
+   "suggestion": "主要撮影",
+   "confidence": 0.85
+  },
+  {
+   "quote": "彼等の所有者",
+   "category": "L2",
+   "severity": 3,
+   "reason": "スポーツチームのオーナーを「所有者」と直訳しており不自然。",
+   "suggestion": "チームのオーナー",
+   "confidence": 0.9
+  },
+  {
+   "quote": "アンダーズに署名する",
+   "category": "L2",
+   "severity": 3,
+   "reason": "選手との契約を意味する英語の「sign」を「署名する」と直訳している。",
+   "suggestion": "アンダーズと契約する",
+   "confidence": 0.95
+  }
+ ]
+}

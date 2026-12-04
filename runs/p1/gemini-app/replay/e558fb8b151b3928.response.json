@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "採点器づくり",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文で評価スクリプトの作成を「採点器づくり」と平易化しすぎている。",
+   "suggestion": "評価スクリプトの作成",
+   "confidence": 0.75
+  },
+  {
+   "quote": "人が付けた印の書き出し",
+   "category": "L1",
+   "severity": 2,
+   "reason": "評価データの文脈では「人手アノテーションの出力」が標準的で、「人が付けた印」は平易化しすぎている。",
+   "suggestion": "人手アノテーションの出力",
+   "confidence": 0.85
+  },
+  {
+   "quote": "プロンプトを直している間は",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「調整」や「修正」が標準的で、「直す」はやや平易化しすぎている。",
+   "suggestion": "プロンプトを調整している間は",
+   "confidence": 0.75
+  }
+ ]
+}

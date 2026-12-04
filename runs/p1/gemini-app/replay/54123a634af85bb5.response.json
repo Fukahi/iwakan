@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "3つの判定役",
+   "category": "L1",
+   "severity": 1,
+   "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。",
+   "suggestion": "3つの評価モデル",
+   "confidence": 0.7
+  },
+  {
+   "quote": "判定役ごと",
+   "category": "L1",
+   "severity": 1,
+   "reason": "LLM評価の技術文脈では「評価モデル」や「判定モデル」が標準の用語で、「判定役」は平易化しすぎている。",
+   "suggestion": "評価モデルごと",
+   "confidence": 0.7
+  }
+ ]
+}

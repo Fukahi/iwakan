@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "周回を進めていました",
+   "category": "L1",
+   "severity": 2,
+   "reason": "検証や改善の反復を指す場面で「イテレーション」や「検証サイクル」を避け、日常語の「周回」に平易化しすぎている。",
+   "suggestion": "検証サイクルを進めていました",
+   "confidence": 0.8
+  },
+  {
+   "quote": "安く測れて",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術報告では「低コストで検証できて」などが自然で、「安く測れて」は平易化しすぎている。",
+   "suggestion": "低コストで検証できて",
+   "confidence": 0.75
+  },
+  {
+   "quote": "私は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "文脈から話し手が明らかなので、主語は不要。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "判定役どうしの一致",
+   "category": "L3",
+   "severity": 2,
+   "reason": "評価モデルやジャッジを指すのに、一般的でない「判定役」という言い換えを使っている。",
+   "suggestion": "評価モデルどうしの一致",
+   "confidence": 0.85
+  },
+  {
+   "quote": "あなたに",
+   "category": "S2",
+   "severity": 1,
+   "reason": "相手が明らかな場面で不要な二人称代名詞を入れており、翻訳調の響きがある。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "判定役どうしで一致するか",
+   "category": "L3",
+   "severity": 2,
+   "reason": "評価モデルやジャッジを指すのに、一般的でない「判定役」という言い換えを使っている。",
+   "suggestion": "評価モデルどうしで一致するか",
+   "confidence": 0.85
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "主な撮影",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の principal photography を直訳した表現で、映画の文脈では不自然。",
+   "suggestion": "主要撮影",
+   "confidence": 0.85
+  },
+  {
+   "quote": "彼等の所有者",
+   "category": "L2",
+   "severity": 2,
+   "reason": "スポーツチームのオーナーを「彼等の所有者」と直訳しており不自然。",
+   "suggestion": "チームのオーナー",
+   "confidence": 0.9
+  },
+  {
+   "quote": "アンダーズの圧倒する力",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の直訳のような語の組み合わせで、日本語としては「圧倒的な力」が自然。",
+   "suggestion": "アンダーズの圧倒的な力",
+   "confidence": 0.8
+  }
+ ]
+}
