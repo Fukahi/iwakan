@@ -188,7 +188,10 @@ def do_D2(text, use, rng):
     if len(cands) < 2:
         return None
     _, e = rng.choice(cands[:-1])
-    return inj_insert(text, e, D2_EXPLAIN.get(use, D2_EXPLAIN["chat"]), "D2", 2)
+    ins = D2_EXPLAIN.get(use, D2_EXPLAIN["chat"])
+    if not re.search(r"(です|ます|でした|ました)。", text):  # だ・である体の文章には同じ文体で入れる (R2 と混ざらないように)
+        ins = ins.replace("と言えるでしょう。", "と言えるだろう。").replace("ということです。", "ということである。").replace("言っているのです。", "言っているのだ。")
+    return inj_insert(text, e, ins, "D2", 2)
 
 
 def do_D4(text, use, rng):

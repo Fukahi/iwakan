@@ -70,7 +70,7 @@ def spec_violations(row: dict, gold: dict, max_span: int) -> list[str]:
             out.append("bad_severity")
         if not gold.get("scene") and f.get("category") in ("R1", "C1"):
             out.append("context_category_without_context")
-        if e - s > max_span:
+        if e - s > (max_span * 2.5 if f.get("category") == "S3" else max_span):  # S3 (長すぎる一文) は文全体を引用しうる
             out.append("span_too_long")
     return out
 
@@ -216,6 +216,8 @@ def main() -> int:
     gold = {}
     for a in load_jsonl(Path(args.annotations)):
         if a.get("annotator", "").startswith("inject:"):
+            if a.get("validation", {}).get("valid") is False:
+                continue  # 別モデルの A/B 確認で「元より不自然」と認められなかった注入は使わない
             gold[a["id"]] = a
     ids = [i for i, g in gold.items() if args.split == "all" or g.get("split") == args.split]
     if args.ids:
