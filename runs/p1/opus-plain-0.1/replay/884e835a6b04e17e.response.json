@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "（げんそのしゅうき、）",
+   "category": "D4",
+   "severity": 1,
+   "reason": "読み仮名の括弧内に、読みの後ろの読点だけが残っています。英語名などを削ったときの消し残しに見えます。",
+   "suggestion": "（げんそのしゅうき）",
+   "confidence": 0.8
+  },
+  {
+   "quote": "周期表内の横一列を周期という。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "直前の定義文「周期表上での列（横1列）を指す」とほぼ同じ内容を繰り返しています。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "同じ行の元素",
+   "category": "L3",
+   "severity": 1,
+   "reason": "冒頭で横の並びを「列（横1列）」と呼んでいるのに、ここでは「行」と言い換えています。後の「縦の列」とも重なり、用語が一定しません。",
+   "suggestion": "同じ周期の元素",
+   "confidence": 0.6
+  },
+  {
+   "quote": "原子番号が１つ",
+   "category": "D4",
+   "severity": 1,
+   "reason": "全角の「１」が使われており、本文中の他の半角数字（「陽子が1つ」など）とそろっていません。",
+   "suggestion": "原子番号が1つ",
+   "confidence": 0.7
+  },
+  {
+   "quote": "化学的および物理的性質",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜的および〜的」とつなぐ形が、英語の chemical and physical properties をそのまま訳したような硬さを感じさせます。",
+   "suggestion": "化学的・物理的性質",
+   "confidence": 0.5
+  },
+  {
+   "quote": "例として最初の列",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「例として」を文頭に置いて名詞を続ける形が翻訳調です。また、ここでの「列」は縦の並びを指しており、冒頭の「列（横1列）」の定義と食い違います。",
+   "suggestion": "例えば第1族",
+   "confidence": 0.55
+  },
+  {
+   "quote": "貴ガスの電子配置と同じなる",
+   "category": "L3",
+   "severity": 2,
+   "reason": "助詞「に」が抜けていて、文法的に誤っています。",
+   "suggestion": "貴ガスの電子配置と同じになる",
+   "confidence": 0.9
+  },
+  {
+   "quote": "化学的性質に類似はほぼ見られない",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「性質に類似は見られない」という言い方はぎこちなく、動詞で言い表すほうが自然です。",
+   "suggestion": "化学的性質はほとんど似ていない",
+   "confidence": 0.55
+  },
+  {
+   "quote": "周期内での元素どうしで類似性が顕れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「での」と「で」が続いて文がもたつきます。また、この文脈では「顕れ」より一般的な表記の「現れ」がふさわしいです。",
+   "suggestion": "同じ周期の元素どうしにも類似性が現れ",
+   "confidence": 0.6
+  },
+  {
+   "quote": "に従う。",
+   "category": "L3",
+   "severity": 3,
+   "reason": "主語も目的語もなく「に従う。」だけで段落が始まっていて、意味が通りません。編集時の消し残しと見られます。",
+   "suggestion": "",
+   "confidence": 0.9
+  }
+ ]
+}

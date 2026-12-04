@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "陸上でも数日間程度なら生きていることができ",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜していることができ」は回りくどく、翻訳調に聞こえる。",
+   "suggestion": "陸上でも数日程度なら生きていられ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "と記述があるため",
+   "category": "L2",
+   "severity": 1,
+   "reason": "引用を受けて「記述がある」につなぐなら「との」のほうが自然。",
+   "suggestion": "との記述があるため",
+   "confidence": 0.45
+  },
+  {
+   "quote": "宝永時代",
+   "category": "L2",
+   "severity": 1,
+   "reason": "元号で期間を表すときは「〜年間」と書くのが普通で、「宝永時代」はなじまない。",
+   "suggestion": "宝永年間",
+   "confidence": 0.4
+  },
+  {
+   "quote": "島根県の十六島。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "見出しも前置きもなく地名だけの体言止めで始まるため、直前の段落から唐突に切り替わって見える。",
+   "suggestion": "島根県の十六島での話。",
+   "confidence": 0.35
+  }
+ ]
+}
