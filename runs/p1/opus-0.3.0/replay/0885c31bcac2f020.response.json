@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "判定役が agy になります",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般に使われない造語で、LLM による評価を担うモデルを指すなら「ジャッジ」や「評価モデル」のほうが通じやすい。",
+   "suggestion": "ジャッジ（評価モデル）が agy になります",
+   "confidence": 0.6
+  },
+  {
+   "quote": "どの判定役で動いたか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "造語の「判定役」が繰り返されていて、指すものがはっきりしない。",
+   "suggestion": "どのジャッジで評価したか",
+   "confidence": 0.5
+  },
+  {
+   "quote": "人間の文の取り込み",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「人間の文」は何を指すかが曖昧で、普段見かけない言い方になっている。",
+   "suggestion": "人間が書いた文章の取り込み",
+   "confidence": 0.65
+  },
+  {
+   "quote": "今のコードの時点で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「コードの時点」という語の組み合わせは不自然で、「現状のコードでも」と書くのが普通。",
+   "suggestion": "現状のコードでも",
+   "confidence": 0.5
+  }
+ ]
+}
