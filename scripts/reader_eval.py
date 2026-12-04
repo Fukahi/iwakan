@@ -6,16 +6,27 @@
 - recall_<種類>: 損が確かめられた箇所 (opaque / mismatch / waste) のうち、iwakan の指摘が1件以上重なった割合
 - precision: iwakan の指摘のうち、どれかの損の箇所に重なった割合。損で説明できない指摘は「空振りの候補」
 - by_category: 分類ごとの指摘数と、重なった損の種類
+- 表の区切り・見出し・太字だけの行で、情報を何も伝えていないものは、無駄の正解から外す (文ではなく形の部品なので)
+- baseline_precision: 同じ指摘を同じ文のでたらめな位置に置いたときの precision (偶然に重なる割合)
 - 文字の重なりは1字以上でよい (waste は文単位なので、その文の中の指摘はすべて当たりとする)
 """
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from collections import Counter, defaultdict
+import re
 from pathlib import Path
 
 KINDS = ("opaque", "mismatch", "waste")
+
+
+def is_structure(t: str) -> bool:
+    """表の区切りや見出し、太字だけの行など、文ではなく形の部品。無駄の正解からは外す。"""
+    t = t.strip()
+    return (not re.sub(r"[|\-:*#\s]", "", t)) or t.startswith("#") or t.startswith("|") \
+        or bool(re.fullmatch(r"\*\*[^*]+\*\*[:：]?", t))
 
 
 def gold_spans(g: dict) -> dict[str, list[dict]]:
@@ -27,7 +38,7 @@ def gold_spans(g: dict) -> dict[str, list[dict]]:
         if m.get("mismatch") and m.get("span"):
             out["mismatch"].append({"span": m["span"], "quote": m["quote"], "note": m.get("why", "")})
     for s in (g.get("waste") or {}).get("sentences", []):
-        if s.get("waste"):
+        if s.get("waste") and not (s.get("why") == "情報なし" and is_structure(s.get("text", ""))):
             out["waste"].append({"span": s["span"], "quote": s["text"], "note": s.get("why", "")})
     return out
 
@@ -78,7 +89,17 @@ def main() -> int:
                 else:
                     by_cat[c]["none"] += 1
                     unsupported.append({"id": i, "category": c, "quote": f.get("quote"), "reason": f.get("reason")})
-        jr = {"findings": n_find, "per_1k": round(n_find / tot_chars * 1000, 2),
+        rng = random.Random(0)
+        bh = bn = 0
+        for _ in range(200):
+            for i, g in golds.items():
+                T = g["text"]
+                for f in [f for f in (res.get(i) or {}).get("findings", []) if isinstance(f.get("start"), int)]:
+                    L = f["end"] - f["start"]
+                    s0 = rng.randrange(0, max(1, len(T) - L))
+                    bn += 1
+                    bh += any(ov((s0, s0 + L), x["span"]) for k in KINDS for x in gs[i][k])
+        jr = {"findings": n_find, "baseline_precision": round(bh / bn, 3) if bn else None, "per_1k": round(n_find / tot_chars * 1000, 2),
               "precision": round(n_ok / n_find, 3) if n_find else None}
         for k in KINDS:
             n = report["gold"][f"n_{k}"]
