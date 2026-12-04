@@ -6,8 +6,13 @@
    同じ箇所を挙げたら「独立に見つかった」とする。
 3. 直す前と後を伏せて比べる: 指摘の前後だけを切り出し、直す前と後を A/B に入れて「どちらが自然か / 同じくらい」を聞く。
    Sonnet と Haiku に、順番を入れ替えて2回ずつ (計4回)。直した後が3回以上、直す前が0回なら「直すと良くなる」。
-4. 意味が変わらないか: 同じ切り出しで、意味が同じかを聞く。
-2〜4 をすべて満たした指摘を「間違い」として残す。
+4. 元の文と食い違わないか: 同じ切り出しで、直した後が元の内容と食い違うかを Sonnet と Haiku に聞く。
+   どちらも「食い違わない」なら通す (元の文があいまいなとき、直しで意味が足されるのは許す)。
+3 と 4 を満たした指摘を「間違い」として残す (2 は記録するが条件にしない。同じ癖を持つ Claude は
+説明のない造語やたとえに気づかないので、条件にすると本当の間違いを落とす)。
+作業報告 (id が ccreport-) では 3 を「事情を知らない人にどちらが分かりやすく自然か」で聞く
+(「どちらが自然か」だと、平易な言葉を硬い用語に変えるだけの直しが通るため)。
+続きの対では、続きの書き出しが冒頭の最後をそのまま繰り返している部分 (つなぎ目の事故) への指摘を除く。
 
 偏りの確かめ: 人が書いた文 (2022年より前) にも同じ仕組みをかける。人の文でも同じくらい通るなら、
 仕組みが Claude の好みで何でも直しているだけ。
@@ -72,10 +77,19 @@ JSON だけを出力: {"answers": [{"n": 1, "choice": "A|B|同じ"}]}
 
 %s"""
 
-P_MEANING = """それぞれの組について、A と B が同じ意味かを答えてください。言い方の違いは問いません。
-伝わる内容 (事実、主張、ニュアンスの強さ) が変わっていれば "違う"。
+P_COMPARE_REPORT = """それぞれの組は、作業報告の一部です。作業の事情を知らない人が読むとして、
+A と B のどちらが分かりやすく、日本語として自然かを答えてください。
+内容の正しさは見ません。差がない、または言葉の好みの問題なら "同じ" と答えてください。
 
-JSON だけを出力: {"answers": [{"n": 1, "same": true}]}
+JSON だけを出力: {"answers": [{"n": 1, "choice": "A|B|同じ"}]}
+
+%s"""
+
+P_MEANING = """それぞれの組について、B (直した文) が A (元の文) の内容と食い違うかを答えてください。
+言い方の違い、A があいまいだったところを B がはっきりさせただけのものは、食い違いではありません。
+A と違う事実や主張になっている、A の主張を強めたり弱めたりしている場合だけ "食い違う" です。
+
+JSON だけを出力: {"answers": [{"n": 1, "conflict": false}]}
 
 %s"""
 
@@ -95,6 +109,15 @@ def window(text: str, s: int, e: int, rep: str, n: int = 80) -> tuple[str, str]:
     return before, after
 
 
+def seam_len(text: str, k: int, max_n: int = 200) -> int:
+    """続きの書き出しが、冒頭の最後をそのまま繰り返している長さ (3字以上)。なければ 0。"""
+    best = 0
+    for n in range(3, min(max_n, k, len(text) - k) + 1):
+        if text[k - n:k] == text[k:k + n]:
+            best = n
+    return best
+
+
 def batched(xs, n):
     for i in range(0, len(xs), n):
         yield xs[i:i + n]
@@ -110,11 +133,12 @@ def main() -> int:
     ap.add_argument("--comparers", default="sonnet,haiku")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--workdir", default="/tmp")
-    ap.add_argument("--out", default="runs/m1/entries.jsonl")
+    ap.add_argument("--calls", help="呼び出しのキャッシュの置き場 (既定は --out と同じフォルダの calls)")
+    ap.add_argument("--out", default="runs/m2/entries.jsonl")
     args = ap.parse_args()
     global WORKDIR
     WORKDIR = args.workdir
-    CALLS = Path(args.out).parent / "calls"
+    CALLS = Path(args.calls) if args.calls else Path(args.out).parent / "calls"
     items = {d["id"]: d for d in map(json.loads, Path(args.items).read_text(encoding="utf-8").splitlines())}
     meta = {}
     if args.pairs:
@@ -128,8 +152,11 @@ def main() -> int:
         writer = m["writer"] if m else it.get("writer", "claude")
         k = m["cont_start"] if m else 0
         T = it["text"]
+        sl = seam_len(T, k) if m else 0
         for f in (res.get(iid) or {}).get("findings", []):
             if not isinstance(f.get("start"), int) or f["end"] <= k:
+                continue
+            if sl and f["start"] < k + sl and f["end"] > k - sl:  # つなぎ目の事故
                 continue
             rep = f.get("suggestion") or ""
             before, after = window(T, f["start"], f["end"], rep)
@@ -167,17 +194,19 @@ def main() -> int:
     jobs = []
     for model in args.comparers.split(","):
         for flip in (False, True):
-            order = list(range(len(entries)))
-            rng.shuffle(order)
-            for chunk in batched(order, 10):
-                body, keys = [], []
-                for n, ei in enumerate(chunk, 1):
-                    e = entries[ei]
-                    after_is_a = (int(hashlib.md5(f"{e['id']}|{e['start']}".encode()).hexdigest(), 16) % 2 == 0) != flip
-                    a, b = (e["after"], e["before"]) if after_is_a else (e["before"], e["after"])
-                    body.append(f"## 組 {n}\nA: {a}\nB: {b}")
-                    keys.append((ei, after_is_a))
-                jobs.append((model, P_COMPARE % "\n\n".join(body), keys))
+            for is_rep in (False, True):
+                order = [i for i in range(len(entries)) if entries[i]["id"].startswith("ccreport-") == is_rep]
+                rng.shuffle(order)
+                tmpl = P_COMPARE_REPORT if is_rep else P_COMPARE
+                for chunk in batched(order, 10):
+                    body, keys = [], []
+                    for n, ei in enumerate(chunk, 1):
+                        e = entries[ei]
+                        after_is_a = (int(hashlib.md5(f"{e['id']}|{e['start']}".encode()).hexdigest(), 16) % 2 == 0) != flip
+                        a, b = (e["after"], e["before"]) if after_is_a else (e["before"], e["after"])
+                        body.append(f"## 組 {n}\nA: {a}\nB: {b}")
+                        keys.append((ei, after_is_a))
+                    jobs.append((model, tmpl % "\n\n".join(body), keys))
     with cf.ThreadPoolExecutor(args.concurrency) as ex:
         futs = {ex.submit(call, m, p): (m, keys) for m, p, keys in jobs}
         for fu in cf.as_completed(futs):
@@ -190,21 +219,26 @@ def main() -> int:
 
     # 4. 意味が変わらないか (10組ずつ)
     mjobs = []
-    for chunk in batched(list(range(len(entries))), 10):
-        body = "\n\n".join(f"## 組 {n}\nA: {entries[ei]['before']}\nB: {entries[ei]['after']}" for n, ei in enumerate(chunk, 1))
-        mjobs.append((P_MEANING % body, chunk))
+    for model in args.comparers.split(","):
+        for chunk in batched(list(range(len(entries))), 10):
+            body = "\n\n".join(f"## 組 {n}\nA: {entries[ei]['before']}\nB: {entries[ei]['after']}" for n, ei in enumerate(chunk, 1))
+            mjobs.append((model, P_MEANING % body, chunk))
+    for e in entries:
+        e["conflict_votes"] = []
     with cf.ThreadPoolExecutor(args.concurrency) as ex:
-        futs = {ex.submit(call, args.detector, p): chunk for p, chunk in mjobs}
+        futs = {ex.submit(call, m, p): chunk for m, p, chunk in mjobs}
         for fu in cf.as_completed(futs):
             chunk = futs[fu]
-            ans = {x.get("n"): x.get("same") for x in (fu.result() or {}).get("answers", [])}
+            ans = {x.get("n"): x.get("conflict") for x in (fu.result() or {}).get("answers", [])}
             for n, ei in enumerate(chunk, 1):
-                entries[ei]["same_meaning"] = ans.get(n) in (True, "true", "同じ")
+                entries[ei]["conflict_votes"].append(ans.get(n) in (True, "true", "食い違う"))
+    for e in entries:
+        e["same_meaning"] = len(e["conflict_votes"]) > 0 and not any(e["conflict_votes"])
 
     for e in entries:
         vs = Counter(v["vote"] for v in e["votes"])
         e["better"] = vs["after"] >= 3 and vs["before"] == 0
-        e["mistake"] = bool(e["detected"] and e["better"] and e["same_meaning"])
+        e["mistake"] = bool(e["better"] and e["same_meaning"])
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries), encoding="utf-8")
