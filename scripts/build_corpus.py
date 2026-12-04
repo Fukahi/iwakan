@@ -33,9 +33,9 @@ CUTOFF = "2022-01-01T00:00:00Z"
 MIN_CHARS, MAX_CHARS = 200, 800
 
 
-def get(url: str, retries: int = 6) -> bytes:
+def get(url: str, retries: int = 8) -> bytes:
     if "wikipedia" in url:
-        time.sleep(1.0)  # 429 を避ける
+        time.sleep(2.5)  # 429 を避ける
     for i in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -45,7 +45,7 @@ def get(url: str, retries: int = 6) -> bytes:
             if i == retries - 1:
                 raise
             print(f"retry {url[:80]}: {e}", file=sys.stderr)
-            time.sleep(3 * 2 ** i)
+            time.sleep(min(120, 5 * 2 ** i))
     raise RuntimeError
 
 
@@ -127,7 +127,7 @@ def merge_blocks(blocks: list[str]) -> list[str]:
     return out
 
 
-def wiki_items(n: int, rng: random.Random, dev_ratio: float) -> list[dict]:
+def wiki_items(n: int, rng: random.Random, dev_ratio: float, on_item=None) -> list[dict]:
     items: list[dict] = []
     seen: set[int] = set()
     while len(items) < n:
@@ -162,11 +162,13 @@ def wiki_items(n: int, rng: random.Random, dev_ratio: float) -> list[dict]:
                 "generator": "human", "generator_family": "human", "license": "CC BY-SA 4.0",
                 "split": split_of(iid, dev_ratio),
             })
+            if on_item:
+                on_item(items[-1])
             print(f"wiki {len(items)}/{n} {page['title']}", file=sys.stderr)
     return items
 
 
-def aozora_items(n: int, rng: random.Random, dev_ratio: float) -> list[dict]:
+def aozora_items(n: int, rng: random.Random, dev_ratio: float, skip: set | None = None) -> list[dict]:
     z = zipfile.ZipFile(io.BytesIO(get(AOZORA_INDEX)))
     rows = list(csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8-sig")))[1:]
     cands, seen = [], set()
@@ -174,7 +176,7 @@ def aozora_items(n: int, rng: random.Random, dev_ratio: float) -> list[dict]:
         if r[9] != "新字新仮名" or r[10] != "なし" or r[23] != "著者" or not r[8].startswith("NDC 913"):
             continue
         born = r[24][:4]
-        if not born.isdigit() or int(born) < 1880 or not r[50] or r[0] in seen:
+        if not born.isdigit() or int(born) < 1880 or not r[50] or r[0] in seen or f"aozora-{r[0]}" in (skip or ()):
             continue
         seen.add(r[0])
         cands.append(r)
@@ -231,13 +233,21 @@ def main() -> None:
             if line.strip():
                 d = json.loads(line)
                 existing[d["id"]] = d
-    new = aozora_items(args.aozora, rng, args.dev_ratio) + wiki_items(args.wiki, rng, args.dev_ratio)
-    for d in new:
-        existing.setdefault(d["id"], d)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8") as f:
-        for d in existing.values():
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+
+    def save(batch: list[dict]) -> None:
+        for d in batch:
+            existing.setdefault(d["id"], d)
+        with out.open("w", encoding="utf-8") as f:
+            for d in existing.values():
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+
+    n_aoz = sum(1 for d in existing.values() if d["use"] == "fiction")
+    n_wiki = sum(1 for d in existing.values() if d["use"] == "tech")
+    if args.aozora > n_aoz:
+        save(aozora_items(args.aozora - n_aoz, rng, args.dev_ratio, skip=set(existing)))
+    if args.wiki > n_wiki:
+        wiki_items(args.wiki - n_wiki, rng, args.dev_ratio, on_item=lambda d: save([d]))
     print(f"{len(existing)} items -> {out}", file=sys.stderr)
 
 
