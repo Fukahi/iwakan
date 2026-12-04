@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "蓆の端をっている",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「を」と「っている」の間の語が抜けたように見え、何をしているのか読み取れない。",
+   "suggestion": "蓆の端をいじっている",
+   "confidence": 0.35
+  }
+ ]
+}

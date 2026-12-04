@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "結果を決まった場所にためる案は一例として渡し",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「決まった場所にためる」が何を指すのかぼやけています。案を「渡す」という言い方も少し不自然です。",
+   "suggestion": "結果を所定の場所に保存する案は例として示し",
+   "confidence": 0.5
+  },
+  {
+   "quote": "その最小の形",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の \"minimal form/version\" を直訳したような語の組み合わせで、何を求めているのかが少し伝わりにくいです。",
+   "suggestion": "それぞれの最小限の実装案",
+   "confidence": 0.45
+  }
+ ]
+}

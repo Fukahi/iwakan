@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "噎っぽい朝",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「噎っぽい」は一般に使われない造語的な形容で、朝のどんな様子を指すのかがぼやけている。",
+   "suggestion": "湿っぽい朝",
+   "confidence": 0.5
+  },
+  {
+   "quote": "結いて留めていました",
+   "category": "L3",
+   "severity": 2,
+   "reason": "リボンを「結いて」と言う用法は定着しておらず、「結んで」とするのが自然。",
+   "suggestion": "結んで留めていました",
+   "confidence": 0.55
+  },
+  {
+   "quote": "孤し児",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「孤し児」という表記は一般的でなく、「孤児」「みなし児」が普通。",
+   "suggestion": "孤児",
+   "confidence": 0.4
+  },
+  {
+   "quote": "娘は孤し児で暮しに困ったため",
+   "category": "S2",
+   "severity": 1,
+   "reason": "同じ文中で主語「娘は」を繰り返しており、後ろは省略できる。",
+   "suggestion": "孤児で暮しに困ったため",
+   "confidence": 0.4
+  }
+ ]
+}

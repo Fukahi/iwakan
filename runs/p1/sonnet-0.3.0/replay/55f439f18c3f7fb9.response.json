@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "非常に高価で取引されている",
+   "category": "L2",
+   "severity": 2,
+   "reason": "取引価格には「高値で取引」が自然で、「高価で取引」は価格の言い方として不自然。",
+   "suggestion": "非常な高値で取引されている",
+   "confidence": 0.6
+  },
+  {
+   "quote": "風邪の民間療法における代替薬としても使用されている",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「民間療法」自体が代替的な手段なので「代替薬」と重なり、「における」も硬くて意味がぼやける。",
+   "suggestion": "風邪の民間療法の薬としても使われている",
+   "confidence": 0.45
+  },
+  {
+   "quote": "健康維持に貢献する食品",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「貢献する」は食品の効能を言う語として直訳調で、「役立つ」のほうが自然。",
+   "suggestion": "健康維持に役立つ食品",
+   "confidence": 0.4
+  },
+  {
+   "quote": "（近年では）",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文中に丸括弧で時期を挟む書式が地の文の流れを切っている。",
+   "suggestion": "近年では",
+   "confidence": 0.35
+  }
+ ]
+}

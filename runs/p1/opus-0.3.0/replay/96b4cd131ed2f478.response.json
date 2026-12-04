@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "3つの判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的な用語ではなく、評価に使ったモデルを指すことが分かりにくい。",
+   "suggestion": "3つの判定モデル",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ここで測った誤検出率は実際の使用での誤検出率を予測しません",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「does not predict」をそのまま訳した言い方で、日本語では不自然。",
+   "suggestion": "ここで測った誤検出率は、実際に使ったときの誤検出率の目安になりません",
+   "confidence": 0.7
+  },
+  {
+   "quote": "配線が正しいかの確認にすぎません",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「wiring」を直訳した比喩で、処理の流れの確認を指すことが伝わりにくい。",
+   "suggestion": "仕組みが正しく動くかの確認にすぎません",
+   "confidence": 0.55
+  },
+  {
+   "quote": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）がある。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "同じ項目の中で「がある。」のだ・である体と「〜です」のです・ます体が混ざっている。",
+   "suggestion": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）があります。",
+   "confidence": 0.65
+  },
+  {
+   "quote": "検証で有効と判定されている。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "周りの項目はです・ます体なのに、この文だけだ・である体になっている。",
+   "suggestion": "検証で有効と判定されています。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "戯画",
+   "category": "L3",
+   "severity": 1,
+   "reason": "報告文で「戯画」はあまり使わない語で、何を言いたいのかがぼやける。",
+   "suggestion": "誇張した例",
+   "confidence": 0.5
+  },
+  {
+   "quote": "2回実行の一致率",
+   "category": "L3",
+   "severity": 1,
+   "reason": "語を詰め込みすぎていて、何と何の一致率なのかが分かりにくい。",
+   "suggestion": "2回実行したときの結果の一致率",
+   "confidence": 0.45
+  }
+ ]
+}

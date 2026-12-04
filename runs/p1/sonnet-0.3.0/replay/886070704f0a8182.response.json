@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "解くことができる",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物主語の「方程式は〜できる」と「することができる」型の翻訳調になっている。",
+   "suggestion": "解ける",
+   "confidence": 0.5
+  },
+  {
+   "quote": "逆2乗の法則が要求される",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「法則により〜が要求される」という無生物主語と不要な受動態による翻訳調で、日本語として硬く不自然。",
+   "suggestion": "逆2乗の法則に従う",
+   "confidence": 0.55
+  },
+  {
+   "quote": "無限の領域に満たされた液体があるとする",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「filled with」を直訳したような語の組み合わせで、「領域に満たされた液体」が不自然。",
+   "suggestion": "無限に広がる領域を満たす液体があるとする",
+   "confidence": 0.55
+  },
+  {
+   "quote": "無限遠点まで満たされた液体内",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「filled to infinity」を直訳したような言い回しで、「満たされた」が不自然。",
+   "suggestion": "無限遠まで広がる液体中",
+   "confidence": 0.4
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "自身のツイッターにて",
+   "category": "S2",
+   "severity": 1,
+   "reason": "主語が「民主くんのTwitterアカウント」なのに「自身のツイッターにて」と重ねていて、表記も揺れている。",
+   "suggestion": "",
+   "confidence": 0.55
+  },
+  {
+   "quote": "とくに、",
+   "category": "D3",
+   "severity": 1,
+   "reason": "前の文で述べた「大きな話題」を具体的に掘り下げる流れではないのに、「とくに」でつないでいて、接続がしっくりこない。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

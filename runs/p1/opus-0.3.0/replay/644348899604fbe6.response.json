@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "生きていることができ",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜ことができる」の形が回りくどく、「生きられ」と言うほうが自然。",
+   "suggestion": "生きられ",
+   "confidence": 0.5
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "駅員が係員として立ち",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「駅員」と「係員」が重なっていて、何の係として立つのかがはっきりしない。",
+   "suggestion": "駅員が立ち",
+   "confidence": 0.6
+  },
+  {
+   "quote": "複雑な形状を示している",
+   "category": "L3",
+   "severity": 1,
+   "reason": "鉄道の配線について「形状を示す」とは普通言わず、ぎこちない言い回しになっている。",
+   "suggestion": "複雑になっている",
+   "confidence": 0.45
+  },
+  {
+   "quote": "両線の乗換駅として機能している",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜として機能している」は翻訳調で、乗換駅であることは単に述べれば足りる。",
+   "suggestion": "両線の乗換駅となっている",
+   "confidence": 0.35
+  },
+  {
+   "quote": "なお、駅の北側には",
+   "category": "D3",
+   "severity": 1,
+   "reason": "本文中で「なお」が繰り返し使われていて、つなぎの言葉として多すぎる。",
+   "suggestion": "駅の北側には",
+   "confidence": 0.35
+  }
+ ]
+}

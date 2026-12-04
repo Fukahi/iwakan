@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "島の一部を囲む急で険しい断崖もあれば、平坦で緩やかな傾斜面を有する場所も存在する",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「有する」「存在する」を重ねた硬い翻訳調で、「急で険しい」も重複している。",
+   "suggestion": "島の一部を囲む険しい断崖もあれば、平坦でなだらかな斜面の場所もある",
+   "confidence": 0.5
+  },
+  {
+   "quote": "と多くの要因が挙げられる",
+   "category": "S1",
+   "severity": 2,
+   "reason": "何の要因か示されないまま、受動態で列挙が唐突に終わっており、文のつながりが不自然。",
+   "suggestion": "など、多くの要因が考えられる",
+   "confidence": 0.5
+  },
+  {
+   "quote": "非常に活発な火山活動を行う",
+   "category": "L2",
+   "severity": 1,
+   "reason": "火山が「活動を行う」は英語の連語の直訳調で、「活発に活動している」の方が自然。",
+   "suggestion": "非常に活発に活動している",
+   "confidence": 0.4
+  },
+  {
+   "quote": "集落地",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「集落地」は一般的でない語で、「集落」で足りる。",
+   "suggestion": "集落",
+   "confidence": 0.4
+  },
+  {
+   "quote": "陸図",
+   "category": "L3",
+   "severity": 2,
+   "reason": "国土地理院の刊行物を指す語として「陸図」は一般的でなく、何を指すか曖昧。",
+   "suggestion": "地図",
+   "confidence": 0.6
+  }
+ ]
+}

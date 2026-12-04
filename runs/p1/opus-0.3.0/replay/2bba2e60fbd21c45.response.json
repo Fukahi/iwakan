@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "2019年未明より",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「未明」は夜明け前の時間帯を指す語で、年に付けると意味が通らない。",
+   "suggestion": "2019年より",
+   "confidence": 0.75
+  },
+  {
+   "quote": "常時シングルライダーの実施を行っている",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「実施を行う」は意味が重なった冗長な言い方で、直前の「実施している」とも言い方がそろっていない。",
+   "suggestion": "常時シングルライダーを実施している",
+   "confidence": 0.6
+  },
+  {
+   "quote": "シングルライダーであること伝える",
+   "category": "L3",
+   "severity": 1,
+   "reason": "助詞「を」が抜けていて、読むと引っかかる。",
+   "suggestion": "シングルライダーであることを伝える",
+   "confidence": 0.5
+  }
+ ]
+}

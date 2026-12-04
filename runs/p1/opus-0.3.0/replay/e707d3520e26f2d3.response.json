@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "イメレティ王として宣言後の",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「王として宣言」は英語の declared as king の直訳で、誰が何を宣言したのかが日本語では分かりにくい。",
+   "suggestion": "イメレティ王を名乗った後の",
+   "confidence": 0.7
+  },
+  {
+   "quote": "戻ることができた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができた」は翻訳調で、歴史記述なら「戻った」で足りる。",
+   "suggestion": "戻った",
+   "confidence": 0.4
+  }
+ ]
+}

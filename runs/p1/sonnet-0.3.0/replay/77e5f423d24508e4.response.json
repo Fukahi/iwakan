@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "年の老けた人間",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「老ける」は「年の」を伴う形では普通使わず、「年老いた」「老いた」「年を取った」などが自然。",
+   "suggestion": "年老いた人間",
+   "confidence": 0.4
+  }
+ ]
+}

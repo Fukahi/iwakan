@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "偽の改善を拾う",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の \"pick up false improvements\" をそのまま訳した語の組み合わせで、日本語ではこうは言わない。",
+   "suggestion": "見かけだけの改善を採用してしまう",
+   "confidence": 0.7
+  },
+  {
+   "quote": "dev に合わせ込む速度が上がる",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価データへの適合しすぎには「過学習」という標準の用語があり、言い換えで意味がぼやけている。",
+   "suggestion": "dev への過学習が速く進む",
+   "confidence": 0.55
+  },
+  {
+   "quote": "人どうしの一致度",
+   "category": "L1",
+   "severity": 1,
+   "reason": "注釈作業では「アノテーター間一致率」が標準の用語。",
+   "suggestion": "アノテーター間の一致率",
+   "confidence": 0.5
+  },
+  {
+   "quote": "回帰集合",
+   "category": "L1",
+   "severity": 1,
+   "reason": "英語の \"regression set\" を直訳した語で、「回帰テストセット」が一般的な言い方。",
+   "suggestion": "回帰テストセット",
+   "confidence": 0.55
+  },
+  {
+   "quote": "誤りの原因付け",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「原因付け」は一般には使わない造語で、「原因の分類」や「原因の特定」と言うのが自然。",
+   "suggestion": "誤りの原因の分類",
+   "confidence": 0.5
+  },
+  {
+   "quote": "test を開くかの判断",
+   "category": "L3",
+   "severity": 1,
+   "reason": "テストセットを「開く」という言い方は定着しておらず、何をするのかが曖昧。",
+   "suggestion": "test で評価するかの判断",
+   "confidence": 0.45
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "デメトレの身柄はのらイメレティの貴族によって捕えられ、ジョージア王ギオルギ7世へと引き渡された",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「身柄は〜によって捕えられ」という不要な受動態の連続で、翻訳調になっている。",
+   "suggestion": "イメレティの貴族がデメトレを捕らえ、ジョージア王ギオルギ7世に引き渡した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "デメトレを配慮して扱い",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「配慮して扱う」は英語の treat with consideration の直訳調で、「を」で受ける形も不自然。",
+   "suggestion": "デメトレを丁重に扱い",
+   "confidence": 0.7
+  },
+  {
+   "quote": "イメレティ王の承継は若いデメトレに委ねられた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "王位については「継承」が普通で、「承継」と受動態の組み合わせが不自然。",
+   "suggestion": "イメレティ王位は若いデメトレが継ぐことになった",
+   "confidence": 0.6
+  },
+  {
+   "quote": "コンスタンティネがイメレティ王として宣言後の1396年",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「王として宣言」は直訳調で、「即位を宣言した後」などが自然。",
+   "suggestion": "コンスタンティネがイメレティ王への即位を宣言した後の1396年",
+   "confidence": 0.6
+  },
+  {
+   "quote": "戻ることができた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができた」は翻訳調で、「戻れた」で足りる。",
+   "suggestion": "戻れた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "侵攻を受け、阻まれることとなった",
+   "category": "S1",
+   "severity": 2,
+   "reason": "受動態を重ねた「〜ることとなった」が翻訳調で回りくどい。",
+   "suggestion": "侵攻によって阻止された",
+   "confidence": 0.55
+  },
+  {
+   "quote": "デメトレ1世（デメトレ1せい、、、1445年没）は、の王族。",
+   "category": "L3",
+   "severity": 3,
+   "reason": "語句が抜けていて、何の王族かが分からず、意味が通りにくい。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

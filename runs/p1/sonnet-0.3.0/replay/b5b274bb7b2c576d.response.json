@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "## 作るもの\n\n**1. 続きを書かせる対比セット（中心）**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットの文章に見出しと太字の記号が持ち込まれている。",
+   "suggestion": "作るもの\n\n1. 続きを書かせる対比セット（中心）",
+   "confidence": 0.5
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般的な語ではなく、「判定に使うモデル」のような言い方のほうが何を指すか明確。",
+   "suggestion": "判定用のモデル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "agy の枠が戻れば",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「枠が戻る」は何の利用枠かが曖昧で、読み手に伝わりにくい比喩的な言い方。",
+   "suggestion": "agy の利用上限が回復すれば",
+   "confidence": 0.55
+  },
+  {
+   "quote": "指摘の差を「AI が書いたかどうか」の差として読めます",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「差を〜の差として読む」は回りくどく、翻訳調に近い。",
+   "suggestion": "指摘の差は、AI が書いたかどうかの違いによるものと見なせます",
+   "confidence": 0.4
+  },
+  {
+   "quote": "不自然に書かせはしません",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「書かせはしません」は硬く、普段の報告ではあまり使わない言い回し。",
+   "suggestion": "不自然に書かせることはしません",
+   "confidence": 0.4
+  },
+  {
+   "quote": "集める費用もかかりません",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「費用がかからない」に「集める」を重ねた言い方で、連語がぎこちない。",
+   "suggestion": "集める手間もかかりません",
+   "confidence": 0.5
+  },
+  {
+   "quote": "分類表と例示が効いているか",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「例示が効く」は一般的な連語ではなく、何を指すか曖昧。",
+   "suggestion": "分類表と例が効果を上げているか",
+   "confidence": 0.35
+  },
+  {
+   "quote": "同じ系列の癖を見逃すおそれがある",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「系列の癖」は造語的で、同じモデルの傾向を指すことが分かりにくい。",
+   "suggestion": "同じモデルの癖を見逃すおそれがある",
+   "confidence": 0.45
+  },
+  {
+   "quote": "1. この方針で進めてよいですか？\n2. 少しだけ人手を入れる案",
+   "category": "D4",
+   "severity": 1,
+   "reason": "地の文の質問に箇条書きの番号形式を持ち込んでいる。",
+   "suggestion": "この方針で進めてよいですか。また、少しだけ人手を入れる案",
+   "confidence": 0.25
+  }
+ ]
+}

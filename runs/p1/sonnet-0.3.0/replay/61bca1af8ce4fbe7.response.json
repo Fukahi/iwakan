@@ -1,0 +1,92 @@
+{
+ "findings": [
+  {
+   "quote": "**止めた理由:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の報告に太字と箇条書きの記号を持ち込んでいる。",
+   "suggestion": "止めた理由は、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "## ループの状態",
+   "category": "D4",
+   "severity": 1,
+   "reason": "チャットの報告に見出し記号を持ち込んでいる。",
+   "suggestion": "",
+   "confidence": 0.45
+  },
+  {
+   "quote": "**結論:** 今の iwakan",
+   "category": "D4",
+   "severity": 2,
+   "reason": "会話の報告に太字の見出し語を持ち込んでいる。",
+   "suggestion": "結論として、今の iwakan",
+   "confidence": 0.55
+  },
+  {
+   "quote": "診断を重ねても書き手にも判定役にも何も戻らない",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「何も戻らない」が何を指すのか曖昧で、ぼやけた言い回しになっている。",
+   "suggestion": "診断を重ねても、その結果が書き手にも判定役にも活かされない",
+   "confidence": 0.6
+  },
+  {
+   "quote": "そこを通る戻り道です",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「戻り道」は一般的でない比喩で、フィードバックの仕組みを指すことが伝わりにくい。",
+   "suggestion": "診断結果を書き手に返す仕組みです",
+   "confidence": 0.65
+  },
+  {
+   "quote": "生の間違いリスト",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「生の」を未加工の意味で使った言い回しが曖昧で、何を指すか分かりにくい。",
+   "suggestion": "未整理の指摘リスト",
+   "confidence": 0.4
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "一般的な用語ではない造語で、何を指すかが曖昧。",
+   "suggestion": "判定モデル",
+   "confidence": 0.4
+  },
+  {
+   "quote": "規則で入れた不自然さの再現率",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「入れた不自然さ」は注入の意味だが、一般には通じにくい言い回し。",
+   "suggestion": "規則で注入した不自然な表現の再現率",
+   "confidence": 0.4
+  },
+  {
+   "quote": "今回の注入スクリプトをまだ利用者に公開すること。",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「まだ〜すること」は否定の「やらないほうがいい」と噛み合わず、「まだ公開しないこと」の意図が読み取りにくい。",
+   "suggestion": "今回の注入スクリプトを利用者に公開すること。",
+   "confidence": 0.35
+  },
+  {
+   "quote": "手順は `data/loop_log.md` に書き、すべて `ccr-2c74a701-cl9424` に push 済みです。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "「です・ます体」の文の中で、他の箇所は体言止めや常体の箇条書きが混在し文体が揃っていない。",
+   "suggestion": "手順は `data/loop_log.md` に書き、すべて `ccr-2c74a701-cl9424` に push してあります。",
+   "confidence": 0.25
+  },
+  {
+   "quote": "採用するかどうかが決まります",
+   "category": "R2",
+   "severity": 1,
+   "reason": "箇条書き内で「〜した」「〜ない」の常体と「〜ます」が混在している。",
+   "suggestion": "採用するかどうかを決められます",
+   "confidence": 0.3
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "F1でも成功期を迎える",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「成功期」は一般的な語ではなく、「黄金期」「躍進」などに比べて座りが悪い造語的な表現。",
+   "suggestion": "F1でも躍進する",
+   "confidence": 0.4
+  },
+  {
+   "quote": "黄金期を迎えることとなる",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜ことととなる」は翻訳調で回りくどく、「迎えた」で足りる。",
+   "suggestion": "黄金期を迎えた",
+   "confidence": 0.35
+  }
+ ]
+}

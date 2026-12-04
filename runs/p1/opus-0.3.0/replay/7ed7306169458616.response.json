@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "彼の子である",
+   "category": "S2",
+   "severity": 1,
+   "reason": "主語のバートリーを指す「彼の」は日本語では省けるため、英語の his をそのまま訳したように見える。",
+   "suggestion": "息子の",
+   "confidence": 0.65
+  },
+  {
+   "quote": "アメリカ合衆国の高い地位で起きた珍しい例である",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の \"a rare instance in high office\" をそのまま訳した語の組み合わせで、「高い地位で起きた」は日本語として座りが悪い。",
+   "suggestion": "アメリカ合衆国の要職では珍しい例である",
+   "confidence": 0.8
+  }
+ ]
+}

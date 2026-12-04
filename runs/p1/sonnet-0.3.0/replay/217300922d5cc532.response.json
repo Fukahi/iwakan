@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "お蘭は立っても居てもいられなかった。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "前文が「耳にした、」の読点でつながれて極端に長く、文のつなぎ目が不自然になっている。",
+   "suggestion": "お蘭は立っても居てもいられなかった。",
+   "confidence": 0.3
+  },
+  {
+   "quote": "諦めさせられるだけだった",
+   "category": "S1",
+   "severity": 1,
+   "reason": "使役受身が重なり、父に諦めさせられるという不要な受動表現で翻訳調に響く。",
+   "suggestion": "諦めろと言われるだけだった",
+   "confidence": 0.4
+  },
+  {
+   "quote": "耳の底にしみて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "雲雀の声が「耳の底にしみる」は普段見かけない身体感覚の比喩で、やや不自然。",
+   "suggestion": "耳に染みて",
+   "confidence": 0.3
+  }
+ ]
+}

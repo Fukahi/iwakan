@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "スポーツ用品メーカーモルテンの広報室長",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「メーカー」と「モルテン」が区切りなく続くため、語の切れ目がわかりにくい。",
+   "suggestion": "スポーツ用品メーカー・モルテンの広報室長",
+   "confidence": 0.45
+  },
+  {
+   "quote": "お客様相談室には",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文はFacebookやTwitterの話なので、どの会社の相談室かが書かれておらずわかりにくい。",
+   "suggestion": "サッポロのお客様相談室には",
+   "confidence": 0.4
+  }
+ ]
+}

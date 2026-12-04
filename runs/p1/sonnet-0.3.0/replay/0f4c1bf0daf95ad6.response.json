@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "通称FHSW。FHがベースのmini MOD。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "体言止めの短文が続き、文章としてのつながりが乏しく単調になっている。",
+   "suggestion": "通称FHSWは、FHをベースにした小規模なMODである。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "第二次大戦で実戦投入が間に合わなかった、少数で終わった、開発に失敗した、計画止まりの武器兵器、FHでは再現されなかった武器兵器、新しい戦場が多数追加される。",
+   "category": "S3",
+   "severity": 3,
+   "reason": "修飾句が読点で長々と並び、何がどこにかかるのか分かりにくい一文になっている。",
+   "suggestion": "第二次大戦で実戦投入が間に合わなかった兵器、少数生産に終わった兵器、開発に失敗した兵器、計画のみで終わった兵器、FHで再現されなかった兵器、そして新しいマップが多数追加される。",
+   "confidence": 0.8
+  },
+  {
+   "quote": "武器兵器",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「武器兵器」は一般的な言い方ではなく、「兵器」や「武器」で足りる造語的な並びである。",
+   "suggestion": "兵器",
+   "confidence": 0.6
+  },
+  {
+   "quote": "新しい戦場が多数追加される",
+   "category": "L3",
+   "severity": 1,
+   "reason": "ゲームの文脈では「マップ」が一般的で、「戦場」の追加はやや比喩的で曖昧である。",
+   "suggestion": "新しいマップが多数追加される",
+   "confidence": 0.4
+  },
+  {
+   "quote": "mini MOD",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「mini」を英語のまま使っており、日本語で言える。",
+   "suggestion": "小規模なMOD",
+   "confidence": 0.4
+  },
+  {
+   "quote": "ほとんどの武器兵器の弾薬の詳細が表示され",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「の」が三つ続き、読みにくい。",
+   "suggestion": "ほとんどの兵器で弾薬の詳細が表示され",
+   "confidence": 0.5
+  },
+  {
+   "quote": "導入されている兵器の多くは史実の資料をもとに性能が再現されているが",
+   "category": "S1",
+   "severity": 1,
+   "reason": "不要な受動態が重なり、翻訳調になっている。",
+   "suggestion": "収録された兵器の多くは、史実の資料をもとに性能を再現しているが",
+   "confidence": 0.4
+  },
+  {
+   "quote": "日本や イタリアの",
+   "category": "D4",
+   "severity": 1,
+   "reason": "「や」の後に不要な空白が入っている。",
+   "suggestion": "日本やイタリアの",
+   "confidence": 0.4
+  }
+ ]
+}

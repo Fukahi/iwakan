@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "噎っぽい朝",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「噎っぽい」は一般に使われない語で、朝の様子を指すのか意味がぼやけている。",
+   "suggestion": "靄っぽい朝",
+   "confidence": 0.6
+  },
+  {
+   "quote": "結いて留めていました",
+   "category": "L3",
+   "severity": 1,
+   "reason": "靴下をリボンで留める動作に「結いて」は普通使わず、不自然な語形になっている。",
+   "suggestion": "結んで留めていました",
+   "confidence": 0.5
+  },
+  {
+   "quote": "孤し児",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「孤し児」は定着した表記ではなく、読みや意味が取りにくい。",
+   "suggestion": "孤児",
+   "confidence": 0.4
+  },
+  {
+   "quote": "イワンが寝てしまってから、イワンなぞの知らない",
+   "category": "S2",
+   "severity": 1,
+   "reason": "同じ名前の繰り返しで、後ろは省略するか代名詞で足りる。",
+   "suggestion": "イワンが寝てしまってから、弟の知らない",
+   "confidence": 0.35
+  }
+ ]
+}

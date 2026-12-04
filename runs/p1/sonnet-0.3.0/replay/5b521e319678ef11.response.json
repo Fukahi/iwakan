@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "カップルを結成し",
+   "category": "L2",
+   "severity": 2,
+   "reason": "アイスダンスでは「カップルを結成する」とは言わず、英語の連語の直訳に近い。「ペアを組む」が自然。",
+   "suggestion": "ペアを組み",
+   "confidence": 0.6
+  },
+  {
+   "quote": "瀬野尾とのペアでは",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前でカップルと言いながらここではペアと言い、用語が揺れている。",
+   "suggestion": "瀬野尾との組では",
+   "confidence": 0.3
+  },
+  {
+   "quote": "後進の翻訳者の育成にも力を注いでいる",
+   "category": "L3",
+   "severity": 1,
+   "reason": "直前の段落の「後進の指導」と同じ語が繰り返され、紋切り型の表現になっている。",
+   "suggestion": "若手翻訳者の育成にも取り組んでいる",
+   "confidence": 0.3
+  },
+  {
+   "quote": "スケートで培った粘り強さが仕事にも生きていると語っている。",
+   "category": "D2",
+   "severity": 1,
+   "reason": "経歴の締めに、よくある教訓めいた一文を付け足している。",
+   "suggestion": "",
+   "confidence": 0.35
+  }
+ ]
+}

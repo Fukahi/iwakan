@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "自身のツイッターにて",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前に「民主くんのTwitterアカウント」とあるので、投稿先を重ねて書く必要がない。",
+   "suggestion": "",
+   "confidence": 0.45
+  },
+  {
+   "quote": "これを受けて党の広報委員会は",
+   "category": "D3",
+   "severity": 1,
+   "reason": "少し前にも「これを受けて」を使っていて、同じつなぎの言葉が繰り返されている。",
+   "suggestion": "その後、党の広報委員会は",
+   "confidence": 0.4
+  }
+ ]
+}

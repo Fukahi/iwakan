@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "書き手にも判定役にも何も戻らない",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「何も戻らない」が何を指すのか曖昧で、結果が活かされないことを言うにしては不自然な言い回しになっている。",
+   "suggestion": "結果が書き手にも判定役にもフィードバックされない",
+   "confidence": 0.7
+  },
+  {
+   "quote": "そこを通る戻り道",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「戻り道」は技術文で見かけない比喩で、何を作るのかが伝わりにくい。",
+   "suggestion": "そこを経由して結果を還元する仕組み",
+   "confidence": 0.75
+  },
+  {
+   "quote": "規則で入れた不自然さ",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価データの作成では「ルールベースで注入した」が標準の言い方で、後の文でも「注入スクリプト」と書いているのに、ここだけ「入れた」と平易になっている。",
+   "suggestion": "ルールベースで注入した不自然さ",
+   "confidence": 0.55
+  },
+  {
+   "quote": "Claude が入れた不自然さ",
+   "category": "L1",
+   "severity": 1,
+   "reason": "同じく「注入した」が標準の用語で、「入れた」は平易にしすぎている。",
+   "suggestion": "Claude が注入した不自然さ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "0.3.0 の基準の1回目だけ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「基準の1回目」が、ベースライン測定の1回目を指すのかどうか分かりにくい。",
+   "suggestion": "0.3.0 のベースライン測定の1回目だけ",
+   "confidence": 0.45
+  },
+  {
+   "quote": "公開前の検査（CI）",
+   "category": "L1",
+   "severity": 1,
+   "reason": "CI は標準の用語なので、日常語に言い換えたうえで括弧で添える必要はなく、「公開前の検査」は意味も少しずれている。",
+   "suggestion": "CI",
+   "confidence": 0.5
+  },
+  {
+   "quote": "1位の",
+   "category": "L3",
+   "severity": 1,
+   "reason": "優先順位を指して「1位の」と言うのは順位表のようで、作業報告では不自然。",
+   "suggestion": "最優先の",
+   "confidence": 0.45
+  },
+  {
+   "quote": "**結論:** ",
+   "category": "D4",
+   "severity": 1,
+   "reason": "会話の返答の中で、太字のラベルを使って結論を見出しのように示している。",
+   "suggestion": "",
+   "confidence": 0.35
+  }
+ ]
+}

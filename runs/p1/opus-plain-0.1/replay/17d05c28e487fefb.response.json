@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "千遍一律",
+   "category": "L3",
+   "severity": 2,
+   "reason": "四字熟語の表記が誤っています。正しくは「千篇一律」です。",
+   "suggestion": "千篇一律",
+   "confidence": 0.6
+  },
+  {
+   "quote": "小壮有為",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「若くて将来有望」という意味の熟語は「少壮有為」と書きます。「小壮」では意味が通りません。",
+   "suggestion": "少壮有為",
+   "confidence": 0.6
+  },
+  {
+   "quote": "要求に答える",
+   "category": "L2",
+   "severity": 1,
+   "reason": "要求や期待に対しては「応える」と書くのが一般的です。",
+   "suggestion": "要求に応える",
+   "confidence": 0.5
+  },
+  {
+   "quote": "窒素研究所のラボラトリーで",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「研究所」と「ラボラトリー」の意味が重なっています。当時の文体として許容される範囲ですが、やや冗長です。",
+   "suggestion": "窒素研究所の実験室で",
+   "confidence": 0.3
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "終局に迎えており",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「終局を迎える」が定着した言い方で、助詞「に」では不自然になる。",
+   "suggestion": "終局を迎えており",
+   "confidence": 0.75
+  },
+  {
+   "quote": "私腹を肥やすための余念がない",
+   "category": "L3",
+   "severity": 2,
+   "reason": "慣用句は「〜に余念がない」の形で使い、「ための余念」とは言わない。",
+   "suggestion": "私腹を肥やすことに余念がない",
+   "confidence": 0.8
+  },
+  {
+   "quote": "なくてもよい領土",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の dispensable を直訳したような言い方で、歴史の記述では落ち着かない。",
+   "suggestion": "重要性の低い領土",
+   "confidence": 0.5
+  },
+  {
+   "quote": "リスクを冒したくなく",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「〜たくなく、」で次の主語の文へつなげているため、文の流れがぎこちない。",
+   "suggestion": "リスクを冒すことを望まなかったため",
+   "confidence": 0.45
+  },
+  {
+   "quote": "全国の農業がたばこを除いて戦中に中止された",
+   "category": "L3",
+   "severity": 1,
+   "reason": "農業について「中止された」とは言わず、語の組み合わせが不自然。",
+   "suggestion": "戦時中はたばこを除いて全国の農業が停滞した",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ドミニカの勝利はキューバとプエルトリコの国家主義者に対し、スペイン軍に対する勝利が可能であることを証明した",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物を主語にした「〜が可能であることを証明した」という翻訳調の構文になっている。",
+   "suggestion": "ドミニカの勝利によって、キューバとプエルトリコの国家主義者はスペイン軍に勝てることを知った",
+   "confidence": 0.5
+  },
+  {
+   "quote": "みんな",
+   "category": "L3",
+   "severity": 1,
+   "reason": "歴史を記述する書き言葉の中に、話し言葉の「みんな」が混じっている。",
+   "suggestion": "いずれも",
+   "confidence": 0.55
+  }
+ ]
+}

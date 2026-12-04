@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "逃らかる",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「逃らかる」は一般に使われない語形で、「逃げる」「逃れる」のどちらを意図したのかが曖昧。",
+   "suggestion": "逃げられる",
+   "confidence": 0.5
+  },
+  {
+   "quote": "開きが作られてある",
+   "category": "S1",
+   "severity": 1,
+   "reason": "不要な受動態に「てある」が重なっていて、翻訳調で硬い。",
+   "suggestion": "開きが作ってある",
+   "confidence": 0.35
+  }
+ ]
+}

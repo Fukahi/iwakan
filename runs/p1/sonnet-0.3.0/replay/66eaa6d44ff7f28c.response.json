@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "秀吉使いに向い",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「秀吉使い」は一般的でない語の組み合わせで、「使者に向かい」の意味と取れるが、誰が誰に向かったのかが曖昧になっている。",
+   "suggestion": "使者に向い",
+   "confidence": 0.6
+  },
+  {
+   "quote": "踏々と芝ふみ鳴らし",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「踏々と」は定着した表現ではなく、「芝ふみ鳴らし」も表記が混在して意味がぼやけている。",
+   "suggestion": "芝を踏み鳴らし",
+   "confidence": 0.6
+  },
+  {
+   "quote": "四時から五時の間にかけて",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「〜の間」と「〜にかけて」が混ざっていて、時間幅の言い方として不自然。",
+   "suggestion": "四時から五時にかけて",
+   "confidence": 0.5
+  },
+  {
+   "quote": "一口に噛んで",
+   "category": "L3",
+   "severity": 1,
+   "reason": "握飯を食べる動作として「一口に噛む」は普通の言い方ではなく、何をしたのかが曖昧になる。",
+   "suggestion": "一口に頬張って",
+   "confidence": 0.4
+  }
+ ]
+}

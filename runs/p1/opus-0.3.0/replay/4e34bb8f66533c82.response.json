@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "知識の喧嘩屋",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「知識」と「喧嘩屋」は普通は組み合わせない語で、どんな店を指すのかがはっきりしない。",
+   "suggestion": "",
+   "confidence": 0.35
+  }
+ ]
+}

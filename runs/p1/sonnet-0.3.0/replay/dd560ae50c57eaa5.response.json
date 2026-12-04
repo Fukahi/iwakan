@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "夜の女の衣裳の背後が社交的に展いて",
+   "category": "L3",
+   "severity": 2,
+   "reason": "衣裳の背後が「社交的に展く」という組み合わせは一般に使われず、何がどうなったのか曖昧。",
+   "suggestion": "夜の女の衣裳の背中が大きく開いて",
+   "confidence": 0.55
+  },
+  {
+   "quote": "生姜色の皮膚の断面に機能の失せた女の蠱惑が感じられた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「皮膚の断面」「機能の失せた蠱惑」は普段見かけない比喩で、指すものが曖昧。",
+   "suggestion": "黄ばんだ肌の露わな部分に、色香の褪せた女の媚びが感じられた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "僕は情欲をもって鎧ばっている",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「鎧ばる」は一般に使われない造語で、意味が通りにくい。",
+   "suggestion": "僕は情欲を覚えて身構えている",
+   "confidence": 0.7
+  },
+  {
+   "quote": "痩せた花粉のついた装飾",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「花粉のついた装飾」は何を指すのか分からない比喩。",
+   "suggestion": "痩せた体を飾る安っぽい装身具",
+   "confidence": 0.6
+  },
+  {
+   "quote": "売笑婦の心理的な綺羅によって飾られた脣",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「心理的な綺羅」という語の組み合わせが一般になく、意味がぼやける。",
+   "suggestion": "売笑婦の派手な紅で飾られた脣",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ガリッシュな紅色の部分",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「ガリッシュ」は一般に通じない語で、何を指すかが曖昧。",
+   "suggestion": "鮮やかな紅色の部分",
+   "confidence": 0.5
+  },
+  {
+   "quote": "小指のような微生物まで琥珀色の液体で染めた",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「小指のような微生物」は意味が通りにくい比喩。",
+   "suggestion": "爪の先まで琥珀色の液体で染めた",
+   "confidence": 0.6
+  },
+  {
+   "quote": "エロチシズムの演技場",
+   "category": "L3",
+   "severity": 2,
+   "reason": "ホテルの部屋を指す語として一般に使われない造語的な言い方。",
+   "suggestion": "ホテルの部屋",
+   "confidence": 0.5
+  },
+  {
+   "quote": "都会の神経衰弱のように明滅していた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "ネオンの明滅を「都会の神経衰弱」にたとえるのは普段見かけない比喩。",
+   "suggestion": "せわしなく明滅していた",
+   "confidence": 0.35
+  },
+  {
+   "quote": "鏡のなかの眼だけが僕を捕虜にしていた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「捕虜にする」は視線の描写として普段使わない比喩。",
+   "suggestion": "鏡のなかの眼だけが僕を見据えていた",
+   "confidence": 0.35
+  }
+ ]
+}

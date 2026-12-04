@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "リストとしてあげる",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「リスト」は「一覧」と言え、「あげる」も「挙げる」とするのが自然。",
+   "suggestion": "一覧として挙げる",
+   "confidence": 0.4
+  },
+  {
+   "quote": "日本国外では、台湾、韓国（予定）で放送。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "周りの「〜される」「〜ている」の文体に対し、ここだけ体言止めで文体が混在している。",
+   "suggestion": "日本国外では、台湾、韓国（予定）で放送される。",
+   "confidence": 0.3
+  },
+  {
+   "quote": "ラテン語の格言から来た文言",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の come from をそのまま訳したような言い回しで、「由来する」「から取った」のほうが自然。",
+   "suggestion": "ラテン語の格言に由来する文言",
+   "confidence": 0.3
+  }
+ ]
+}

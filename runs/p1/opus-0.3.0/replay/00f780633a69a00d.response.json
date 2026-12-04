@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "すでに一つの敗北だ",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「一つの敗北」は英語の a defeat をそのまま訳したような言い方で、日本語では数詞の「一つの」は要らない。",
+   "suggestion": "すでに敗北だ",
+   "confidence": 0.35
+  },
+  {
+   "quote": "この華やかな孤独、この贅沢な絶望",
+   "category": "L3",
+   "severity": 1,
+   "reason": "撞着語法を型どおりに並べた決まり文句で、前半の具体的で飛躍の大きいイメージと比べて浮いている。",
+   "suggestion": "",
+   "confidence": 0.3
+  },
+  {
+   "quote": "鏡がないのだから当然である。",
+   "category": "D2",
+   "severity": 1,
+   "reason": "「鏡のない人間」という前半のイメージを地の文で種明かししていて、余韻が弱くなる。",
+   "suggestion": "",
+   "confidence": 0.3
+  }
+ ]
+}

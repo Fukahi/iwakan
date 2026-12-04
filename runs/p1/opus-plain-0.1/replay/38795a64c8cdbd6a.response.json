@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "贖罪、和議と結びついている",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「和議」は法律や交渉で使う語で、神と人との関係を表す神学の文脈には合わない。",
+   "suggestion": "贖罪や和解と結びついている",
+   "confidence": 0.6
+  },
+  {
+   "quote": "地獄（ハデース、アディス）への訪れ",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「訪れ」を「〜への訪問」の意味の名詞として使うのは不自然。",
+   "suggestion": "地獄（ハデース、アディス）への降下",
+   "confidence": 0.5
+  },
+  {
+   "quote": "地獄の上に勝利を告げている",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「〜の上に勝利」は外国語の言い回し（victory over）を直訳した形で、日本語では落ち着かない。",
+   "suggestion": "地獄に対する勝利を告げている",
+   "confidence": 0.7
+  },
+  {
+   "quote": "ハリストスの地獄降りにより、地の泥沼",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「〜により」で始まった文に「持ち上げ」「開き」「解放し」と他動詞が続くが、動作の主語がなく、文がねじれている。",
+   "suggestion": "ハリストスは地獄に降ることにより、地の泥沼",
+   "confidence": 0.7
+  },
+  {
+   "quote": "天にアクセスする道",
+   "category": "L4",
+   "severity": 2,
+   "reason": "宗教・神学の文章に「アクセス」というIT寄りのカタカナ語が入っていて、文体に合わない。",
+   "suggestion": "天に至る道",
+   "confidence": 0.85
+  },
+  {
+   "quote": "旧いアダムを解放して罪・闇・死の奴隷となっている全人類を解放し",
+   "category": "S3",
+   "severity": 1,
+   "reason": "一つの節の中で「解放」が二度続き、くどい。",
+   "suggestion": "旧いアダムをはじめ、罪・闇・死の奴隷となっている全人類を解放し",
+   "confidence": 0.6
+  },
+  {
+   "quote": "新しい生命となる基礎を据え",
+   "category": "L3",
+   "severity": 1,
+   "reason": "人々が「新しい生命となる」という言い方は、意味がぼやけている。",
+   "suggestion": "新しい生命に生きる基礎を据え",
+   "confidence": 0.5
+  },
+  {
+   "quote": "預象",
+   "category": "L3",
+   "severity": 2,
+   "reason": "一般的でない語で、意味がつかみにくい。神学では「予型」や「前触れ」が通じやすい。",
+   "suggestion": "予型",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ニュアンスを含む",
+   "category": "L4",
+   "severity": 1,
+   "reason": "この硬い説明文では、カタカナ語の「ニュアンス」が浮いている。",
+   "suggestion": "意味合いを含む",
+   "confidence": 0.45
+  }
+ ]
+}

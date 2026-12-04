@@ -1,0 +1,100 @@
+{
+ "findings": [
+  {
+   "quote": "## Fable が新しく見つけた欠陥",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャット報告の本文に見出し記法が持ち込まれている。",
+   "suggestion": "Fable が新しく見つけた欠陥は次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**人間の文が「自然な文」になっていない。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "太字記法が報告文に持ち込まれている。",
+   "suggestion": "人間の文が「自然な文」になっていない。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 2,
+   "reason": "LLM judge を指す語として一般的でなく、何を指すかがぼやけている。",
+   "suggestion": "判定用モデル",
+   "confidence": 0.55
+  },
+  {
+   "quote": "Fable が新しく見つけた欠陥",
+   "category": "D1",
+   "severity": 1,
+   "reason": "直前の文で内容を述べた後に、これから述べる内容を予告する見出しを置いている。",
+   "suggestion": "",
+   "confidence": 0.3
+  },
+  {
+   "quote": "下の2つは私も確認しました。",
+   "category": "S2",
+   "severity": 1,
+   "reason": "「私も」は不要で、また「下の2つ」と言いつつ5項目が並び、数が合わない。",
+   "suggestion": "下の項目のうち、いくつかは自分でも確認しました。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "規則で入れた不自然さは、プロンプトの例とほぼ同じ文。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "他の項目は「です・ます」体なのに、体言止めの常体が混ざっている。",
+   "suggestion": "規則で入れた不自然さは、プロンプトの例とほぼ同じ文でした。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）がある。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "です・ます体の文章の中に常体の言い切りが混在している。",
+   "suggestion": "文法が壊れたもの（「冷たい夜気によって頬が触れられた」）があります。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "配線が正しいかの確認にすぎません",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「配線」は評価の仕組みを指す比喩で、何を指すかが曖昧。",
+   "suggestion": "評価の処理が正しく動くかの確認にすぎません",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ここで測った誤検出率は実際の使用での誤検出率を予測しません。",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物主語で「予測する」と述べる翻訳調の言い方。",
+   "suggestion": "ここで測った誤検出率から、実際の使用での誤検出率は推測できません。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "場面設定（scene）",
+   "category": "L4",
+   "severity": 1,
+   "reason": "日本語に英語を括弧で添えている。",
+   "suggestion": "場面設定",
+   "confidence": 0.4
+  },
+  {
+   "quote": "人間の文で出た指摘が、その文に不自然さを入れた版でも同じ箇所に出る割合",
+   "category": "S3",
+   "severity": 1,
+   "reason": "修飾が長く連なり、一文が読み取りにくい。",
+   "suggestion": "人間の文への指摘が、不自然さを入れた版でも同じ箇所に出る割合",
+   "confidence": 0.35
+  },
+  {
+   "quote": "文学表現を平板にする修正をしています",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「修正をする」は直訳的な連語で、「修正している」で足りる。",
+   "suggestion": "文学表現を平板にする修正を入れています",
+   "confidence": 0.3
+  }
+ ]
+}

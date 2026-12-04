@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "私生活においても新たな局面を迎えた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "長男の誕生という事実を、中身のない決まり文句で言い換えている。年譜風の文章の中でこの一文だけ浮いており、情報も増えていない。",
+   "suggestion": "",
+   "confidence": 0.7
+  },
+  {
+   "quote": "などといった",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「など」と「といった」はどちらも例示の言葉で、重ねると冗長になる。",
+   "suggestion": "などの",
+   "confidence": 0.5
+  }
+ ]
+}

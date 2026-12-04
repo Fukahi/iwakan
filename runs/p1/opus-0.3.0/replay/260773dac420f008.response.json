@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "チャンピオdecisionシップ",
+   "category": "L4",
+   "severity": 2,
+   "reason": "カタカナ語の途中に英単語「decision」が混ざり、語として成り立っていない。",
+   "suggestion": "チャンピオンシップ",
+   "confidence": 0.7
+  }
+ ]
+}

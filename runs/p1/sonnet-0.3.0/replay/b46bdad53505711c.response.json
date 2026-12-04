@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "生き生きとした娯楽を提供した",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の lively entertainment を直訳したような組み合わせで、乗馬やダンスホールが「生き生きとした娯楽」を提供するという言い方は日本語として不自然。",
+   "suggestion": "にぎやかな娯楽を楽しめた",
+   "confidence": 0.6
+  },
+  {
+   "quote": "好奇心を誘う",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「好奇心を誘う」は英語の連語の直訳調で、観光名所の説明としては「興味をそそる」などが自然。",
+   "suggestion": "興味をそそる",
+   "confidence": 0.6
+  },
+  {
+   "quote": "観衆が押し寄せた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "行楽地を訪れる人に「観衆」は合わず、試合や演説の聴衆を思わせる。「行楽客」「来園者」などが自然。",
+   "suggestion": "行楽客が押し寄せた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "レジャー小旅行を奨励した",
+   "category": "L2",
+   "severity": 1,
+   "reason": "鉄道会社が乗客に「小旅行を奨励する」という組み合わせは直訳調で、「行楽を呼びかけた」などが自然。",
+   "suggestion": "行楽を呼びかけた",
+   "confidence": 0.4
+  }
+ ]
+}

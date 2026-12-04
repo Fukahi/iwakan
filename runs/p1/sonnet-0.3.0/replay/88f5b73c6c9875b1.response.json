@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "車輪に御機嫌を伺っていた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「車輪」が何を指すのか分からず、客席への挨拶という文脈でも一般に使われない語になっている。",
+   "suggestion": "客席に御機嫌を伺っていた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "周囲に気を兼ねて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「気兼ねする」を分解したような言い方で、定着した表現ではない。",
+   "suggestion": "周囲に気兼ねして",
+   "confidence": 0.45
+  },
+  {
+   "quote": "ムキになってしゃべり続けた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「ニコリともしない」真顔の芸の描写に「ムキになる」(むきになる)は合わず、意味がぼやける。",
+   "suggestion": "大真面目にしゃべり続けた",
+   "confidence": 0.3
+  }
+ ]
+}

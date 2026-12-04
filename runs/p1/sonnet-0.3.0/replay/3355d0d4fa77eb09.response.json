@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "結論を3行でまとめるとこうなります。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから話す内容を予告する前置きで、すぐ本題に入れる。",
+   "suggestion": "",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**得意なこと:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "文章中に太字の見出し記号を持ち込んでいる。",
+   "suggestion": "得意なのは、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**苦手なこと:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "文章中に太字の見出し記号を持ち込んでいる。",
+   "suggestion": "苦手なのは、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**次の一手:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "文章中に太字の見出し記号を持ち込んでいる。",
+   "suggestion": "次は、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "自然に紛れた不自然さは6割を見落とします",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「自然に紛れた不自然さ」は一般的でない言い回しで、何を指すかがぼやける。",
+   "suggestion": "目立たない不自然さは6割を見落とします",
+   "confidence": 0.4
+  },
+  {
+   "quote": "次の一手",
+   "category": "L3",
+   "severity": 1,
+   "reason": "報告書の見出しとしては比喩的で、普段の報告では「次の対応」などが自然。",
+   "suggestion": "今後の対応",
+   "confidence": 0.35
+  },
+  {
+   "quote": "小説で慎重すぎる点を直す版を作ることです。続けるには、Gemini の利用枠を確保する必要があります。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「続けるには」の指す内容が曖昧で、文のつながりがぎこちない。",
+   "suggestion": "小説で慎重すぎる点を直す版を作ることです。そのためには、Gemini の利用枠を確保する必要があります。",
+   "confidence": 0.3
+  },
+  {
+   "quote": "付録：使い方を広げる機能の提案（Fable の意見の要約）",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「使い方を広げる機能」は何の機能か曖昧で、「Fable の意見」も指すものがぼやける。",
+   "suggestion": "付録：機能拡張の提案（Fable の意見の要約）",
+   "confidence": 0.35
+  }
+ ]
+}

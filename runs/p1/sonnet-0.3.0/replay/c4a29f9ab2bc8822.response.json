@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "**ここまでの流れ**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の報告に、太字の見出し記法を持ち込んでいる。",
+   "suggestion": "ここまでの流れは次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**いま動いているもの**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の報告に、太字の見出し記法を持ち込んでいる。",
+   "suggestion": "いま動いているものは次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**このあと**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の報告に、太字の見出し記法を持ち込んでいる。",
+   "suggestion": "このあとの予定は次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "第2周",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「周」を回数の数え方に使うのは不自然で、「第2ラウンド」や「2周目」と言うのが普通。",
+   "suggestion": "2周目",
+   "confidence": 0.5
+  },
+  {
+   "quote": "露骨な注入はほぼ満点で、テストとして易しすぎた。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「注入」が何を指すか、文脈なしでは曖昧で、一般的な語の使い方でもない。",
+   "suggestion": "露骨な不自然さを入れた文はほぼ満点で、テストとして易しすぎた。",
+   "confidence": 0.35
+  },
+  {
+   "quote": "判定の揺れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「揺れ」が判定結果のばらつきを指すことが分かりにくい。",
+   "suggestion": "判定のばらつき",
+   "confidence": 0.35
+  },
+  {
+   "quote": "残る12件は外す",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「外す」が何から外すのか曖昧で、「除外する」などの方が明確。",
+   "suggestion": "残る12件は除外する",
+   "confidence": 0.3
+  }
+ ]
+}

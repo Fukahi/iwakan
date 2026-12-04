@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "ファンのお気に入りの選手となり",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の fan favorite をそのまま訳した連語で、日本語では「人気選手」などと言うのが自然。",
+   "suggestion": "ファンに人気の選手となり",
+   "confidence": 0.45
+  },
+  {
+   "quote": "アラン・スミスのファールによって自らが得た直接フリーキック",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物の「ファールによって」に「自らが」を重ねた翻訳調の言い回しで、やや硬い。",
+   "suggestion": "アラン・スミスのファールで得た直接フリーキック",
+   "confidence": 0.3
+  },
+  {
+   "quote": "リヴァプールのターゲットになり",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「獲得の対象」「標的」などと言える語をカタカナ語にしている。",
+   "suggestion": "リヴァプールの獲得対象になり",
+   "confidence": 0.3
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "**分かったこと**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットの報告文に太字の見出しを持ち込んでいる。",
+   "suggestion": "分かったことは次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**Opus が中間に位置する:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きの各項目に太字の見出しとコロンを付けていて、報告の地の文として硬い。",
+   "suggestion": "Opus は中間です。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "**小説の見落としは判定役の問題ではなさそう:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "太字の見出しとコロンの形式を文章に持ち込んでいる。",
+   "suggestion": "小説の見落としは判定役の問題ではなさそうです。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "**Wikipedia には Claude 系が多く指摘する:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "太字の見出しとコロンの形式を文章に持ち込んでいる。",
+   "suggestion": "Wikipedia には Claude 系が多く指摘します。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "**指摘の重なり:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "太字の見出しとコロンの形式を文章に持ち込んでいる。",
+   "suggestion": "指摘の重なりについて、",
+   "confidence": 0.5
+  },
+  {
+   "quote": "Opus が中間に位置する",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「位置する」は翻訳調で、「中間だ」で足りる。",
+   "suggestion": "Opus は中間です",
+   "confidence": 0.4
+  },
+  {
+   "quote": "判定役",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価実験では「判定モデル」「ジャッジ」などが標準で、「判定役」は日常語寄りの言い方になっている。",
+   "suggestion": "判定モデル",
+   "confidence": 0.45
+  },
+  {
+   "quote": "規則で入れた不自然さ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「不自然さを入れる」は意味がぼやけており、「不自然な箇所を挿入した」などの言い方のほうが明確。",
+   "suggestion": "規則で挿入した不自然な箇所",
+   "confidence": 0.4
+  },
+  {
+   "quote": "拾う力",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「拾う力」は一般的な語ではなく、「検出力」「再現率」が標準。",
+   "suggestion": "検出力",
+   "confidence": 0.45
+  },
+  {
+   "quote": "自然に紛れた不自然さ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「自然に紛れた不自然さ」は矛盾した比喩的な言い回しで、何を指すか分かりにくい。",
+   "suggestion": "文脈になじんだ不自然な箇所",
+   "confidence": 0.5
+  }
+ ]
+}

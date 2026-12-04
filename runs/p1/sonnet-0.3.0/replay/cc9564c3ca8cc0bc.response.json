@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "性格がかなり変わります",
+   "category": "L3",
+   "severity": 2,
+   "reason": "評価結果の傾向を「性格」と擬人化しており、何が変わるのか曖昧で普段使わない言い回しになっている。",
+   "suggestion": "結果の傾向がかなり変わります",
+   "confidence": 0.6
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般的な語ではなく、モデルを指すのか仕組みを指すのかが曖昧な造語。",
+   "suggestion": "判定モデル",
+   "confidence": 0.55
+  },
+  {
+   "quote": "同じ文に3回かけ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "何に「かける」のかが省かれていて、意味がぼやけている。",
+   "suggestion": "同じ文を3回判定にかけ",
+   "confidence": 0.35
+  },
+  {
+   "quote": "**同意:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告の文章に、太字の見出し記号を持ち込んでいる。",
+   "suggestion": "同意する点は、",
+   "confidence": 0.3
+  }
+ ]
+}

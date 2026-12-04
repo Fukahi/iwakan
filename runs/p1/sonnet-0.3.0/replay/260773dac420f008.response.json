@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "チャンピオdecisionシップ",
+   "category": "L4",
+   "severity": 3,
+   "reason": "カタカナ語の途中に英単語 decision が紛れ込み、語が壊れて意味が通りにくい。",
+   "suggestion": "チャンピオンシップ",
+   "confidence": 0.95
+  },
+  {
+   "quote": "冠スポンサーとして付き",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「冠スポンサーとして付く」は不自然で、「冠スポンサーが付き」などと言うのが普通。",
+   "suggestion": "冠スポンサーが付き",
+   "confidence": 0.4
+  }
+ ]
+}

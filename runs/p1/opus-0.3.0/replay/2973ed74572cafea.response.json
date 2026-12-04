@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "1959年春の秋まで",
+   "category": "L3",
+   "severity": 3,
+   "reason": "「春の秋」は季節が食い違っていて、いつまで走ったのかが読み取れない。",
+   "suggestion": "1959年秋まで",
+   "confidence": 0.85
+  },
+  {
+   "quote": "その後は地方競馬の交流競走や",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の文も「その後は」で始まっていて、同じつなぎが続いている。",
+   "suggestion": "さらに地方競馬の交流競走や",
+   "confidence": 0.6
+  },
+  {
+   "quote": "最後まで人気を裏切ることが少なかった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「最後まで」は「裏切らなかった」のような言い切りと結びつく語で、「少なかった」と組み合わせると意味がぼやける。",
+   "suggestion": "人気を裏切ることはほとんどなかった",
+   "confidence": 0.55
+  },
+  {
+   "quote": "アラブ系競走の主要な競走のひとつ",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「競走」が近い位置で重なっていて、くどい。",
+   "suggestion": "アラブ系の主要競走のひとつ",
+   "confidence": 0.5
+  }
+ ]
+}

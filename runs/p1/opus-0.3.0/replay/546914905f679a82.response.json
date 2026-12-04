@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "合わせ込む問題",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価用データに合わせて性能が上がってしまう現象には「過剰適合」や「過学習」という標準の用語がある。",
+   "suggestion": "過剰適合する問題",
+   "confidence": 0.55
+  },
+  {
+   "quote": "毎周",
+   "category": "L3",
+   "severity": 1,
+   "reason": "ループの繰り返しを「周」で数えるのは一般的でなく、「毎回」や「各反復」が自然。",
+   "suggestion": "毎回",
+   "confidence": 0.45
+  },
+  {
+   "quote": "3周続けて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "改善ループの反復を「周」と呼ぶのはなじみが薄い。",
+   "suggestion": "3回続けて",
+   "confidence": 0.4
+  },
+  {
+   "quote": "「何も指摘しない」「全部指摘する」で数字だけ良くするのを防ぐためです。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "同じ箇条書きの中で、だ・である調の「却下する。」とです・ます調が混在している。",
+   "suggestion": "「何も指摘しない」「全部指摘する」で数字だけ良くするのを防ぐため。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "審査員がいなくても出せます",
+   "category": "L3",
+   "severity": 1,
+   "reason": "何を「出せる」のかが書かれておらず、意味がぼやけている。",
+   "suggestion": "審査役のモデルがなくても結果を出せます",
+   "confidence": 0.45
+  },
+  {
+   "quote": "重さ（severity）",
+   "category": "L4",
+   "severity": 1,
+   "reason": "日本語で言えている語に英語を括弧で添えている。",
+   "suggestion": "重さ",
+   "confidence": 0.35
+  },
+  {
+   "quote": "人間の文での誤検出率",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人間の文」は言葉を詰めすぎていて、「人間が書いた文」のほうが自然。",
+   "suggestion": "人間が書いた文での誤検出率",
+   "confidence": 0.35
+  }
+ ]
+}

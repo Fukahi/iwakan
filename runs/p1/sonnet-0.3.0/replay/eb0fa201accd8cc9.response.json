@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "生きていることができ",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「〜していることができる」は翻訳調の言い回しで、「生きていられる」と言うほうが自然。",
+   "suggestion": "生きていられ",
+   "confidence": 0.6
+  },
+  {
+   "quote": "との怪談も語られている",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「との怪談」という続け方は硬く据わりが悪く、「怪談が語られる」も重複気味。",
+   "suggestion": "という怪談も伝えられている",
+   "confidence": 0.35
+  },
+  {
+   "quote": "身近な畏怖の対象",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「身近」と「畏怖」の組み合わせが普段あまり見かけず、意味がぼやける。",
+   "suggestion": "身近で畏れられる存在",
+   "confidence": 0.3
+  }
+ ]
+}

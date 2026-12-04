@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "泥の地形に対応した",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「泥の地形」は一般的な言い方ではなく、「泥濘地」など定着した語に比べて何を指すかがぼやける。",
+   "suggestion": "泥道に対応した",
+   "confidence": 0.35
+  },
+  {
+   "quote": "ずんぐりとした外見を持ち",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「外見を持つ」は英語の have an appearance の直訳調で、日本語では「外見をしており」などが自然。",
+   "suggestion": "ずんぐりとした外見をしており",
+   "confidence": 0.4
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "- **測るもの:** ",
+   "category": "D4",
+   "severity": 2,
+   "reason": "作業報告の文章に、箇条書きと太字の見出し記号を持ち込んでいる。",
+   "suggestion": "測るのは、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "- **使う文:** ",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きと太字のラベル記法が会話文に持ち込まれている。",
+   "suggestion": "使う文は、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "- **結果の受け取り:** ",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きと太字のラベル記法が会話文に持ち込まれている。",
+   "suggestion": "結果は、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "- **データの偏り:** ",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きと太字のラベル記法が会話文に持ち込まれている。",
+   "suggestion": "データの偏りについて。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "判定役は",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的な語ではなく、評価に使うモデルを指す標準の呼び方(judge、判定モデル)を避けている。",
+   "suggestion": "判定モデルは",
+   "confidence": 0.4
+  },
+  {
+   "quote": "不自然さを入れた文",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「不自然さを入れた文」は、不自然な表現を意図的に混ぜた文という意味が伝わりにくい言い方である。",
+   "suggestion": "不自然な表現を注入した文",
+   "confidence": 0.4
+  },
+  {
+   "quote": "届いたらこちらで採点します",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「届いたら」は結果の到着を指すが、push されたブランチの内容を取り込む意味としてぼやけている。",
+   "suggestion": "push されたらこちらで採点します",
+   "confidence": 0.25
+  },
+  {
+   "quote": "今回は小説だけです。Wikipedia の分はまだ取り込み中です。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "短い文が続いてリズムが単調になっている。",
+   "suggestion": "今回は小説だけで、Wikipedia の分はまだ取り込み中です。",
+   "confidence": 0.3
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "大した意味はなかったのであった",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「〜のであった」が近接して繰り返され、文末が単調になっている。",
+   "suggestion": "大した意味はなかったのだ",
+   "confidence": 0.35
+  },
+  {
+   "quote": "動作を高尚にし",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「動作」と「高尚」の組み合わせは普通使われず、何を指すのかがぼやける。",
+   "suggestion": "身のこなしを気高くし",
+   "confidence": 0.3
+  }
+ ]
+}

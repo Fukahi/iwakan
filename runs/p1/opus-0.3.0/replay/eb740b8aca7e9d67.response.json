@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "もとより急ぐ旅ではない",
+   "category": "L3",
+   "severity": 1,
+   "reason": "夜道で駕籠のあとをつけているだけの場面なので、「旅」と言うと場面に合わない。",
+   "suggestion": "もとより急ぐ用もない",
+   "confidence": 0.4
+  }
+ ]
+}

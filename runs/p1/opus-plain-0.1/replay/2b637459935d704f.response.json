@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "（デメトレ1せい、、、1445年没）",
+   "category": "D4",
+   "severity": 2,
+   "reason": "読点が3つ続いており、原語表記や生年が抜け落ちたまま区切りだけが残っている。",
+   "suggestion": "（デメトレ1せい、1445年没）",
+   "confidence": 0.8
+  },
+  {
+   "quote": "は、の王族",
+   "category": "D4",
+   "severity": 3,
+   "reason": "「の」の前に入るはずの国名などが抜けていて、意味が通らない。",
+   "suggestion": "は、イメレティ王国の王族",
+   "confidence": 0.85
+  },
+  {
+   "quote": "のの地位にあった",
+   "category": "D4",
+   "severity": 3,
+   "reason": "「の」が重なり、地位の名前が抜け落ちているため、意味が通らない。",
+   "suggestion": "イメレティ王の地位にあった",
+   "confidence": 0.85
+  },
+  {
+   "quote": "母親はであった",
+   "category": "D4",
+   "severity": 3,
+   "reason": "母親の名前が抜けていて、文として成り立たない。",
+   "suggestion": "母親は○○であった",
+   "confidence": 0.85
+  },
+  {
+   "quote": "の際に",
+   "category": "D4",
+   "severity": 3,
+   "reason": "何の際なのかを示す語が抜けていて、意味が通らない。",
+   "suggestion": "ティムールのジョージア侵攻の際に",
+   "confidence": 0.75
+  },
+  {
+   "quote": "コンスタンティネがイメレティ王として宣言後の1396年",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「〜として宣言後の」は助詞のつながりが不自然で、誰が何を宣言したのかがわかりにくい。",
+   "suggestion": "コンスタンティネがイメレティ王を名乗った後の1396年",
+   "confidence": 0.7
+  },
+  {
+   "quote": "彼の死後、",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文でデメトレの死去を述べたばかりなので、「彼の」は要らない。",
+   "suggestion": "その死後、",
+   "confidence": 0.5
+  }
+ ]
+}

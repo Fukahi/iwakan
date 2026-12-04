@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "自然に紛れる不自然さ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「自然に紛れる不自然さ」は一般的な言い回しではなく、何を指すか分かりにくい。",
+   "suggestion": "自然な文に紛れ込ませた不自然な表現",
+   "confidence": 0.55
+  },
+  {
+   "quote": "自分と同じ系列の文を採点する",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「同じ系列の文」は何の系列か曖昧で、普段あまり使わない言い方である。",
+   "suggestion": "自分が作った文を採点する",
+   "confidence": 0.45
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は技術文で一般的な語ではなく、モデルを指すことがぼやけている。",
+   "suggestion": "判定モデル",
+   "confidence": 0.4
+  },
+  {
+   "quote": "足しました",
+   "category": "L1",
+   "severity": 1,
+   "reason": "オプションの追加は「追加」が技術文の標準的な言い方で、「足す」は平易すぎる。",
+   "suggestion": "追加しました",
+   "confidence": 0.35
+  }
+ ]
+}

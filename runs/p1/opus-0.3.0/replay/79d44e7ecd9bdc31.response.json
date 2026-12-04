@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "翻訳の印が付いたもの",
+   "category": "L1",
+   "severity": 2,
+   "reason": "Wikipedia の記事に付く目印は「テンプレート」が標準の呼び方で、「印」は平易化しすぎている。",
+   "suggestion": "翻訳テンプレートが貼られたもの",
+   "confidence": 0.65
+  },
+  {
+   "quote": "品質に問題の印が付いた記事",
+   "category": "L1",
+   "severity": 2,
+   "reason": "「印」は Wikipedia の標準の呼び方である「テンプレート」を避けた言い方で、「品質に問題の印」という語のつながりもぎこちない。",
+   "suggestion": "品質に問題があることを示すテンプレートが貼られた記事",
+   "confidence": 0.6
+  },
+  {
+   "quote": "取り込み時の残り",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「残り」だけでは、何が残ったのか（記法の残骸や不要な断片など）が分からない。",
+   "suggestion": "取り込み時に残っていた記法の断片",
+   "confidence": 0.6
+  },
+  {
+   "quote": "周回1〜2",
+   "category": "L3",
+   "severity": 1,
+   "reason": "作業の繰り返しを「周回」と呼ぶのは一般的でなく、何を指すのかが分かりにくい。",
+   "suggestion": "1〜2回目のループ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "同じ問題は",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「同じ問題」が何を指すのかが前の段落からはっきりしない。",
+   "suggestion": "2022年より前に書かれた文かどうかという問題は",
+   "confidence": 0.5
+  },
+  {
+   "quote": "効いてきます",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「効いてくる」は意味がぼやけていて、どういう影響があるのかが伝わらない。",
+   "suggestion": "関わってきます",
+   "confidence": 0.5
+  },
+  {
+   "quote": "除去を足します",
+   "category": "L1",
+   "severity": 1,
+   "reason": "処理を加えるときは「除去処理を追加する」と言うのが普通で、「除去を足す」は言い方がくだけすぎて不自然。",
+   "suggestion": "除去処理を追加します",
+   "confidence": 0.45
+  },
+  {
+   "quote": "- **取得元:** ",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告の文中に、太字の見出しラベルと箇条書きを持ち込んでいる。",
+   "suggestion": "取得元は、",
+   "confidence": 0.35
+  }
+ ]
+}

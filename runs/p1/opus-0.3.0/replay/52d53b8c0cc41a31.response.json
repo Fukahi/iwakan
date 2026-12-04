@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "デメトレを配慮して扱い",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「配慮して扱う」は英語の treat with consideration を直訳したような組み合わせで、人の処遇について日本語ではふつう使わない。",
+   "suggestion": "デメトレを丁重に扱い",
+   "confidence": 0.75
+  },
+  {
+   "quote": "イメレティ王として宣言後の1396年",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜として宣言後」は名詞化した翻訳調の詰め込みで、何を宣言したのかもはっきりしない。",
+   "suggestion": "イメレティ王を名乗った後の1396年",
+   "confidence": 0.6
+  },
+  {
+   "quote": "女子相続人となった",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の heiress をそのまま訳した語で、日本語の文章ではあまり使わない。",
+   "suggestion": "相続人となった",
+   "confidence": 0.5
+  }
+ ]
+}

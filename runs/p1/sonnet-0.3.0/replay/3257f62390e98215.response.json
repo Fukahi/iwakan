@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "窓の framing にも",
+   "category": "L4",
+   "severity": 3,
+   "reason": "日本語の地の文に英単語が混ざっており、場面を壊している。",
+   "suggestion": "窓枠にも",
+   "confidence": 0.9
+  },
+  {
+   "quote": "が、だが事務室",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞「が」と「だが」が重なっていて冗長。",
+   "suggestion": "だが事務室",
+   "confidence": 0.8
+  },
+  {
+   "quote": "この計案を完全に実行し",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「計案」は一般に使われない語で、「計画」の誤りか造語に見える。",
+   "suggestion": "この計画を完全に実行し",
+   "confidence": 0.6
+  },
+  {
+   "quote": "充分の成功を確めた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「充分の成功」は直訳調の語の組み合わせで、「成功を確かめる」も座りが悪い。",
+   "suggestion": "充分に成功したことを確かめた",
+   "confidence": 0.55
+  },
+  {
+   "quote": "坐り込んでた",
+   "category": "R2",
+   "severity": 2,
+   "reason": "文語的な地の文の中で、い抜きの話し言葉が混ざって文体がぶれている。",
+   "suggestion": "坐り込んでいた",
+   "confidence": 0.65
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「今日の朝に」と受動態が翻訳調で、「今朝」と能動で言うほうが自然。",
+   "suggestion": "今朝敷いた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "位地を換えて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「位地」は一般的な表記ではなく、「位置を変える」が通例。",
+   "suggestion": "位置を変えて",
+   "confidence": 0.4
+  },
+  {
+   "quote": "その鍵を二度まで引いて確めて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「鍵を引く」「二度まで」は何をしたのかが分かりにくい言い回し。",
+   "suggestion": "その鍵を二度引っ張って確かめて",
+   "confidence": 0.35
+  }
+ ]
+}

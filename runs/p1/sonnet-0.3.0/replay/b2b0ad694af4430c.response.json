@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "この計案を完全に実行し",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「計案」は一般に使われない語で、「計画」か「案」のどちらを指すのかがぼやけている。",
+   "suggestion": "この計画を完全に実行し",
+   "confidence": 0.6
+  },
+  {
+   "quote": "充分の成功を確めた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「充分の成功」は不自然な組み合わせで、「十分な成功」や「成功に間違いないこと」などと言うのが普通である。",
+   "suggestion": "十分な成功を確かめた",
+   "confidence": 0.55
+  },
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "同じ意味の逆接の接続詞が重なっている。",
+   "suggestion": "だが",
+   "confidence": 0.8
+  },
+  {
+   "quote": "坐り込んでた",
+   "category": "R2",
+   "severity": 2,
+   "reason": "文語的で硬い地の文の中に、話し言葉の「い」抜きが混じって文体が揺れている。",
+   "suggestion": "坐り込んでいた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「今日の朝」は直訳調で、「今朝」が自然である。また受け身も不要で、「彼女が敷いた」と言えば済む。",
+   "suggestion": "今朝敷いておいた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "位地を換えてなかった",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「位地」は一般的な語ではなく「位置」が標準であり、「換える」も不自然である。",
+   "suggestion": "位置を変えていなかった",
+   "confidence": 0.55
+  },
+  {
+   "quote": "執拗に追いのけられないものであった",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「追いのける」は定着した語ではなく、何を指すかがぼやけている。",
+   "suggestion": "執拗で、振り払えないものであった",
+   "confidence": 0.55
+  },
+  {
+   "quote": "黴のように積っていた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "粉が「積もる」様子を黴にたとえるのは、普段見かけない組み合わせで像が結びにくい。",
+   "suggestion": "薄く積もっていた",
+   "confidence": 0.35
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "泥の地形に対応した",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「mud terrain」を直訳した語の組み合わせで、日本語の書き言葉では「泥の地形」とはあまり言わない。",
+   "suggestion": "泥濘地に対応した",
+   "confidence": 0.4
+  }
+ ]
+}

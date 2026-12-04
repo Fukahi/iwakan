@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "特別には肝臓と心臓",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「特別には」は普通使わない言い方で、「とくに」「なかでも」のほうが自然。",
+   "suggestion": "とくに肝臓と心臓",
+   "confidence": 0.35
+  }
+ ]
+}

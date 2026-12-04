@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "順番を分けています",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「順番を分ける」は普段使わない組み合わせで、手順を二段階にしたという意図がぼやけている。",
+   "suggestion": "手順を二段階に分けています",
+   "confidence": 0.55
+  },
+  {
+   "quote": "3つの判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的な語ではなく、評価に使ったモデルを指すことが分かりにくい。",
+   "suggestion": "3つの判定モデル",
+   "confidence": 0.45
+  },
+  {
+   "quote": "人手は関わらせない",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人手」は労働力を指す語で、「関わらせる」とは合わず不自然な組み合わせになっている。",
+   "suggestion": "人手は介さない",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**まず Fable 自身のレビュー：**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告のメッセージに太字の見出しを持ち込み、文章が書式に頼っている。",
+   "suggestion": "まず Fable 自身にレビューしてもらいます。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**そのあとで ChatGPT のレビューと比べる：**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告のメッセージに太字の見出しを持ち込み、文章が書式に頼っている。",
+   "suggestion": "そのあとで ChatGPT のレビューと比べてもらいます。",
+   "confidence": 0.4
+  }
+ ]
+}

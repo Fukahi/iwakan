@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "**今できること**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "会話の返答に太字の見出しを持ち込んでいる。",
+   "suggestion": "今できることは次のとおりです。",
+   "confidence": 0.75
+  },
+  {
+   "quote": "- **結果の書き出し:** `iwakan check ... --out report.jsonl` で、",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きと太字のラベルが、会話の返答に持ち込まれている。",
+   "suggestion": "`iwakan check ... --out report.jsonl` で、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**足りないところ**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "会話の返答に太字の見出しを持ち込んでいる。",
+   "suggestion": "足りないところは次のとおりです。",
+   "confidence": 0.75
+  },
+  {
+   "quote": "**足すなら**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "会話の返答に太字の見出しを持ち込んでいる。",
+   "suggestion": "足すなら、次の形になります。",
+   "confidence": 0.75
+  },
+  {
+   "quote": "JSONL に書き出せる。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "冒頭や末尾のです・ます体に、だ・である体の箇条書きが混在している。",
+   "suggestion": "JSONL に書き出せます。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "指定し忘れると結果が残らない。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "です・ます体の文章の中に、常体の文が混在している。",
+   "suggestion": "指定し忘れると結果が残りません。",
+   "confidence": 0.65
+  },
+  {
+   "quote": "エージェントが「前に指摘された間違い」を探すには向かない。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "です・ます体の文章の中に、常体の文が混在している。",
+   "suggestion": "エージェントが「前に指摘された間違い」を探すには向きません。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ループの判定待ちの時間に実装できます。",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「ループの判定待ちの時間」が何を指すか曖昧で、唐突な言い回しになっている。",
+   "suggestion": "判定の待ち時間のあいだに実装できます。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "決めてもらえれば、その形で作ります。",
+   "category": "D3",
+   "severity": 1,
+   "reason": "確認を重ねる定型的な締めで、直前の「追加しますか？」と重複している。",
+   "suggestion": "",
+   "confidence": 0.35
+  }
+ ]
+}

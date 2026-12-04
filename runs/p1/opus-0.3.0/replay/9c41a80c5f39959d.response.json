@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "その声は思いがけず、ほとんど祈りに似ていた。",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「almost like a prayer」を直訳したような言い回しで、古風な語り口の地の文の中で浮いている。",
+   "suggestion": "その声は思いがけず、祈るような響きを帯びていた。",
+   "confidence": 0.45
+  }
+ ]
+}

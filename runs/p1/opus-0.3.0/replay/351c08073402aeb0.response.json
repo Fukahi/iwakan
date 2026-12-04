@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "3代目社長の田原久次郎のもと、開発され販売された",
+   "category": "S1",
+   "severity": 1,
+   "reason": "受動態が続いて文がぎこちなく、誰が何をしたかがぼやけている。",
+   "suggestion": "3代目社長の田原久次郎のもとで開発・販売された",
+   "confidence": 0.55
+  },
+  {
+   "quote": "この、さんまの蒲焼缶詰は",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「この」の直後の読点が不要で、文のリズムを崩している。",
+   "suggestion": "このさんまの蒲焼缶詰は",
+   "confidence": 0.6
+  },
+  {
+   "quote": "東京支店に業務拡張",
+   "category": "L3",
+   "severity": 1,
+   "reason": "営業所を支店にすることを「業務拡張」と言うのはこなれない言い回しで、「昇格」が一般的。",
+   "suggestion": "東京支店に昇格",
+   "confidence": 0.5
+  },
+  {
+   "quote": "「丁」に言い換え",
+   "category": "L3",
+   "severity": 1,
+   "reason": "漢字を別の字に替えることは「言い換え」ではなく「置き換え」と言うのが普通。",
+   "suggestion": "「丁」に置き換え",
+   "confidence": 0.55
+  },
+  {
+   "quote": "銚子を土台としており",
+   "category": "L3",
+   "severity": 1,
+   "reason": "商標のデザインについて「土台とする」は何を指すのかが曖昧。",
+   "suggestion": "銚子をモチーフとしており",
+   "confidence": 0.45
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "結果を決まった場所にためる案",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「所定の場所に保存する」が標準で、「決まった場所にためる」は日常語に寄せすぎている。",
+   "suggestion": "結果を所定の場所に保存する案",
+   "confidence": 0.55
+  },
+  {
+   "quote": "その最小の形",
+   "category": "L1",
+   "severity": 1,
+   "reason": "機能の最小限の実装は「最小構成」と言うのが一般的。",
+   "suggestion": "その最小構成",
+   "confidence": 0.5
+  },
+  {
+   "quote": "道具の目的からのずれ",
+   "category": "L1",
+   "severity": 1,
+   "reason": "ソフトウェアの文脈では「ツール」が通常の呼び方で、「道具」は平易化しすぎている。",
+   "suggestion": "ツールの目的からのずれ",
+   "confidence": 0.45
+  },
+  {
+   "quote": "軽い版",
+   "category": "L1",
+   "severity": 1,
+   "reason": "ソフトウェアでは「軽量版」が定着した言い方。",
+   "suggestion": "軽量版",
+   "confidence": 0.5
+  },
+  {
+   "quote": "もっと上の視点で考えるよう",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「上の視点」は言い方として定着しておらず、「一段高い視点」や「俯瞰的に」のほうが自然。",
+   "suggestion": "一段高い視点で考えるよう",
+   "confidence": 0.4
+  }
+ ]
+}

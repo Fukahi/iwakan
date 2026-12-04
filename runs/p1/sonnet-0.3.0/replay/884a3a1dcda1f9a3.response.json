@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "青服を上半身にまとまってる",
+   "category": "L3",
+   "severity": 2,
+   "reason": "服を身につける意味なら「まとう」のはずで、「まとまる」は意味が合わず何を指すか分かりにくい。",
+   "suggestion": "青服を上半身にまとってる",
+   "confidence": 0.6
+  },
+  {
+   "quote": "いきなり当面して",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「顔に出会う」の意味では「直面」が一般的で、「当面する」を人の顔に使うのは見かけない組み合わせ。",
+   "suggestion": "いきなり直面して",
+   "confidence": 0.45
+  },
+  {
+   "quote": "没表情な",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「無表情」が定着した語で、「没表情」は一般にはあまり使われない。",
+   "suggestion": "無表情な",
+   "confidence": 0.35
+  }
+ ]
+}

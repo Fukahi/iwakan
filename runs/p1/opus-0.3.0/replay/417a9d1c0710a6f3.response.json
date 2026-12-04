@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "工期は1731年から1741年まで費やした",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「工期は〜費やした」は主語と述語がかみ合っておらず、英語の言い回しをそのまま訳したような組み合わせになっている。",
+   "suggestion": "1731年から1741年まで10年をかけた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "外構以外は失われ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「外構」は門や塀などを指す語で、焼け残った建物の外側を言いたいのなら意味がずれていて分かりにくい。",
+   "suggestion": "外壁以外は失われ",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ホテルに客室を提供してきた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "誰がどのホテルに客室を提供したのかが分からず、何を言いたいのかがはっきりしない。",
+   "suggestion": "現在はホテルとして客室を提供している",
+   "confidence": 0.6
+  },
+  {
+   "quote": "強い思い入れを寄せてきた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「思い入れを寄せる」は一般的な組み合わせではなく、土地を狙っていたという意味もぼやけている。",
+   "suggestion": "強い執着を抱いてきた",
+   "confidence": 0.65
+  },
+  {
+   "quote": "確執は最高潮に達し",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「最高潮」は盛り上がりに使う語で、対立が深まった場面に使うと英語の reached its climax をそのまま訳したように聞こえる。",
+   "suggestion": "確執は頂点に達し",
+   "confidence": 0.5
+  },
+  {
+   "quote": "オトゥール祖父をおびきだすと",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「オトゥール祖父」は日本語として定着した呼び方ではなく、誰を指すのかが分かりにくい。",
+   "suggestion": "祖父のフェリム・オトゥールをおびき出すと",
+   "confidence": 0.65
+  },
+  {
+   "quote": "騎士の爵位を授け",
+   "category": "L2",
+   "severity": 1,
+   "reason": "ナイトの位は爵位ではなく、英語の conferred knighthood をそのまま訳した言い方になっている。",
+   "suggestion": "ナイトに叙し",
+   "confidence": 0.6
+  },
+  {
+   "quote": "恩給を召し上げる代わりに",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の in lieu of a pension をそのまま訳したような言い方で、恩給を取り上げるのか恩給の代わりに与えるのかが読み取りにくい。",
+   "suggestion": "恩給の代わりとして",
+   "confidence": 0.55
+  },
+  {
+   "quote": "没収の引き合いにするのは",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「引き合いにする」は定着した形ではなく、ふつうは「引き合いに出す」と言い、この文脈では「根拠とする」のほうが自然。",
+   "suggestion": "没収の根拠とするのは",
+   "confidence": 0.5
+  }
+ ]
+}

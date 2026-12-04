@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "オーナー：樫山純三",
+   "category": "D4",
+   "severity": 1,
+   "reason": "地の文の中で、コロンを使って肩書きと人名をつないでいる。",
+   "suggestion": "馬主の樫山純三",
+   "confidence": 0.55
+  }
+ ]
+}

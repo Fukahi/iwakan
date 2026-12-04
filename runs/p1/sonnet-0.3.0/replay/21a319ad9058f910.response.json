@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞が「が」と「だが」で重なっていて、つなぎが不自然。",
+   "suggestion": "だが",
+   "confidence": 0.7
+  },
+  {
+   "quote": "この計案を",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「計案」は一般に使われない語で、「計画」か「案」のどちらを指すのかが曖昧。",
+   "suggestion": "この計画を",
+   "confidence": 0.6
+  },
+  {
+   "quote": "充分の成功",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「充分の」と名詞に直接つなぐ言い方は不自然で、「十分な」が普通。",
+   "suggestion": "十分な成功",
+   "confidence": 0.4
+  },
+  {
+   "quote": "すっかり混惑してしまった",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「混惑」は「混乱」と「困惑」が混ざったような、一般に使われない語。",
+   "suggestion": "すっかり困惑してしまった",
+   "confidence": 0.6
+  },
+  {
+   "quote": "同じ試験を試みてみた",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「試験」「試み」「みる」と、試す意味の語が三重になっている。",
+   "suggestion": "同じ試験を行ってみた",
+   "confidence": 0.4
+  },
+  {
+   "quote": "位地",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「位地」は一般的な表記ではなく、「位置」が自然。",
+   "suggestion": "位置",
+   "confidence": 0.4
+  },
+  {
+   "quote": "坐り込んでた",
+   "category": "R2",
+   "severity": 1,
+   "reason": "文語的な地の文の中で、「い」抜きの話し言葉が混ざっている。",
+   "suggestion": "坐り込んでいた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "この奇怪の動物",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「奇怪の」は名詞への接続が不自然で、猫を「動物」と呼ぶ言い方も唐突。",
+   "suggestion": "この奇怪な動物",
+   "confidence": 0.35
+  },
+  {
+   "quote": "眼の前を飛ぶ小虫のように、執拗に追いのけられないものであった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "比喩と「追いのけられない」という語の組み合わせが普段見かけない言い回し。",
+   "suggestion": "眼の前を飛ぶ小虫のように、執拗に追い払えないものであった",
+   "confidence": 0.35
+  }
+ ]
+}

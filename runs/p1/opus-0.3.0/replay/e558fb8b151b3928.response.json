@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "人が付けた印の書き出し",
+   "category": "L1",
+   "severity": 2,
+   "reason": "評価データの文脈では「アノテーション」「エクスポート」が標準の用語で、「印の書き出し」は平易化しすぎて分かりにくい。",
+   "suggestion": "人手アノテーションのエクスポート",
+   "confidence": 0.75
+  },
+  {
+   "quote": "採点器づくり",
+   "category": "L1",
+   "severity": 2,
+   "reason": "評価用スクリプトを指すなら「評価スクリプト」などの標準的な言い方があり、「採点器」は一般的ではない。",
+   "suggestion": "評価スクリプトの作成",
+   "confidence": 0.65
+  },
+  {
+   "quote": "印を付けた箇所",
+   "category": "L1",
+   "severity": 1,
+   "reason": "「アノテーションした箇所」が標準の言い方で、「印を付けた」は平易化しすぎている。",
+   "suggestion": "アノテーションした箇所",
+   "confidence": 0.55
+  },
+  {
+   "quote": "見落としの率",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価指標としては「見逃し率」や「再現率」が定着しており、「見落としの率」はこなれていない。",
+   "suggestion": "見逃し率",
+   "confidence": 0.55
+  },
+  {
+   "quote": "誤検出の率",
+   "category": "L1",
+   "severity": 1,
+   "reason": "同じ本文で使っている「誤検出率」が標準の用語で、表記もそろっていない。",
+   "suggestion": "誤検出率",
+   "confidence": 0.6
+  },
+  {
+   "quote": "回ごとの揺れ",
+   "category": "L1",
+   "severity": 1,
+   "reason": "実験の文脈では「試行ごとのばらつき」が一般的で、「揺れ」は意味がややぼやける。",
+   "suggestion": "試行ごとのばらつき",
+   "confidence": 0.5
+  },
+  {
+   "quote": "判定役",
+   "category": "L1",
+   "severity": 1,
+   "reason": "LLM評価では「評価モデル」や「ジャッジモデル」が通例で、「判定役」はこなれていない。",
+   "suggestion": "評価モデル",
+   "confidence": 0.5
+  },
+  {
+   "quote": "test 集合",
+   "category": "L1",
+   "severity": 1,
+   "reason": "機械学習の文脈では「テストセット」が標準で、「集合」と英語を混ぜた形は不自然。",
+   "suggestion": "テストセット",
+   "confidence": 0.5
+  },
+  {
+   "quote": "重さの一致度",
+   "category": "L1",
+   "severity": 1,
+   "reason": "指摘の「重大度」を指すなら、「重さ」では何の一致か伝わりにくい。",
+   "suggestion": "重大度の一致度",
+   "confidence": 0.45
+  }
+ ]
+}

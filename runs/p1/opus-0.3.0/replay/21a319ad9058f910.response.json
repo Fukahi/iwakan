@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "同じ意味の逆接の接続詞「が」と「だが」が続けて置かれ、つなぎが重複している。",
+   "suggestion": "だが",
+   "confidence": 0.6
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "夫人が自分で撒いた粉なのに、動作主をぼかした受動態になっていて回りくどい。",
+   "suggestion": "今朝撒いておいた",
+   "confidence": 0.35
+  }
+ ]
+}

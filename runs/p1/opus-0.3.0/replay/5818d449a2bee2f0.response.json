@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "「ええ。「ええ。",
+   "category": "S3",
+   "severity": 2,
+   "reason": "台詞の冒頭「ええ。」と開きかぎかっこが重なっており、文のリズムが崩れて読みにくい。",
+   "suggestion": "「ええ。",
+   "confidence": 0.55
+  }
+ ]
+}

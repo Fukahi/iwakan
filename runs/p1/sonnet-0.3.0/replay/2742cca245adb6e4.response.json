@@ -1,0 +1,92 @@
+{
+ "findings": [
+  {
+   "quote": "## 正しいと思う点",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットの返答に見出し記法を持ち込んでいる。",
+   "suggestion": "正しいと思う点は次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**評価データが目的からずれている。**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文頭の太字見出しが会話文の返答に馴染まない。",
+   "suggestion": "評価データが目的からずれています。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "周回を進めていました",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「周回を進める」は一般的な連語ではなく、作業の反復を指す比喩が曖昧。",
+   "suggestion": "改善を繰り返していました",
+   "confidence": 0.6
+  },
+  {
+   "quote": "再現率を上げる方向に最適化すると、iwakan の目的とは別の能力を伸ばしてしまうおそれがあります",
+   "category": "S3",
+   "severity": 1,
+   "reason": "前の文の内容を繰り返す説明が続き、冗長になっている。",
+   "suggestion": "再現率だけを追うと、iwakan の目的から外れるおそれがあります",
+   "confidence": 0.3
+  },
+  {
+   "quote": "これがレビューの結論で、その通りです。",
+   "category": "D2",
+   "severity": 1,
+   "reason": "同意を重ねて述べており、すでに伝わっている内容の繰り返しになっている。",
+   "suggestion": "",
+   "confidence": 0.5
+  },
+  {
+   "quote": "判定役どうし",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的な語でなく、LLM判定器を指すことが曖昧。",
+   "suggestion": "判定器どうし",
+   "confidence": 0.5
+  },
+  {
+   "quote": "設計に足すべき点です。",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「設計に足す」は直訳調で、「設計に加える」などが自然。",
+   "suggestion": "設計に加えるべき点です。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "枠が戻れば Gemini",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「枠が戻る」は利用上限の回復を指す語として曖昧で、読み手に伝わりにくい。",
+   "suggestion": "利用上限が回復すれば Gemini",
+   "confidence": 0.55
+  },
+  {
+   "quote": "注入",
+   "category": "L1",
+   "severity": 1,
+   "reason": "不自然さを人為的に混ぜたデータを指す語として「注入」は定着しているが、「置き換えた箇所」と混在して指す範囲が曖昧。",
+   "suggestion": "不自然化した文",
+   "confidence": 0.25
+  },
+  {
+   "quote": "決めてほしいことは一つです。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから話す内容の予告にあたる前置き。",
+   "suggestion": "",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**少量の人の確認（指摘50〜100件に妥当・好み・誤りを付ける）を入れてよいですか？**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文中に太字を持ち込んでいる。",
+   "suggestion": "少量の人の確認（指摘50〜100件に妥当・好み・誤りを付ける）を入れてよいですか？",
+   "confidence": 0.4
+  }
+ ]
+}

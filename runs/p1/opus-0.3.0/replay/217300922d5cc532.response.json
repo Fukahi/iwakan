@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "壊れかけた色幟",
+   "category": "L3",
+   "severity": 1,
+   "reason": "布の幟に「壊れかけた」は合わず、普段見かけない語の組み合わせになっている。",
+   "suggestion": "破れかけた色幟",
+   "confidence": 0.5
+  }
+ ]
+}

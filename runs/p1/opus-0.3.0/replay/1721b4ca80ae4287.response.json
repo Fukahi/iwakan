@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "この条件でも聞くなら",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「でも」が何と対比しているのか分からず、条件を付けて質問するという意図がぼやけている。",
+   "suggestion": "この条件を付けて聞くなら",
+   "confidence": 0.5
+  },
+  {
+   "quote": "agy の入った別セッション",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「agy の入った」ではセッションと agy の関係が曖昧で、括弧内の名前から読むと「agy をインストールしている」の意味になる。",
+   "suggestion": "agy をインストールしている別セッション",
+   "confidence": 0.4
+  }
+ ]
+}

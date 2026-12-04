@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "**お願い:** 「Antigravity CLI インストール」の会話を開いて、Fukahi/iwakan の追加を許可してください。",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の見出し記号と見出し的なラベルを持ち込んでいる。",
+   "suggestion": "お願いです。「Antigravity CLI インストール」の会話を開いて、Fukahi/iwakan の追加を許可してください。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "今の判定役の成績",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般的な語ではなく、何を指すかが曖昧である。",
+   "suggestion": "現在の判定モデルの精度",
+   "confidence": 0.6
+  },
+  {
+   "quote": "その会話は Fukahi/iwakan を取り込むのにあなたの許可が必要で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「会話」が許可を待つ主体のように読め、何を指すかが曖昧である。",
+   "suggestion": "そのセッションは Fukahi/iwakan をクローンするのにあなたの許可が必要で",
+   "confidence": 0.4
+  },
+  {
+   "quote": "あなたの許可",
+   "category": "S2",
+   "severity": 1,
+   "reason": "相手が明らかなので「あなたの」は省略できる。",
+   "suggestion": "許可",
+   "confidence": 0.4
+  },
+  {
+   "quote": "結果を送ってもらうブランチ名の確認",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「結果を送ってもらう」は回りくどく、何をプッシュするのかが曖昧である。",
+   "suggestion": "結果をプッシュするブランチ名の確認",
+   "confidence": 0.4
+  },
+  {
+   "quote": "進みました",
+   "category": "L3",
+   "severity": 1,
+   "reason": "データ収集の進捗に対して「進む」だけでは曖昧で、収集済みの件数だと分かりにくい。",
+   "suggestion": "集まりました",
+   "confidence": 0.3
+  }
+ ]
+}

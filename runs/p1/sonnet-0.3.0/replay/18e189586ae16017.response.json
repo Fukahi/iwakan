@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "同じなる傾向を持つ",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「傾向を持つ」は英語の have a tendency の直訳調で、「同じなる」は助詞も抜けている。",
+   "suggestion": "同じになる傾向がある",
+   "confidence": 0.7
+  },
+  {
+   "quote": "類似性が顕れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「顕れ」は科学的な説明文で普通は使わない表記で、「現れ」が自然。",
+   "suggestion": "類似性が現れ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "高い化学的性質の類似を示す",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「高い類似」「類似を示す」は連語として直訳調で硬い。",
+   "suggestion": "化学的性質が非常によく似ている",
+   "confidence": 0.4
+  }
+ ]
+}

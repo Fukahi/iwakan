@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "**まず Fable 自身のレビュー：**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の箇条書きに太字の記号を持ち込んでいる。",
+   "suggestion": "まず Fable 自身のレビューです。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**そのあとで ChatGPT のレビューと比べる：**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の箇条書きに太字の記号を持ち込んでいる。",
+   "suggestion": "そのあとで ChatGPT のレビューと比べます。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "引っ張られないよう",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「影響されない」の意味で使う比喩だが、やや口語的でぼやける。",
+   "suggestion": "影響されないよう",
+   "confidence": 0.3
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 2,
+   "reason": "一般的な語ではなく、何を指すか曖昧な造語。",
+   "suggestion": "判定モデル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "人手は関わらせない",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人手」を「関わらせる」とする組み合わせが普段見かけない言い回し。",
+   "suggestion": "人手は介さない",
+   "confidence": 0.5
+  },
+  {
+   "quote": "人手なしの案と、少しだけ人手を入れる案",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人手を入れる」は評価作業の文脈で定着していない言い回し。",
+   "suggestion": "人手を使わない案と、人手を少しだけ使う案",
+   "confidence": 0.3
+  },
+  {
+   "quote": "ChatGPT のレビューの要約を読み、同意する点・異論のある点・見落としている点を挙げてもらいます。",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文中の列挙に中黒で区切った並べ方を使っていて、報告文として硬い。",
+   "suggestion": "同意する点、異論のある点、見落としている点を挙げてもらいます。",
+   "confidence": 0.2
+  }
+ ]
+}

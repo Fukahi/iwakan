@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価を行うモデルを指す語としては一般的でない造語で、「判定モデル」や「評価者」のほうが通りがよい。",
+   "suggestion": "判定モデル",
+   "confidence": 0.45
+  },
+  {
+   "quote": "自然に紛れた不自然さ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「自然」と「不自然」が並んで言葉遊びのようになり、何を指すのかが一瞬つかみにくい。",
+   "suggestion": "目立たない形で入れた不自然さ",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**Opus が中間に位置する:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告文の箇条書きに、太字とコロンで見出しを付ける書式が持ち込まれている。",
+   "suggestion": "Opus は中間に位置します。",
+   "confidence": 0.35
+  }
+ ]
+}

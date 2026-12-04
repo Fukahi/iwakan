@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "周期が下がるにつれて",
+   "category": "L3",
+   "severity": 1,
+   "reason": "周期表は上から下へ並ぶが、周期自体が「下がる」とは普通言わず、意味がぼやける。",
+   "suggestion": "周期表の下の周期へ進むにつれて",
+   "confidence": 0.4
+  },
+  {
+   "quote": "類似性が顕れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「顕れ」は一般的な表記・表現ではなく、科学文章では「現れ」「見られ」が自然。",
+   "suggestion": "類似性が見られ",
+   "confidence": 0.45
+  }
+ ]
+}

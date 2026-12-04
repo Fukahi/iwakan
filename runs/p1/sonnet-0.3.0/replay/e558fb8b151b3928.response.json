@@ -1,0 +1,100 @@
+{
+ "findings": [
+  {
+   "quote": "ここまでの Fable の回答の要点です。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから話す内容の予告が前置きになっている。",
+   "suggestion": "",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**最初の一歩は採点器づくり:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "文中に太字と見出し風のコロンを持ち込んでいる。",
+   "suggestion": "最初の一歩は採点器づくりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "人が付けた印の書き出し",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「印」「書き出し」は何を指すか曖昧で、一般には「アノテーション」などが使われる。",
+   "suggestion": "人が付けたアノテーションのファイル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "採点器",
+   "category": "L3",
+   "severity": 1,
+   "reason": "一般に使われない造語で、評価スクリプトのことだと分かりにくい。",
+   "suggestion": "評価スクリプト",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ループの回し方",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「ループを回す」は比喩的で、改善サイクルの運用を指すことが曖昧。",
+   "suggestion": "改善サイクルの進め方",
+   "confidence": 0.4
+  },
+  {
+   "quote": "誤検出・見落とし・分類違い",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「偽陽性・偽陰性」が標準の用語。",
+   "suggestion": "偽陽性・偽陰性・分類の誤り",
+   "confidence": 0.35
+  },
+  {
+   "quote": "見落としの率は「2人以上が印を付けた箇所」に対して測り",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「見落としの率」「印を付けた」は曖昧な言い換えで、「再現率」「アノテーションした」が標準的。",
+   "suggestion": "見落としの率は「2人以上がアノテーションした箇所」に対して測り",
+   "confidence": 0.4
+  },
+  {
+   "quote": "人どうしの一致度を上限の目安として並べて示す。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「人どうし」「並べて示す」が曖昧で、評価者間一致率を指すことが伝わりにくい。",
+   "suggestion": "評価者間一致率を上限の目安として併記する。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "各設定を3回回して、回ごとの揺れより小さい差",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「回して」「回ごとの揺れ」は口語的・比喩的で、技術文の標準的な言い方ではない。",
+   "suggestion": "各設定を3回実行し、実行間のばらつきより小さい差",
+   "confidence": 0.4
+  },
+  {
+   "quote": "生成元と判定役のモデル系列ごとに分けて集計する。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は造語的で、一般には「判定モデル」「judge」などと言う。",
+   "suggestion": "生成モデルと判定モデルの系列ごとに分けて集計する。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "引用が照合できずに捨てられた指摘",
+   "category": "S1",
+   "severity": 1,
+   "reason": "不要な受動態で、主体が不明確。",
+   "suggestion": "引用を照合できず除外した指摘",
+   "confidence": 0.3
+  },
+  {
+   "quote": "数えないと、見落としの率が知らないうちに下がる。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「知らないうちに下がる」は、見かけ上の数値が改善することを指すが曖昧。",
+   "suggestion": "数えないと、見落としの率が見かけ上低く出てしまう。",
+   "confidence": 0.3
+  }
+ ]
+}

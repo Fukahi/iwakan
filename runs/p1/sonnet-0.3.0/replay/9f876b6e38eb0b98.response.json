@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "トム・スニーバ (Tom Sneva)",
+   "category": "L4",
+   "severity": 1,
+   "reason": "日本語表記の人名に、英語の原綴りを括弧で添えている。",
+   "suggestion": "トム・スニーバ",
+   "confidence": 0.55
+  }
+ ]
+}

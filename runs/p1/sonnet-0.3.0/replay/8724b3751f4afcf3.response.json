@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "踏々と芝ふみ鳴らし",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「踏々と」は一般に使われない語で、足を踏み鳴らす様子の副詞としても意味がぼやけている。",
+   "suggestion": "どんどんと芝を踏み鳴らし",
+   "confidence": 0.6
+  },
+  {
+   "quote": "秀吉使いに向い",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「使いに向う」は定着した言い回しではなく、使者に対した意味が取りにくい。",
+   "suggestion": "秀吉は使者に向かい",
+   "confidence": 0.4
+  },
+  {
+   "quote": "思う壺に入ったわけである",
+   "category": "L2",
+   "severity": 2,
+   "reason": "慣用句は「思う壺にはまる」で、「入る」は不自然な組み合わせになっている。",
+   "suggestion": "思う壺にはまったわけである",
+   "confidence": 0.7
+  },
+  {
+   "quote": "四時から五時の間にかけて",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「間にかけて」は助詞の組み合わせが不自然で、「四時から五時にかけて」で足りる。",
+   "suggestion": "四時から五時にかけて",
+   "confidence": 0.5
+  },
+  {
+   "quote": "握り飯を炊かせて",
+   "category": "L2",
+   "severity": 2,
+   "reason": "握り飯は「炊く」ものではなく、飯を炊いて握り飯にするのが自然な組み合わせである。",
+   "suggestion": "飯を炊かせて握り飯にし",
+   "confidence": 0.65
+  }
+ ]
+}

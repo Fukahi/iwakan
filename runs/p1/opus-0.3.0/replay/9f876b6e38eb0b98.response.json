@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "トム・スニーバ (Tom Sneva)",
+   "category": "L4",
+   "severity": 1,
+   "reason": "本文中でこの人名にだけ英語表記が括弧で添えられていて、ほかの人名の書き方とそろっていない。",
+   "suggestion": "トム・スニーバ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ダブルタイトルを初制覇し",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「制覇」は大会やシリーズに使う語で、「タイトルを制覇する」という組み合わせは座りが悪い。",
+   "suggestion": "ダブルタイトルを初めて獲得し",
+   "confidence": 0.4
+  }
+ ]
+}

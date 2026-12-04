@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "当面して",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「当面する」は「直面する」の意味では今の書き言葉として定着しておらず、何を指すか取りにくい。",
+   "suggestion": "直面して",
+   "confidence": 0.55
+  },
+  {
+   "quote": "言い知れぬ衝動を受けた",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「衝動を受ける」は直訳調の組み合わせで、日本語では「衝動に駆られる」「衝撃を受ける」などと言う。",
+   "suggestion": "言い知れぬ衝撃を受けた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "没表情な",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「没表情」は一般的でない語で、標準の「無表情」で足りる。",
+   "suggestion": "無表情な",
+   "confidence": 0.6
+  },
+  {
+   "quote": "恐怖と絶望の毒気みたいなものを放射している",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「毒気を放射する」は普段見かけない比喩の組み合わせで、何を指すかがぼやける。",
+   "suggestion": "恐怖と絶望の毒気のようなものを放っている",
+   "confidence": 0.4
+  },
+  {
+   "quote": "上半身にまとまってる",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「まとまる」は衣服を身につける意味では使わず、「まとう」の誤りに見えて意味が取りにくい。",
+   "suggestion": "上半身にまとってる",
+   "confidence": 0.55
+  },
+  {
+   "quote": "恐怖と絶望の毒気を吐きつける呆けた眼だ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「毒気を吐きつける」は前の比喩の繰り返しで、あまり見かけない語の組み合わせになっている。",
+   "suggestion": "恐怖と絶望の毒気を放つ呆けた眼だ",
+   "confidence": 0.35
+  }
+ ]
+}

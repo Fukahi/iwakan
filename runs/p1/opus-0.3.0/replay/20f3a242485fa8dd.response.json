@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "自然に紛れる不自然さ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「自然に紛れる」という言い回しは一般的でなく、何を指すのかがはっきりしない。",
+   "suggestion": "目立たない不自然さ",
+   "confidence": 0.65
+  },
+  {
+   "quote": "同時に何本動かすかを指定する",
+   "category": "L1",
+   "severity": 1,
+   "reason": "技術文では「並列数」が標準の用語なのに、日常語に言い換えている。",
+   "suggestion": "並列数を指定する",
+   "confidence": 0.55
+  },
+  {
+   "quote": "判定役にした判定を",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直後の「判定し」と合わせて「判定」が短い間に3回続き、くどい。",
+   "suggestion": "判定役にした実行を",
+   "confidence": 0.45
+  },
+  {
+   "quote": "比べ方で一つ注意があります",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「比べ方で注意がある」は書き言葉としてあまり使わない組み合わせで、少しぎこちない。",
+   "suggestion": "比較にあたって一点注意があります",
+   "confidence": 0.4
+  },
+  {
+   "quote": "足しました",
+   "category": "L1",
+   "severity": 1,
+   "reason": "オプションについては「追加」が標準の用語で、「足す」は平易にしすぎている。",
+   "suggestion": "追加しました",
+   "confidence": 0.4
+  }
+ ]
+}

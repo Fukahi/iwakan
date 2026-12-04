@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "結果を決まった場所にためておく機能",
+   "category": "L1",
+   "severity": 2,
+   "reason": "技術的な作業報告では「保存」が標準の用語で、「決まった場所にためておく」は平易にしすぎていて回りくどい。",
+   "suggestion": "結果を所定の場所に保存する機能",
+   "confidence": 0.65
+  },
+  {
+   "quote": "外れが多かったのは",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「外れ」が「採点から外れたもの」を指すのか「予測の外れ」を指すのかがはっきりしない。",
+   "suggestion": "採点から外れたものが多かったのは",
+   "confidence": 0.5
+  },
+  {
+   "quote": "Claude が入れた不自然さ195件",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「不自然さを入れる」という言い方は一般的でなく、何を数えているのかが分かりにくい。",
+   "suggestion": "Claude が入れた不自然な箇所195件",
+   "confidence": 0.4
+  },
+  {
+   "quote": "第2周の基準",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価の回を「周」と呼ぶのは一般的でなく、何を指すのかが曖昧。",
+   "suggestion": "第2ラウンドの基準",
+   "confidence": 0.35
+  }
+ ]
+}

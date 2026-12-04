@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "生きていることができ",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜していることができる」はやや翻訳調で回りくどい。",
+   "suggestion": "生きていられ",
+   "confidence": 0.5
+  }
+ ]
+}

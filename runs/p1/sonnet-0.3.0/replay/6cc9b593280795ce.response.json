@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "生きていることができ",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜ていることができる」は翻訳調で回りくどく、「生きられ」と言えば足りる。",
+   "suggestion": "生きられ",
+   "confidence": 0.4
+  }
+ ]
+}

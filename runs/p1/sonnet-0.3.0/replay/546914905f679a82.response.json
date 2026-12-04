@@ -1,0 +1,116 @@
+{
+ "findings": [
+  {
+   "quote": "Fable から、人手を使わない前提での設計が返ってきました。",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「Fable」は固有名としては通じるが、他の箇所とあわせて報告の入りが唐突で、返ってきた主体が曖昧。",
+   "suggestion": "Fable から、人手を使わない前提の設計案が返ってきました。",
+   "confidence": 0.2
+  },
+  {
+   "quote": "**人間の文での誤検出率:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "地の文の箇条書きに太字と記号を持ち込んでいる。",
+   "suggestion": "人間の文での誤検出率:",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**わざと入れた不自然さを拾えるか:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書き内に太字を持ち込んでいる。",
+   "suggestion": "わざと入れた不自然さを拾えるか:",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**人間の文とAIの文の区別:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書き内に太字を持ち込んでいる。",
+   "suggestion": "人間の文とAIの文の区別:",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**使えそうな人間の文章**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "見出し代わりの太字が文章中に混じっている。",
+   "suggestion": "使えそうな人間の文章",
+   "confidence": 0.3
+  },
+  {
+   "quote": "**自動改善が抜け道を見つけないための仕組み**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "見出し代わりの太字が文章中に混じっている。",
+   "suggestion": "自動改善が抜け道を見つけないための仕組み",
+   "confidence": 0.3
+  },
+  {
+   "quote": "抜け道を見つけない",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「抜け道を見つける」は自動改善の不正な最適化を指す比喩で、一般的な技術用語ではなく意味がぼやける。",
+   "suggestion": "指標だけを不正に良くしない",
+   "confidence": 0.45
+  },
+  {
+   "quote": "判定役とは別の系列",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「系列」は何を指すか（モデルの開発元・世代など）が曖昧。",
+   "suggestion": "判定に使うモデルとは開発元の異なる",
+   "confidence": 0.4
+  },
+  {
+   "quote": "手元での評価専用",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「手元」はローカル環境を指す口語的な言い方で、技術報告では曖昧。",
+   "suggestion": "ローカル環境での評価専用",
+   "confidence": 0.3
+  },
+  {
+   "quote": "手薄になる",
+   "category": "L3",
+   "severity": 1,
+   "reason": "データが少なく評価が弱くなることを指すが、「手薄」はやや曖昧な言い方。",
+   "suggestion": "十分に評価できない",
+   "confidence": 0.3
+  },
+  {
+   "quote": "同じテスト集合に合わせ込む問題を避けられる。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の文と同じ「〜できる」「避けられる」の文末が続き、単調になっている。",
+   "suggestion": "同じテスト集合への過剰適合も避けられます。",
+   "confidence": 0.3
+  },
+  {
+   "quote": "新しい版を採用するのは、上の指標と審査員による判定のどれも悪化せず、どれか1つがはっきり良くなったときだけ。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後の「〜です・ます」体の説明と、だ・である調の言い切りが混在している。",
+   "suggestion": "新しい版を採用するのは、上の指標と審査員による判定のどれも悪化せず、どれか1つがはっきり良くなったときだけです。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "agy の別セッションからは、まだ返事がありません。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「agy」は説明なしの略称で、何を指すか読み手に分からない。",
+   "suggestion": "別セッション（agy）からは、まだ返事がありません。",
+   "confidence": 0.35
+  },
+  {
+   "quote": "次の一手としては",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「次の一手」は将棋由来の比喩で、作業報告にはやや不自然。",
+   "suggestion": "次に",
+   "confidence": 0.3
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "苦い味で満腹して",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「苦い味」で「満腹する」という味覚の比喩の組み合わせが普段使われず、何を指すのかぼやけている。",
+   "suggestion": "苦い思いを噛みしめて",
+   "confidence": 0.6
+  },
+  {
+   "quote": "風々と",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「風々」という語は一般に使われず、踊り方の様子が曖昧。",
+   "suggestion": "ふらふらと",
+   "confidence": 0.55
+  },
+  {
+   "quote": "私の本体までも",
+   "category": "L3",
+   "severity": 1,
+   "reason": "人の性質や正体を指す「本体」は普通の言い方ではなく、何を指すか曖昧。",
+   "suggestion": "私の本性までも",
+   "confidence": 0.4
+  },
+  {
+   "quote": "僕は笹川のために取らない",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「考え方を取る」「〜のために取らない」は直訳調の連語で、意味が取りにくい。",
+   "suggestion": "僕は笹川のためにも採りたくない",
+   "confidence": 0.4
+  }
+ ]
+}

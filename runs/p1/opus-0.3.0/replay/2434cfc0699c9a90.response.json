@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "2019年未明より",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「未明」は夜明け前の時間帯を指す語で、年と組み合わせると意味が通らない。",
+   "suggestion": "2019年初頭より",
+   "confidence": 0.85
+  },
+  {
+   "quote": "常時シングルライダーの実施を行っている",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「実施を行う」は意味が重なっていて、名詞化した回りくどい言い方になっている。",
+   "suggestion": "常時シングルライダーを実施している",
+   "confidence": 0.7
+  },
+  {
+   "quote": "一方、",
+   "category": "D3",
+   "severity": 1,
+   "reason": "前の文と対比の関係がないのに「一方」でつないでいる。",
+   "suggestion": "ただし、",
+   "confidence": 0.5
+  }
+ ]
+}

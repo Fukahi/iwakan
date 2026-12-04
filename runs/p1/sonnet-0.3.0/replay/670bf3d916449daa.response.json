@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "ノスタルジックな雰囲気",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「懐かしい雰囲気」と日本語で言えるところをカタカナ語にしている。",
+   "suggestion": "懐かしい雰囲気",
+   "confidence": 0.3
+  }
+ ]
+}

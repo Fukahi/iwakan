@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "賛える日",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「たたえる」は「称える」「讃える」と書くのが普通で、「賛える」は一般的な表記ではない。",
+   "suggestion": "称える日",
+   "confidence": 0.4
+  }
+ ]
+}

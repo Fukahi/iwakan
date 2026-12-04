@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "了解です。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "本題に入る前の相づちで、報告の前置きになっている。",
+   "suggestion": "",
+   "confidence": 0.4
+  },
+  {
+   "quote": "**1周の手順と成果物:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文の箇条書きに太字とコロンの見出し記法を持ち込んでいる。",
+   "suggestion": "1周の手順と成果物については、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**dev/test の分け方:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きの項目に太字の見出し記法を持ち込んでいる。",
+   "suggestion": "dev/test の分け方については、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**改善が本物かの見分け方:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きの項目に太字の見出し記法を持ち込んでいる。",
+   "suggestion": "改善が本物かの見分け方については、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**周回を安く速くする工夫:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きの項目に太字の見出し記法を持ち込んでいる。",
+   "suggestion": "周回を安く速くする工夫については、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**線引き:**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "箇条書きの項目に太字の見出し記法を持ち込んでいる。",
+   "suggestion": "線引きについては、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "何回回せば効いたと言えるか",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価の反復については「何回試行すれば有意な改善と言えるか」のように標準的な言い方がある。",
+   "suggestion": "何回試行すれば改善に効果があったと言えるか",
+   "confidence": 0.35
+  },
+  {
+   "quote": "改善が本物か",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「本物」は改善の有効性を指す比喩として曖昧で、普段の報告では使わない。",
+   "suggestion": "改善が有意か",
+   "confidence": 0.5
+  },
+  {
+   "quote": "周回",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価と修正の反復を「周回」「1周」と言うのは一般的でなく、何を指すかがぼやける。",
+   "suggestion": "反復",
+   "confidence": 0.4
+  },
+  {
+   "quote": "Fable にはこの観点で答えをまとめ直すよう伝えました。agy の別セッションには、まだ実行していなければ質問に追記して、もう実行していれば追加の質問として agy に聞き、どちらの回答も全文送り返すよう頼みました。",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「まだ実行していなければ…、もう実行していれば…」の条件が入れ子になり、文が長くて読み取りにくい。",
+   "suggestion": "Fable には、この観点で答えをまとめ直すよう伝えました。agy の別セッションには、質問がまだ実行前なら追記し、実行済みなら追加の質問として送るよう頼み、どちらの回答も全文返すよう依頼しています。",
+   "confidence": 0.5
+  }
+ ]
+}

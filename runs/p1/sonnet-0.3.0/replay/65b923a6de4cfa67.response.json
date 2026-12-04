@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "判定役の決め方",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「判定役」は一般に使われない言い方で、何を指すのか（モデルなのか、CLIなのか）がぼやけている。",
+   "suggestion": "判定に使うモデルの決め方",
+   "confidence": 0.6
+  },
+  {
+   "quote": "私が API キーの話をしたのは",
+   "category": "S2",
+   "severity": 1,
+   "reason": "話し手は明らかなので、「私が」は省ける。",
+   "suggestion": "API キーの話をしたのは",
+   "confidence": 0.4
+  },
+  {
+   "quote": "ただ、一つ注意があります。",
+   "category": "D1",
+   "severity": 1,
+   "reason": "これから話す内容を予告するだけの前置きで、すぐ本題に入れる。",
+   "suggestion": "ただ、",
+   "confidence": 0.3
+  },
+  {
+   "quote": "Antigravity CLI を使う。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "前後がです・ます体なのに、番号付きの項目だけ常体で文体が混在している。",
+   "suggestion": "Antigravity CLI を使います。",
+   "confidence": 0.3
+  }
+ ]
+}

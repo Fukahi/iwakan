@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "結いて留めて",
+   "category": "L3",
+   "severity": 2,
+   "reason": "リボンで靴下を留める動作に「結いて」は使わず、「結んで」が普通で、語の選び方が不自然。",
+   "suggestion": "結んで留めて",
+   "confidence": 0.5
+  },
+  {
+   "quote": "噎っぽい朝",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「噎っぽい」は一般的な語ではなく、朝の様子を指すのか曖昧で何を表すか分かりにくい。",
+   "suggestion": "靄っぽい朝",
+   "confidence": 0.5
+  },
+  {
+   "quote": "不幸の骨頂",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「骨頂」は「愚の骨頂」など決まった組み合わせで使う語で、「不幸の骨頂」は定着した表現ではない。",
+   "suggestion": "愚の骨頂",
+   "confidence": 0.5
+  },
+  {
+   "quote": "娘は孤し児で",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文節でも主語が「娘は」で、同じ主語を続けて繰り返している。",
+   "suggestion": "孤し児で",
+   "confidence": 0.35
+  }
+ ]
+}

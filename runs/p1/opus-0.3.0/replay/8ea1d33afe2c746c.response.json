@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "当たり外れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「当たり外れ」は運や品質のばらつきを言う語で、検出結果の評価に使うと意味がぼやける。",
+   "suggestion": "検出の成否",
+   "confidence": 0.5
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価に使うモデルを指す一般的な言い方ではない造語で、「評価モデル」などの定着した言い方がある。",
+   "suggestion": "評価モデル",
+   "confidence": 0.4
+  },
+  {
+   "quote": "規則で不自然さを入れた文",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「不自然さを入れる」は普段見かけない語の組み合わせで、何をしたのかが少し伝わりにくい。",
+   "suggestion": "規則に従って不自然な表現を埋め込んだ文",
+   "confidence": 0.35
+  }
+ ]
+}

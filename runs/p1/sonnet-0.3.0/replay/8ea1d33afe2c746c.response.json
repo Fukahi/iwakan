@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "**主な列**\n- `text_kind`：文の種類。",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャットの文章に太字や箇条書きの記号を持ち込んでいて、書式が過剰になっている。",
+   "suggestion": "主な列は次のとおりです。`text_kind` は文の種類で、",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**妥当性を見るなら、ここから**\n1. **`text_kind = human` で絞る。**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "見出し風の太字と番号付きリストが、会話調の報告に持ち込まれている。",
+   "suggestion": "妥当性を見るなら、まず `text_kind = human` で絞ってください。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "正当な指摘か言いがかりかを見るのに一番向いています。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「言いがかり」は判定結果の評価として強く、意味が少しぼやけた言い回しになっている。",
+   "suggestion": "正当な指摘か不当な指摘かを見るのに一番向いています。",
+   "confidence": 0.3
+  },
+  {
+   "quote": "当たり外れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「当たり外れ」は運の良し悪しを指す語で、指摘が合っていたかどうかを表す語として曖昧。",
+   "suggestion": "的中したかどうか",
+   "confidence": 0.3
+  }
+ ]
+}

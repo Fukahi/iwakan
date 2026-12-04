@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "カリンの机",
+   "category": "L3",
+   "severity": 1,
+   "reason": "家具の素材を指す語をカタカナで書いており、人名とも取れて何を指すのか曖昧になっている。",
+   "suggestion": "花梨の机",
+   "confidence": 0.3
+  }
+ ]
+}

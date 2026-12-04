@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "条件を入れた質問",
+   "category": "L3",
+   "severity": 1,
+   "reason": "質問に条件を「入れる」という言い方は書き言葉としてあまり使わず、「加える」「付ける」が自然。",
+   "suggestion": "条件を加えた質問",
+   "confidence": 0.5
+  },
+  {
+   "quote": "1周の自動化の流れ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「1周」が何の一巡を指すのかがはっきりせず、意味がぼやけている。",
+   "suggestion": "1サイクルを自動で回す流れ",
+   "confidence": 0.45
+  },
+  {
+   "quote": "あなたの承認",
+   "category": "S2",
+   "severity": 1,
+   "reason": "相手に向けた報告なので、承認するのが誰かは明らかで、「あなたの」は省ける。",
+   "suggestion": "承認",
+   "confidence": 0.5
+  },
+  {
+   "quote": "届いたら",
+   "category": "L3",
+   "severity": 1,
+   "reason": "何が届くのかが書かれておらず、承認の依頼なのか回答なのかが曖昧。",
+   "suggestion": "承認の確認が届いたら",
+   "confidence": 0.5
+  }
+ ]
+}

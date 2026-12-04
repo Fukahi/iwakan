@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "工期は1731年から1741年まで費やした",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「工期は」を主語にして「費やした」で受けており、主語と述語の組み合わせがかみ合っていない。",
+   "suggestion": "1731年から1741年まで10年を費やした",
+   "confidence": 0.75
+  },
+  {
+   "quote": "大きく改築し工期は",
+   "category": "S3",
+   "severity": 1,
+   "reason": "読点がないまま主語の違う二つの節がつながり、一文が読みにくい。",
+   "suggestion": "大きく改築し、工期は",
+   "confidence": 0.6
+  },
+  {
+   "quote": "火事を出して",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「火事を出す」は出火元の責任を感じさせる口語的な言い方で、建物の被災を述べる説明文では「火災で」が普通。",
+   "suggestion": "火災で",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ホテルに客室を提供してきた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "屋敷が「ホテルに客室を提供する」という関係が分かりにくく、何を指すのかが曖昧。",
+   "suggestion": "現在はホテルとしても利用されている",
+   "confidence": 0.65
+  },
+  {
+   "quote": "強い思い入れを寄せてきた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「思い入れ」は「寄せる」とは結びつかず、「思いを寄せる」「関心を寄せる」が定着した言い方。",
+   "suggestion": "強い関心を寄せてきた",
+   "confidence": 0.75
+  },
+  {
+   "quote": "密告を繰り返し行い",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜を行う」で名詞を動詞化した硬い言い回しになっている。",
+   "suggestion": "繰り返し密告し",
+   "confidence": 0.45
+  }
+ ]
+}

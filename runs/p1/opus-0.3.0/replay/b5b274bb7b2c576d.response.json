@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "評価に使うモデルを指す語として一般的でない造語風の言い回しで、何を指すかがやや曖昧。",
+   "suggestion": "判定モデル",
+   "confidence": 0.45
+  },
+  {
+   "quote": "書き手は、まず Claude（Sonnet と Opus）です",
+   "category": "L3",
+   "severity": 1,
+   "reason": "続きを生成させるモデルを「書き手」と呼んでいて、人間の書き手と紛らわしい。",
+   "suggestion": "続きを書かせるモデルは、まず Claude（Sonnet と Opus）です",
+   "confidence": 0.35
+  }
+ ]
+}

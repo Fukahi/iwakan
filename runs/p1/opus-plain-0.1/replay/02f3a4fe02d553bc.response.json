@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "チャンピオdecisionシップ",
+   "category": "L4",
+   "severity": 3,
+   "reason": "「チャンピオンシップ」の中に英単語「decision」が紛れ込んでいて、語として成り立っていない。",
+   "suggestion": "チャンピオンシップ",
+   "confidence": 0.95
+  },
+  {
+   "quote": "大韓サッカー協会（KFA）傘下で運営する",
+   "category": "S1",
+   "severity": 2,
+   "reason": "リーグは運営する側ではなく運営される側なので、能動形のままだと主語と述語が合わない。",
+   "suggestion": "大韓サッカー協会（KFA）の傘下で運営される",
+   "confidence": 0.7
+  },
+  {
+   "quote": "盛んに行なわれてはいたが",
+   "category": "R2",
+   "severity": 1,
+   "reason": "同じ文章の中で「行なわれ」と「行われ」が混在しており、送り仮名がそろっていない。",
+   "suggestion": "盛んに行われてはいたが",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ホーム＆アウェーの2試合制",
+   "category": "R2",
+   "severity": 1,
+   "reason": "前の段落では「ホームアンドアウェー」と書いており、表記がそろっていない。",
+   "suggestion": "ホームアンドアウェーの2試合制",
+   "confidence": 0.5
+  }
+ ]
+}

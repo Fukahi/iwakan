@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "遙かの以前から",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「遙か以前」とは言うが「遙かの以前」という連語は定着しておらず、不自然に響く。",
+   "suggestion": "遙か以前から",
+   "confidence": 0.4
+  }
+ ]
+}

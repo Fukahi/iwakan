@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "強いトラクション性能を発揮する",
+   "category": "L2",
+   "severity": 1,
+   "reason": "トラクション性能には「高い」を使うのが普通で、「強い」は英語の strong traction の直訳的な組み合わせに聞こえる。",
+   "suggestion": "高いトラクション性能を発揮する",
+   "confidence": 0.5
+  },
+  {
+   "quote": "泥をトレッドから排出する性能が大きくなる",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「性能」には「高くなる」「向上する」を使うのが自然で、「大きくなる」は不自然な組み合わせ。",
+   "suggestion": "泥をトレッドから排出する性能が高くなる",
+   "confidence": 0.5
+  },
+  {
+   "quote": "トレッドの節は大きく",
+   "category": "L3",
+   "severity": 2,
+   "reason": "タイヤの専門文脈で「節」は一般的な用語ではなく、何を指すかが曖昧。標準的には「ブロック」などを使う。",
+   "suggestion": "トレッドのブロックは大きく",
+   "confidence": 0.55
+  },
+  {
+   "quote": "泥の地形に対応した",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「泥の地形」は普段見かけない言い回しで、「泥濘地」などの方が自然。",
+   "suggestion": "泥濘地に対応した",
+   "confidence": 0.35
+  }
+ ]
+}

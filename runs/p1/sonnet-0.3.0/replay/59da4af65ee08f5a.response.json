@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "agy の回答が届きました。**Fable の案と骨格は同じで、agy の指摘を受けてゴールに条件を3つ足すことを勧めます。**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字記法を持ち込んでいる。",
+   "suggestion": "agy の回答が届きました。Fable の案と骨格は同じで、agy の指摘を受けてゴールに条件を3つ足すことを勧めます。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "## 一致している点",
+   "category": "D4",
+   "severity": 1,
+   "reason": "短い報告に見出し記法を何段も持ち込んでいる。",
+   "suggestion": "一致している点",
+   "confidence": 0.4
+  },
+  {
+   "quote": "- **正解データ:** 人間の文を",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書きの各項目に太字の見出し語を付けていて、記号が過剰。",
+   "suggestion": "- 正解データは、人間の文を",
+   "confidence": 0.5
+  },
+  {
+   "quote": "改善役には中身を見せず",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「中身」が何を指すのか（テスト集合の内容か判定基準か）が曖昧。",
+   "suggestion": "改善役にはテスト集合の内容を見せず",
+   "confidence": 0.5
+  },
+  {
+   "quote": "dev への合わせ込みを見張る",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「合わせ込み」「見張る」が口語的で、過学習の検出という標準の言い方を避けている。",
+   "suggestion": "dev への過学習を検出する",
+   "confidence": 0.5
+  },
+  {
+   "quote": "改善役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "一般に使われない役割名の造語で、何を指すかが曖昧。",
+   "suggestion": "改善を担当するモデル",
+   "confidence": 0.4
+  },
+  {
+   "quote": "見落としの率は全体ではなく、分類ごとに測って平均する。",
+   "category": "L1",
+   "severity": 1,
+   "reason": "評価指標では「再現率」が標準の用語で、「見落としの率」は平易化しすぎ。",
+   "suggestion": "再現率は全体ではなく、分類ごとに測って平均する。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "拾えた",
+   "category": "L1",
+   "severity": 1,
+   "reason": "検出の評価文脈では「検出できた」が標準で、「拾う」は平易化しすぎ。",
+   "suggestion": "検出できた",
+   "confidence": 0.35
+  },
+  {
+   "quote": "数字はまだ仮置きで、最初の1周で現状を測ってから確定します。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「1周」が何の単位か曖昧で、直前の「3周連続」との関係も分かりにくい。",
+   "suggestion": "数字はまだ仮置きで、最初の1回の評価で現状を測ってから確定します。",
+   "confidence": 0.25
+  }
+ ]
+}

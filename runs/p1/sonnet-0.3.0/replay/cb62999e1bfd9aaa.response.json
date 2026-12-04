@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "冠スポンサーとして付き",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「冠スポンサーが付く」が自然で、「として付く」は組み合わせが不自然。",
+   "suggestion": "冠スポンサーが付き",
+   "confidence": 0.4
+  },
+  {
+   "quote": "行なわれている",
+   "category": "S3",
+   "severity": 1,
+   "reason": "同じ本文中で「行なわれ」と「行われ」の表記が混在している。",
+   "suggestion": "行われている",
+   "confidence": 0.3
+  }
+ ]
+}

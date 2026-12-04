@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "秀吉使いに向い",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「秀吉使い」は一般的な語ではなく、誰が誰に向かったのかが読み取りにくい。",
+   "suggestion": "秀吉は使者に向い",
+   "confidence": 0.5
+  },
+  {
+   "quote": "踏々と芝ふみ鳴らし",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「踏々と」は見かけない擬態表現で、「芝ふみ鳴らし」と意味が重なり、何をしているのかがぼやける。",
+   "suggestion": "芝を踏み鳴らし",
+   "confidence": 0.5
+  }
+ ]
+}

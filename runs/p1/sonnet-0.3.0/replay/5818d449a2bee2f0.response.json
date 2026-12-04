@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "「ええ。「ええ。",
+   "category": "D4",
+   "severity": 2,
+   "reason": "開きかぎ括弧が重複しており、記号の誤りで読みが引っかかる。",
+   "suggestion": "「ええ。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "人形の息を指先で聞いて来た",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「息を指先で聞く」は普段見かけない語の組み合わせで、何を指すかがやや曖昧。",
+   "suggestion": "人形の息づかいを指先で感じ取って来た",
+   "confidence": 0.35
+  }
+ ]
+}

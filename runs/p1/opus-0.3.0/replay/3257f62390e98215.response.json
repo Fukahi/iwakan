@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "窓の framing にも",
+   "category": "L4",
+   "severity": 3,
+   "reason": "文語調の地の文に英語がそのまま混ざっていて、文体が崩れている。",
+   "suggestion": "窓の框にも",
+   "confidence": 0.95
+  },
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞が二つ重なっていて、つなぎが不自然。",
+   "suggestion": "が、",
+   "confidence": 0.85
+  }
+ ]
+}

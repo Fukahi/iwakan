@@ -1,0 +1,108 @@
+{
+ "findings": [
+  {
+   "quote": "## 使えるデータ",
+   "category": "D4",
+   "severity": 2,
+   "reason": "チャット調の報告文に見出し記法が持ち込まれている。",
+   "suggestion": "使えるデータは次のとおりです。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "## このデータで言えること",
+   "category": "D4",
+   "severity": 2,
+   "reason": "報告文に見出し記法が持ち込まれている。",
+   "suggestion": "このデータで言えるのは次の点です。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**0.3.0 と 0.4.0 は同じ精度。**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "文中に太字記法が持ち込まれている。",
+   "suggestion": "0.3.0 と 0.4.0 は同じ精度です。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "**自然に紛れた不自然さで弱い分類**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文中に太字記法が持ち込まれている。",
+   "suggestion": "自然に紛れた不自然さで弱い分類",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**0**（1,000字あたり）",
+   "category": "D4",
+   "severity": 1,
+   "reason": "表のセルに太字記法が持ち込まれている。",
+   "suggestion": "0（1,000字あたり）",
+   "confidence": 0.4
+  },
+  {
+   "quote": "差はない。0.4.0 は指摘が6%少なく",
+   "category": "R2",
+   "severity": 2,
+   "reason": "だ・である体と、です・ます体が混在している。",
+   "suggestion": "差はありません。0.4.0 は指摘が6%少なく",
+   "confidence": 0.6
+  },
+  {
+   "quote": "判定はかなり安定している。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "だ・である体の文が、です・ます体の文の間に混在している。",
+   "suggestion": "判定はかなり安定しています。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "小説では慎重すぎる。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "だ・である体と、です・ます体が混在している。",
+   "suggestion": "小説では慎重すぎます。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "判定役は gemini-4-neon-medium だけ。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的でない言い回しで、判定を行うモデルを指すことが曖昧。",
+   "suggestion": "判定に使ったモデルは gemini-4-neon-medium だけです。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "Gemini の枠が戻ったら",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「枠が戻る」は何を指すか曖昧な言い回しで、利用枠・クォータとするほうが明確。",
+   "suggestion": "Gemini の利用枠が回復したら",
+   "confidence": 0.4
+  },
+  {
+   "quote": "次の改善の的は L1 ではなく",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「改善の的」は普段使わない比喩的な言い回しで、「対象」のほうが自然。",
+   "suggestion": "次の改善の対象は L1 ではなく",
+   "confidence": 0.5
+  },
+  {
+   "quote": "10%前後からなら少ない件数でも改善が判定しやすい",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「10%前後から」が何の値を指すのか分かりにくい。",
+   "suggestion": "再現率が10%前後と低い状態からなら、少ない件数でも改善を判定しやすい",
+   "confidence": 0.5
+  },
+  {
+   "quote": "プロンプトの改善が効いたかを判定するには足りません。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "何が足りないのかが省略されていて、意味がやや取りにくい。",
+   "suggestion": "プロンプトの改善が効いたかを判定するにはデータが足りません。",
+   "confidence": 0.3
+  }
+ ]
+}

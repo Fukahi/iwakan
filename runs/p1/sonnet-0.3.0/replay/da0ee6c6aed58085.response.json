@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "時間変動する気泡の半径について解くことができる",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができる」と「〜について解く」が重なる翻訳調の言い方で、「解ける」で足りる。",
+   "suggestion": "時間変動する気泡の半径を解ける",
+   "confidence": 0.45
+  },
+  {
+   "quote": "ジョン・ウィリアム・ストラット (第3代レイリー男爵)によって初めて求められ",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「によって〜られ」の不要な受動態が続き、翻訳調になっている。",
+   "suggestion": "ジョン・ウィリアム・ストラット (第3代レイリー男爵)が初めて導き",
+   "confidence": 0.4
+  },
+  {
+   "quote": "気泡半径を動的パラメータとして完全に第一原理で求められる",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の「derive from first principles」「dynamic parameter」を直訳した語の組み合わせで、方程式を「求める」という言い方も不自然。",
+   "suggestion": "気泡半径を時間とともに変化する変数として、第一原理から導出できる",
+   "confidence": 0.4
+  }
+ ]
+}

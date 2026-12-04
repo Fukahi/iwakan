@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "技術革新的",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の technological を無理に訳した語で、「社会的、政治的」と並べる形容語として日本語では使わない。",
+   "suggestion": "技術的",
+   "confidence": 0.75
+  },
+  {
+   "quote": "拡大的な覚書",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の extended をそのまま訳した組み合わせで、「拡大的な覚書」という言い方は日本語に定着していない。",
+   "suggestion": "長大な覚書",
+   "confidence": 0.7
+  },
+  {
+   "quote": "自ら自己教育する",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「自ら」と「自己」が重なっていて、言い回しがくどい。",
+   "suggestion": "独学する",
+   "confidence": 0.6
+  },
+  {
+   "quote": "この本の大筋の流れは、",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「流れは〜に充てられている」は主語と述語が噛み合わず、翻訳調でねじれた構文になっている。",
+   "suggestion": "この本の大部分は、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "彼の青春時代の思惑",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「思惑」は下心や見込みを指す語で、青年期の考えや志という意味では使わない。",
+   "suggestion": "彼が青春時代に抱いていた考え",
+   "confidence": 0.5
+  },
+  {
+   "quote": "つまりアダムズの成人になってからの人生とほぼ一致している",
+   "category": "S1",
+   "severity": 1,
+   "reason": "主語が抜けて前の文と論理的につながっておらず、「成人になってからの人生と一致」という言い方も直訳調。",
+   "suggestion": "この時期は、アダムズが成人してからの人生とほぼ重なる",
+   "confidence": 0.55
+  },
+  {
+   "quote": "そのため、彼は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "主語が明らかな文脈で「彼は」を繰り返していて、翻訳調になっている。",
+   "suggestion": "そのため、",
+   "confidence": 0.4
+  }
+ ]
+}

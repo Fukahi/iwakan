@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "助成された",
+   "category": "L3",
+   "severity": 1,
+   "reason": "傾向が強まる意味なら「助長」が一般的で、「助成」は資金援助などを指す語なので意味がずれて見える。",
+   "suggestion": "助長された",
+   "confidence": 0.4
+  }
+ ]
+}

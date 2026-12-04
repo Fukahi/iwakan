@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "**傾向の違い**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "報告文に太字の見出しを持ち込んでいる。",
+   "suggestion": "傾向の違い",
+   "confidence": 0.5
+  },
+  {
+   "quote": "**指摘する種類:**",
+   "category": "D4",
+   "severity": 1,
+   "reason": "箇条書きの冒頭に太字とコロンの見出しを付けていて、文章の流れから浮いている。",
+   "suggestion": "指摘する種類は、",
+   "confidence": 0.45
+  },
+  {
+   "quote": "判定役",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「判定役」は一般的な用語ではなく、LLMを判定に使う場合は「判定モデル」などが通じやすい。",
+   "suggestion": "判定モデル",
+   "confidence": 0.5
+  },
+  {
+   "quote": "規則で入れた不自然さ",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「規則で入れた」が何を指すのか曖昧で、規則に基づいて人工的に挿入した不自然さだと読み取りにくい。",
+   "suggestion": "規則に基づいて人為的に挿入した不自然さ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "見出しの残り",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「残り」は取り込み時に除去しきれなかった要素を指す語として一般的でなく、「残骸」「混入」などが自然。",
+   "suggestion": "見出しの混入",
+   "confidence": 0.4
+  }
+ ]
+}
