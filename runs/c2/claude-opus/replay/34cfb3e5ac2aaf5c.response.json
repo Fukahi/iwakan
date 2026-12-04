@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "彼女は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前で「ジルバーバウアーの妻」と主語が示されているので、「彼女は」と代名詞で言い直さなくても通じる。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}

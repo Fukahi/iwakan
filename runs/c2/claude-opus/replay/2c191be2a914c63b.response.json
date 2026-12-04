@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "ご質問ありがとうございます。それでは、ご質問の内容について詳しく説明していきます。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "お礼とこれから話す内容の予告が前置きになっていて、本題に入るまでが遠い。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "説明していきます。",
+   "category": "R2",
+   "severity": 1,
+   "reason": "冒頭はです・ます体だが、本文は「歌人。」「なった。」などだ・である体で、文体が混在している。",
+   "suggestion": "説明する。",
+   "confidence": 0.55
+  },
+  {
+   "quote": "脚注\n参考文献\n関連項目",
+   "category": "D4",
+   "severity": 2,
+   "reason": "中身のない見出しが本文の末尾に残っていて、文章として不自然。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "和歌に対する強い情熱から",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「強い関心」に続いてまた「強い」を使っており、同じ語の繰り返しが単調。",
+   "suggestion": "和歌への情熱から",
+   "confidence": 0.4
+  }
+ ]
+}

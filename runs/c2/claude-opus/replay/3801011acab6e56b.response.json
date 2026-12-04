@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "何物も這入って来なかったのです。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "だ・である体で書かれた地の文に、ここだけです・ます体の文末が入っている。",
+   "suggestion": "何物も這入って来なかったのである。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 1,
+   "reason": "同じ意味の逆接の接続詞「が」と「だが」が続いていて、くどい。",
+   "suggestion": "だが",
+   "confidence": 0.45
+  }
+ ]
+}

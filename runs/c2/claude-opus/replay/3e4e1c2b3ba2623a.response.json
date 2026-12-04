@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**ヨイヨイヨイヨイ**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "引用した唄の歌詞の途中に、地の文にはない太字の記号が入っている。",
+   "suggestion": "ヨイヨイヨイヨイ",
+   "confidence": 0.85
+  }
+ ]
+}

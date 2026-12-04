@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "その妻である彼女は",
+   "category": "S2",
+   "severity": 2,
+   "reason": "直前に「ジルバーバウアーの妻も」とあるので、「その妻である彼女は」と同じ人物を言い直す必要がない。",
+   "suggestion": "妻は",
+   "confidence": 0.8
+  },
+  {
+   "quote": "との質問に対しては",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「〜との質問に彼は」「〜と言う質問に対しては」「〜との質問に対しては」と同じ型の文が続き、単調になっている。",
+   "suggestion": "と問われると",
+   "confidence": 0.45
+  },
+  {
+   "quote": "脚注\n注釈\n出典\n参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の後に、中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

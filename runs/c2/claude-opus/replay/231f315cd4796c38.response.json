@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "重要（important）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の「重要」で意味が通じるのに、不要な英語を括弧で添えている。",
+   "suggestion": "重要",
+   "confidence": 0.9
+  }
+ ]
+}

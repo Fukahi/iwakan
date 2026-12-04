@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "俳優対観察者であることの異なる効果",
+   "category": "L2",
+   "severity": 3,
+   "reason": "英語の actor-observer をそのまま訳している。社会心理学では「行為者－観察者」が定着した用語で、「俳優」では意味が通りにくい。",
+   "suggestion": "行為者と観察者の立場による違い",
+   "confidence": 0.9
+  },
+  {
+   "quote": "考慮されていません。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後がだ・である体なのに、この文だけです・ます体になっている。",
+   "suggestion": "考慮されていない。",
+   "confidence": 0.85
+  },
+  {
+   "quote": "**合意性情報**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "論述の地の文に、マークダウンの太字記号が持ち込まれている。",
+   "suggestion": "合意性情報",
+   "confidence": 0.85
+  },
+  {
+   "quote": "共変動モデル",
+   "category": "L1",
+   "severity": 1,
+   "reason": "次の段落の「共変モデル」と表記が揺れている。帰属理論では「共変モデル」が標準の用語。",
+   "suggestion": "共変モデル",
+   "confidence": 0.6
+  },
+  {
+   "quote": "提供する。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "前の文が「指摘した」と過去形なのに、ここだけ現在形で、先行研究の紹介として時制がそろっていない。",
+   "suggestion": "提供した。",
+   "confidence": 0.45
+  }
+ ]
+}

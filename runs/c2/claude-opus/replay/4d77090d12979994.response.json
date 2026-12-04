@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "1972年に入った4カ月間に",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の「the first four months of 1972」を直訳した言い回しで、日本語では「入った4カ月間」とは言わない。",
+   "suggestion": "1972年の最初の4カ月間に",
+   "confidence": 0.75
+  },
+  {
+   "quote": "国内での売れた数が",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「での売れた数」は助詞のつながりがぎこちなく、書き言葉では「国内販売台数」が定着している。",
+   "suggestion": "国内販売台数が",
+   "confidence": 0.8
+  },
+  {
+   "quote": "消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「lose appeal to consumers」の直訳で、商品が購買欲を失うという語の組み合わせは不自然。",
+   "suggestion": "消費者の支持を失い続け",
+   "confidence": 0.75
+  },
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「played a dubious role」の直訳で、「疑わしい舵取り」は何を言いたいのか分かりにくい。",
+   "suggestion": "危うい舵取りを担っていた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "別の事由でも",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「事由」は法律文書でよく使う語で、社史の記述には合わない。",
+   "suggestion": "別の理由でも",
+   "confidence": 0.6
+  },
+  {
+   "quote": "10億DMの利益を享受することとなった",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「enjoyed a profit」の直訳で、日本語では利益を「享受する」とはあまり言わない。",
+   "suggestion": "10億DMの利益を計上した",
+   "confidence": 0.75
+  },
+  {
+   "quote": "ライディング采配の下で",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「采配」を名詞に直接つなげて「〜采配の下で」とする言い方は定着していない。",
+   "suggestion": "ライディングの指揮の下で",
+   "confidence": 0.6
+  },
+  {
+   "quote": "北アメリカ市場に導入された",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「introduced to the market」の直訳で、新車を市場に出すときは「投入」「発売」と言うのが普通。",
+   "suggestion": "北米市場に投入された",
+   "confidence": 0.65
+  },
+  {
+   "quote": "会社があまりにも長い期間ビートルに頼りきりだった後に襲った破産の危機からフォルクスワーゲン社を救った救世主となった",
+   "category": "S1",
+   "severity": 2,
+   "reason": "長い修飾節が名詞にかかる翻訳調の構文で、「救った救世主」と同じ意味の語も重なっている。",
+   "suggestion": "長年ビートルに頼りきりだったために陥った経営危機から、フォルクスワーゲン社を救う存在となった",
+   "confidence": 0.7
+  },
+  {
+   "quote": "出典・参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

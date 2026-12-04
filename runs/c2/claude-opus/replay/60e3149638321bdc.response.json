@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "元女性アイドル歌手です。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "以降の本文はだ・である体なのに、冒頭の一文だけがです・ます体になっている。",
+   "suggestion": "元女性アイドル歌手である。",
+   "confidence": 0.85
+  },
+  {
+   "quote": "レギュラー出演を行う等の",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「出演を行う」は動作名詞に「行う」を付けた硬い言い回しで、「出演する」で足りる。",
+   "suggestion": "レギュラー出演する等の",
+   "confidence": 0.55
+  },
+  {
+   "quote": "アーティスト歌手に転向する",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「アーティスト歌手」は一般的な言い方ではなく、何への転向なのかがはっきりしない。",
+   "suggestion": "アーティスト路線に転向する",
+   "confidence": 0.45
+  },
+  {
+   "quote": "二児（長男と次男の2人）の母",
+   "category": "D2",
+   "severity": 1,
+   "reason": "「二児」と言ったあとで、括弧内に「2人」とまた人数を書いている。",
+   "suggestion": "二児（長男と次男）の母",
+   "confidence": 0.4
+  }
+ ]
+}

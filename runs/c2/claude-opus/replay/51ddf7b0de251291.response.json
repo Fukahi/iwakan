@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "島の主要かつほぼ唯一の経済活動はリゾート施設に結びついている",
+   "category": "S1",
+   "severity": 2,
+   "reason": "英語の「be tied to」を直訳したような無生物主語の構文で、日本語として硬く不自然。",
+   "suggestion": "島の経済活動は、ほぼリゾート施設の運営に限られている",
+   "confidence": 0.7
+  },
+  {
+   "quote": "実用的な測地学における最初に達成された事業",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「first achievement of practical geodesy」を直訳したような語の並びで、修飾関係が分かりにくい。",
+   "suggestion": "実用的な測地事業として最初の成果",
+   "confidence": 0.7
+  },
+  {
+   "quote": "その場所が赤道直下であることを示すモニュメント",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「その場所が」は関係節を直訳したような言い方で、なくても意味が通じる。",
+   "suggestion": "赤道直下であることを示すモニュメント",
+   "confidence": 0.5
+  },
+  {
+   "quote": "付近の島嶼における基礎となる測地網の設定と爾後の三角法による測量",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「における」「となる」「による」と連体修飾が重なっていて、翻訳調で読みにくい。",
+   "suggestion": "付近の島々の基準となる測地網の設定とその後の三角測量",
+   "confidence": 0.5
+  }
+ ]
+}

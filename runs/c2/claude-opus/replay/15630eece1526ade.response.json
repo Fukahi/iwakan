@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "評価（evaluation）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で十分に通じる「評価」に、不要な英語が括弧で添えられている。",
+   "suggestion": "評価",
+   "confidence": 0.9
+  },
+  {
+   "quote": "記録することが可能",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することが可能」は翻訳調で回りくどい。",
+   "suggestion": "記録できる",
+   "confidence": 0.6
+  }
+ ]
+}

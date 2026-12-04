@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "関係（relationship）ない",
+   "category": "L4",
+   "severity": 3,
+   "reason": "小説の地の文に不要な英語の併記が括弧で挟まり、語の流れと作品の文体を壊している。",
+   "suggestion": "関係ない",
+   "confidence": 0.9
+  }
+ ]
+}

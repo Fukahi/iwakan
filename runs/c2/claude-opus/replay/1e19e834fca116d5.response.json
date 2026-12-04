@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "最も保存状態の良い傑作です。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "だ・である体の文章の中で、この文だけがです・ます体で終わっている。",
+   "suggestion": "最も保存状態の良い傑作である。",
+   "confidence": 0.9
+  },
+  {
+   "quote": "慣例的な葬儀の宴",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の ritual funeral feast を直訳した語の組み合わせで、日本語としてなじまない。",
+   "suggestion": "儀礼的な葬送の宴",
+   "confidence": 0.6
+  },
+  {
+   "quote": "素晴らしい馬が描かれていて",
+   "category": "L2",
+   "severity": 1,
+   "reason": "magnificent horses の直訳調で、解説文で「素晴らしい馬」とは言いにくい。",
+   "suggestion": "見事な馬が描かれていて",
+   "confidence": 0.5
+  },
+  {
+   "quote": "古代には、トラキア人の首都セウトポリス近郊にも位置していた。",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「〜にも位置していた」は翻訳調で、「も」が何に対して付いているのかも分かりにくい。",
+   "suggestion": "古代には、トラキア人の首都セウトポリスの近くにあった。",
+   "confidence": 0.65
+  },
+  {
+   "quote": "この墓地は紀元前4世紀",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文も「この墓地は」で始まっていて、主語が繰り返されている。",
+   "suggestion": "紀元前4世紀",
+   "confidence": 0.55
+  },
+  {
+   "quote": "（テンプレート内の画像参照）",
+   "category": "D4",
+   "severity": 2,
+   "reason": "編集用テンプレートについての注記が、本文に残っている。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "登録基準",
+   "category": "D4",
+   "severity": 2,
+   "reason": "本文の後ろに、中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.55
+  }
+ ]
+}

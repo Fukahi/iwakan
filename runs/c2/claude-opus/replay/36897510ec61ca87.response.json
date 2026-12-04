@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "古代には、トラキア人の首都セウトポリス近郊にも位置していた。",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「にも位置していた」は翻訳調で、何に加えて位置していたのかもはっきりしない。",
+   "suggestion": "古代には、トラキア人の首都セウトポリスの近くにあった。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "この墓地は紀元前4世紀",
+   "category": "S2",
+   "severity": 1,
+   "reason": "直前の文も「この墓地は」で始まっており、主語を繰り返す必要がない。",
+   "suggestion": "紀元前4世紀",
+   "confidence": 0.6
+  },
+  {
+   "quote": "慣例的な葬儀の宴における",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語の \"ritual funeral feast\" を直訳した組み合わせで、日本語では見かけない。",
+   "suggestion": "葬送の儀礼として行われた宴に臨む",
+   "confidence": 0.65
+  },
+  {
+   "quote": "素晴らしい馬が描かれていて目を惹くが",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「素晴らしい馬」は \"splendid horses\" の直訳調で、解説文としては主観的で浮いている。",
+   "suggestion": "見事な馬の姿も目を引くが",
+   "confidence": 0.5
+  },
+  {
+   "quote": "（テンプレート内の画像参照）",
+   "category": "D4",
+   "severity": 1,
+   "reason": "元のページのレイアウトを前提にした注記で、この本文の中では何を指すのか分からない。",
+   "suggestion": "",
+   "confidence": 0.55
+  },
+  {
+   "quote": "登録基準",
+   "category": "D4",
+   "severity": 1,
+   "reason": "続く内容がないまま見出しだけが地の文の末尾に残っている。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}

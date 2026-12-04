@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "水まわりの設備の指導",
+   "category": "L1",
+   "severity": 2,
+   "reason": "「水まわり」は台所や浴室などの住宅設備を指す日常語で、国連の発展途上国支援の文脈では「上下水道施設」などの標準的な用語が使われる。",
+   "suggestion": "上下水道施設の技術指導",
+   "confidence": 0.7
+  },
+  {
+   "quote": "日本提案をISO標準に登録させた",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「ISO standard」の直訳で、日本語では「ISO規格」とし、「規格として採択させた」と言うのが一般的である。",
+   "suggestion": "日本提案をISO規格として採択させた",
+   "confidence": 0.6
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "経験（experience）を積む為に",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の「経験」で意味が通じるのに、英語を括弧で添えている。",
+   "suggestion": "経験を積むために",
+   "confidence": 0.9
+  },
+  {
+   "quote": "得点ランキング2位につける程返り咲いた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「〜につける程返り咲いた」は語のつながりがぎこちなく、何から復活したのかもぼやけている。",
+   "suggestion": "得点ランキング2位につけるまでに復調した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "合計20得点の活躍をした",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「4得点の活躍を見せ」と「活躍」が続いていて、くどい。",
+   "suggestion": "シーズン合計20得点を挙げた",
+   "confidence": 0.65
+  },
+  {
+   "quote": "計4回の大会で得点を記録している選手である",
+   "category": "S3",
+   "severity": 1,
+   "reason": "主語が本人なのに、文末に「選手である」を付けていて冗長だ。",
+   "suggestion": "計4回の大会で得点を記録している",
+   "confidence": 0.45
+  }
+ ]
+}
