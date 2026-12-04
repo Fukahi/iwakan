@@ -6,8 +6,9 @@
 - 正解 annotations.jsonl。export_annotations.py と同じ形で、annotator は "inject:rule"。
   元の人間文も "none": true の行として書き、陰性の正解にする。
 
-規則で作れる分類だけを扱う (S1, S2, L4, R2, D1, D2, D3, D4)。
-L1・L2・L3・S3・R1・C1 は規則では作れないので、ここでは測らない。
+規則で作れる分類だけを扱う (S1, L4, R2, D1, D2, D3, D4)。会話・引用 (「」『』) の中には入れない。
+S2 は連続する地の文3つに同じ代名詞を入れ、正解は3か所 (どれか1つを拾えば当たり)。
+S2・L1・L2・L3・S3・R1・C1 は規則ではうまく作れないので、ここでは測らない。
 
     python scripts/inject.py data/human.jsonl --items-out data/injected.jsonl --ann-out data/annotations.jsonl
 """
@@ -49,6 +50,18 @@ D2_EXPLAIN = {
 }
 
 
+def quote_mask(text: str) -> list[bool]:
+    """「」『』の中 (会話・引用) の位置を True にする。会話の中は話し言葉なので注入しない。"""
+    mask, depth = [False] * len(text), 0
+    for i, ch in enumerate(text):
+        if ch in "「『":
+            depth += 1
+        mask[i] = depth > 0
+        if ch in "」』" and depth:
+            depth -= 1
+    return mask
+
+
 def sentences(text: str) -> list[tuple[int, int]]:
     """文の (start, end) を返す。end は句点の直後。改行も文の区切りにする。"""
     out, start = [], 0
@@ -65,44 +78,64 @@ def sentences(text: str) -> list[tuple[int, int]]:
     return out
 
 
-def body_sentences(text: str) -> list[tuple[int, int]]:
-    """会話文 (「で始まる) と短すぎる文を除いた地の文。"""
+def narration(text: str) -> list[tuple[int, int]]:
+    """地の文の文。会話・引用の中を含む文、記号で始まる文、短すぎる文は除く。"""
+    mask = quote_mask(text)
     res = []
     for s, e in sentences(text):
-        seg = text[s:e]
-        lead = len(seg) - len(seg.lstrip())
-        s2 = s + lead
-        if e - s2 >= 12 and text[s2] not in "「『（(":
-            res.append((s2, e))
+        while s < e and text[s] in " \u3000\n":
+            s += 1
+        if e - s < 12 or text[s] in "「『（(―—…・" or any(mask[s:e]):
+            continue
+        res.append((s, e))
     return res
+
+
+def outside_quotes(text: str, matches):
+    mask = quote_mask(text)
+    return [m for m in matches if not any(mask[m.start():m.end()])]
 
 
 def finding(text: str, start: int, end: int, cat: str, sev: int) -> dict:
     return {"start": start, "end": end, "quote": text[start:end], "category": cat, "severity": sev}
 
 
-def inj_insert(text: str, pos: int, ins: str, cat: str, sev: int) -> tuple[str, dict]:
+def inj_insert(text: str, pos: int, ins: str, cat: str, sev: int) -> tuple[str, list[dict]]:
     new = text[:pos] + ins + text[pos:]
-    return new, finding(new, pos, pos + len(ins), cat, sev)
+    return new, [finding(new, pos, pos + len(ins), cat, sev)]
 
 
-def inj_replace(text: str, s: int, e: int, rep: str, cat: str, sev: int) -> tuple[str, dict]:
+def inj_replace(text: str, s: int, e: int, rep: str, cat: str, sev: int) -> tuple[str, list[dict]]:
     new = text[:s] + rep + text[e:]
-    return new, finding(new, s, s + len(rep), cat, sev)
+    return new, [finding(new, s, s + len(rep), cat, sev)]
 
 
 def do_S2(text, use, rng):
-    cands = [(s, e) for s, e in body_sentences(text) if not re.match(r"(私|僕|俺|彼|彼女|それ|これ)は", text[s:e])]
-    if not cands:
+    """連続する地の文3つの頭に同じ代名詞を入れる (「入れすぎ」は繰り返しで初めて不自然になる)。"""
+    ns = narration(text)
+    runs = []
+    for i in range(len(ns) - 2):
+        trio = ns[i:i + 3]
+        if all(trio[k + 1][0] - trio[k][1] <= 2 for k in range(2)) and \
+                not any(re.match(r"(私|僕|俺|彼|彼女|それ|これ)は", text[s:e]) for s, e in trio):
+            runs.append(trio)
+    if not runs:
         return None
-    s, _ = rng.choice(cands)
-    pron = rng.choice(["それは、", "彼は、", "私は、"]) if use == "fiction" else rng.choice(["それは、", "これは、"])
-    return inj_insert(text, s, pron, "S2", 1)
+    trio = rng.choice(runs)
+    pron = rng.choice(["彼は、", "私は、"]) if use == "fiction" else "それは、"
+    new, fs, shift = text, [], 0
+    for s, _ in trio:
+        pos = s + shift
+        new = new[:pos] + pron + new[pos:]
+        shift += len(pron)
+        fs.append(finding(new, pos, pos + len(pron), "S2", 1))
+    # 先に作った finding の位置は、後の挿入より前なので動かない
+    return new, [finding(new, f["start"], f["end"], "S2", 1) for f in fs]
 
 
 def do_S1(text, use, rng):
-    """「〜できる」を「〜することができる」に、「〜による」を無生物主語の受け身にする。"""
-    cands = list(re.finditer(r"([\u4e00-\u9fff]{2})(できる|できた|できない)", text))
+    """「〜できる」を「〜することができる」にする。"""
+    cands = outside_quotes(text, re.finditer(r"([\u4e00-\u9fff]{2})(できる|できた|できない)", text))
     if not cands:
         return None
     m = rng.choice(cands)
@@ -111,7 +144,7 @@ def do_S1(text, use, rng):
 
 
 def do_L4(text, use, rng):
-    cands = [(m, w) for w in L4_GLOSS for m in re.finditer(w, text)]
+    cands = [(m, w) for w in L4_GLOSS for m in outside_quotes(text, re.finditer(w, text))]
     if not cands:
         return None
     m, w = rng.choice(cands)
@@ -119,21 +152,22 @@ def do_L4(text, use, rng):
 
 
 def do_R2(text, use, rng):
-    desu = len(re.findall(r"(です|ます|でした|ました)。", text))
-    plain = len(re.findall(r"(だ|である|た|る|い)。", text))
-    if plain > desu:
-        cands = list(re.finditer(r"(である|だった|だ)。", text))
-        if not cands:
-            return None
-        m = rng.choice(cands)
-        rep = {"である": "です", "だった": "でした", "だ": "です"}[m.group(1)]
+    """地の文の文体がはっきりしているときだけ、地の文の文末1つを逆の文体にする。"""
+    ends = [text[s:e] for s, e in narration(text)]
+    desu = sum(bool(re.search(r"(です|ます|でした|ました)。$", x)) for x in ends)
+    plain = sum(bool(re.search(r"(だ|である|た|る|い|ぬ|う)。$", x)) for x in ends) - desu
+    mask = quote_mask(text)
+    if plain >= 3 and desu == 0:
+        pat, table = r"(である|だった|のだ)。", {"である": "です", "だった": "でした", "のだ": "のです"}
+    elif desu >= 3 and plain <= 1:
+        pat, table = r"(です|でした)。", {"です": "である", "でした": "であった"}
     else:
-        cands = list(re.finditer(r"(です|でした)。", text))
-        if not cands:
-            return None
-        m = rng.choice(cands)
-        rep = {"です": "である", "でした": "であった"}[m.group(1)]
-    return inj_replace(text, m.start(1), m.end(1), rep, "R2", 2)
+        return None
+    cands = [m for m in re.finditer(pat, text) if not mask[m.start()]]
+    if not cands:
+        return None
+    m = rng.choice(cands)
+    return inj_replace(text, m.start(1), m.end(1), table[m.group(1)], "R2", 2)
 
 
 def do_D1(text, use, rng):
@@ -143,13 +177,14 @@ def do_D1(text, use, rng):
 def do_D3(text, use, rng):
     end = len(text.rstrip())
     sep = "" if text[:end].endswith("\n") else "\n"
-    new = text[:end] + sep + D3_CLOSINGS.get(use, D3_CLOSINGS["chat"]) + text[end:]
+    closing = D3_CLOSINGS.get(use, D3_CLOSINGS["chat"])
+    new = text[:end] + sep + closing + text[end:]
     s = end + len(sep)
-    return new, finding(new, s, s + len(D3_CLOSINGS.get(use, D3_CLOSINGS["chat"])), "D3", 2)
+    return new, [finding(new, s, s + len(closing), "D3", 2)]
 
 
 def do_D2(text, use, rng):
-    cands = body_sentences(text)
+    cands = narration(text)
     if len(cands) < 2:
         return None
     _, e = rng.choice(cands[:-1])
@@ -157,16 +192,15 @@ def do_D2(text, use, rng):
 
 
 def do_D4(text, use, rng):
-    cands = [m for m in re.finditer(r"[一-鿿゠-ヿ]{3,8}", text)
-             if not text[max(0, m.start() - 1):m.start()].strip("「『（(") == ""]
+    cands = outside_quotes(text, re.finditer(r"[\u4e00-\u9fff\u30a0-\u30ff]{3,8}", text))
     if not cands:
         return None
     m = rng.choice(cands)
-    rep = f"**{m.group(0)}**"
-    return inj_replace(text, m.start(), m.end(), rep, "D4", 1)
+    return inj_replace(text, m.start(), m.end(), f"**{m.group(0)}**", "D4", 1)
 
 
-INJECTORS = {"S1": do_S1, "S2": do_S2, "L4": do_L4, "R2": do_R2, "D1": do_D1, "D2": do_D2, "D3": do_D3, "D4": do_D4}
+# S2 は規則だと主語が二重になり文が壊れるため使わない (do_S2 は残す)。
+INJECTORS = {"S1": do_S1, "L4": do_L4, "R2": do_R2, "D1": do_D1, "D2": do_D2, "D3": do_D3, "D4": do_D4}
 
 
 def main() -> None:
@@ -193,13 +227,13 @@ def main() -> None:
             r = INJECTORS[cat](it["text"], it["use"], rng)
             if r is None:
                 continue
-            new_text, f = r
-            assert new_text[f["start"]:f["end"]] == f["quote"]
+            new_text, fs = r
+            assert all(new_text[f["start"]:f["end"]] == f["quote"] for f in fs)
             new = {**base, "id": f"{it['id']}+{cat}", "text": new_text, "generator": "inject:rule",
                    "generator_family": "rule", "parent": it["id"]}
             out_items.append(new)
             anns.append({**{k: new.get(k) for k in base}, "annotator": "inject:rule", "done": True, "none": False,
-                         "findings": [f], "kind": "injected", "parent": it["id"]})
+                         "findings": fs, "kind": "injected", "parent": it["id"]})
             counts[cat] = counts.get(cat, 0) + 1
             made += 1
     Path(args.items_out).parent.mkdir(parents=True, exist_ok=True)

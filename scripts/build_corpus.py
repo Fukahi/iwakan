@@ -1,6 +1,6 @@
 """人間が書いた日本語を取り込み、評価用の items.jsonl を作る (人手なし)。
 
-- tech: 日本語 Wikipedia のランダム記事。2022-01-01 より前の版の本文段落 (CC BY-SA 4.0)。
+- tech: 日本語 Wikipedia のランダム記事の本文段落 (CC BY-SA 4.0)。既定は HF の 2023-11 ダンプ、--wiki-source api で 2022-01-01 より前の版。
 - fiction: 青空文庫の新字新仮名・著作権なし・日本の小説 (NDC 913) の一節 (パブリックドメイン)。
 
 どちらも生成 AI が広まる前の文なので「自然な文 (陰性)」として扱う。
@@ -168,6 +168,36 @@ def wiki_items(n: int, rng: random.Random, dev_ratio: float, on_item=None) -> li
     return items
 
 
+HF_ROWS = "https://datasets-server.huggingface.co/rows?dataset=wikimedia/wikipedia&config=20231101.ja&split=train"
+
+
+def wiki_hf_items(n: int, rng: random.Random, dev_ratio: float, skip: set | None = None) -> list[dict]:
+    """Hugging Face の wikimedia/wikipedia (20231101.ja) からランダムに取る。API 版より速いが、
+    2023-11 時点の版なので 2022 年以降の編集を含みうる (記録に残すこと)。"""
+    total = json.loads(get(f"{HF_ROWS}&offset=0&length=1"))["num_rows_total"]
+    items: list[dict] = []
+    while len(items) < n:
+        off = rng.randrange(total - 10)
+        for r in json.loads(get(f"{HF_ROWS}&offset={off}&length=10"))["rows"]:
+            row = r["row"]
+            iid = f"wiki-{row['id']}"
+            if len(items) >= n or iid in (skip or ()):
+                continue
+            paras = [p for p in row["text"].split("\n\n") if "\n" not in p.strip()]  # 見出しや一覧を除く
+            chunks = [c for c in merge_blocks(paras) if ok_japanese(c)]
+            if not chunks:
+                continue
+            items.append({
+                "id": iid, "use": "tech", "scene": None, "text": rng.choice(chunks),
+                "source": row["url"], "title": row["title"],
+                "generator": "human", "generator_family": "human", "license": "CC BY-SA 4.0 (Wikipedia 2023-11-01 dump)",
+                "split": split_of(iid, dev_ratio),
+            })
+            print(f"wiki-hf {len(items)}/{n} {row['title']}", file=sys.stderr)
+            break  # 近い行は似た記事なので、1回に1件だけ取る
+    return items
+
+
 def aozora_items(n: int, rng: random.Random, dev_ratio: float, skip: set | None = None) -> list[dict]:
     z = zipfile.ZipFile(io.BytesIO(get(AOZORA_INDEX)))
     rows = list(csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8-sig")))[1:]
@@ -223,6 +253,8 @@ def main() -> None:
     ap.add_argument("--aozora", type=int, default=150)
     ap.add_argument("--dev-ratio", type=float, default=0.4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--wiki-source", choices=["hf", "api"], default="hf",
+                    help="hf: HF の 2023-11 ダンプ (速い)。api: 2022 年より前の版を API で取る (429 で遅い)")
     ap.add_argument("--out", default="data/human.jsonl")
     args = ap.parse_args()
     rng = random.Random(args.seed)
@@ -246,7 +278,9 @@ def main() -> None:
     n_wiki = sum(1 for d in existing.values() if d["use"] == "tech")
     if args.aozora > n_aoz:
         save(aozora_items(args.aozora - n_aoz, rng, args.dev_ratio, skip=set(existing)))
-    if args.wiki > n_wiki:
+    if args.wiki > n_wiki and args.wiki_source == "hf":
+        save(wiki_hf_items(args.wiki - n_wiki, rng, args.dev_ratio, skip=set(existing)))
+    elif args.wiki > n_wiki:
         wiki_items(args.wiki - n_wiki, rng, args.dev_ratio, on_item=lambda d: save([d]))
     print(f"{len(existing)} items -> {out}", file=sys.stderr)
 
