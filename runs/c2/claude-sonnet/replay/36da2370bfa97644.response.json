@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D3",
+   "severity": 3,
+   "reason": "百科事典調の記述の途中に、内容のない定型的なつなぎ・まとめが挟まり、文体も「です・ます」に変わって場面を壊している。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後の「だ・である」調の記述の中で、この一文だけ「です・ます」体になっている。",
+   "suggestion": "",
+   "confidence": 0.7
+  },
+  {
+   "quote": "脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "陳独秀の報告の重苦しさとは裏腹の騒がしさだった。",
+   "category": "D2",
+   "severity": 2,
+   "reason": "直前の描写から伝わる対比を、地の文でわざわざ解説している。",
+   "suggestion": "",
+   "confidence": 0.8
+  },
+  {
+   "quote": "彼の骸はすでに苛酷に滲んだ苦悩は去って",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「苛酷に滲んだ苦悩」という語の組み合わせが不自然で、何を指すのか分かりにくい。",
+   "suggestion": "彼の骸からは、すでに苛酷な苦悩の色は消えて",
+   "confidence": 0.4
+  },
+  {
+   "quote": "人々は死を嘔吐して",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「死を嘔吐する」は普段見かけない比喩で、何を指すのかが曖昧。",
+   "suggestion": "人々は死にむかついて",
+   "confidence": 0.3
+  }
+ ]
+}

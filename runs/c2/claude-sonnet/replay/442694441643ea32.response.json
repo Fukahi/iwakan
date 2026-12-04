@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**愛知産業**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号（Markdown の強調）が持ち込まれている。",
+   "suggestion": "愛知産業",
+   "confidence": 0.85
+  }
+ ]
+}

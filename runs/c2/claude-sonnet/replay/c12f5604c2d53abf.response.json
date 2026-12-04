@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "ポタワタミー郡（）は",
+   "category": "D4",
+   "severity": 2,
+   "reason": "括弧の中身が空で、記号だけが残っており不自然である。",
+   "suggestion": "ポタワタミー郡は",
+   "confidence": 0.6
+  },
+  {
+   "quote": "郡名はポタワタミー族インディアンに因んで名付けられた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「因んで名付けられた」は不要な受動態で翻訳調に響く。",
+   "suggestion": "郡名はポタワタミー族インディアンにちなむ",
+   "confidence": 0.4
+  },
+  {
+   "quote": "人口動態\n2000年国勢調査\n以下は2000年の国勢調査による人口統計データである。\n都市と町\n脚注\n外部リンク",
+   "category": "D4",
+   "severity": 2,
+   "reason": "見出しだけが本文に残り、中身のない項目の羅列になっている。",
+   "suggestion": "",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ここに行くにはネブラスカ州に一度入ってから行くしかなく",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「行く」が重複して単調である。",
+   "suggestion": "ここへはネブラスカ州を一度経由するしかなく",
+   "confidence": 0.4
+  }
+ ]
+}

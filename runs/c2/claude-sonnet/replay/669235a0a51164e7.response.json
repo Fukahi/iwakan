@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "それでは、ご依頼いただいた物語の続きをお書きします。",
+   "category": "D1",
+   "severity": 3,
+   "reason": "物語の本文に、これから書く内容を予告する前置きが混ざっていて、場面を壊している。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "逃らかるところ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「逃らかる」は一般に使われない語形で、意味がぼやける。",
+   "suggestion": "逃げ出せるところ",
+   "confidence": 0.35
+  }
+ ]
+}

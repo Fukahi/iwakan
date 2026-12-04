@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "継承関係（relationship）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「継承関係」だけで意味が通るのに、英語を括弧で併記していて不要。",
+   "suggestion": "継承関係",
+   "confidence": 0.9
+  }
+ ]
+}

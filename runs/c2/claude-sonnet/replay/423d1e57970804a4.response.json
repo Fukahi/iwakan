@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "交う中",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「交う」は単独ではあまり使われず、「通ううち」などの意味が取りにくい。",
+   "suggestion": "通ううち",
+   "confidence": 0.35
+  },
+  {
+   "quote": "でかでかしい",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「でかでかしい」は一般的でない形で、「けばけばしい」「でかでかとした」などと比べて座りが悪い。",
+   "suggestion": "けばけばしい",
+   "confidence": 0.3
+  }
+ ]
+}

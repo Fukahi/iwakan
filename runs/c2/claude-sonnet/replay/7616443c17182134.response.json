@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "特徴（feature）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で言える語に英語を括弧で添えている。",
+   "suggestion": "特徴",
+   "confidence": 0.85
+  },
+  {
+   "quote": "全長を約12m伸ばされると共に機関が強化され",
+   "category": "S1",
+   "severity": 2,
+   "reason": "不要な受動態で、主語（本艦）と述語のつながりがぎこちない。",
+   "suggestion": "全長を約12m伸ばすと共に機関を強化し",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ニクローズ式水管缶を42基を搭載した",
+   "category": "S3",
+   "severity": 1,
+   "reason": "助詞「を」が重複していて不自然。",
+   "suggestion": "ニクローズ式水管缶42基を搭載した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "一段のみとれ探照灯台が配置された",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「とれ」は誤記で、文の切れ目もなく意味が通りにくい。",
+   "suggestion": "一段のみとされ、探照灯台が配置された",
+   "confidence": 0.6
+  },
+  {
+   "quote": "前述通り",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「前述のとおり」の助詞が抜けた不自然な形で、翻訳調でもある。",
+   "suggestion": "前述のとおり",
+   "confidence": 0.5
+  },
+  {
+   "quote": "片舷6基計12基を配置した",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「12門」「配置され」と文末や主語がずれ、同じ内容を繰り返している。",
+   "suggestion": "片舷6基ずつ計12基を配置している",
+   "confidence": 0.45
+  },
+  {
+   "quote": "船体中央部に等間隔で配置され片舷6基計12基を配置した",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「配置され」と「配置した」が一文に混在し、受動と能動が混ざって冗長。",
+   "suggestion": "船体中央部に片舷6基ずつ等間隔で配置されている",
+   "confidence": 0.55
+  }
+ ]
+}

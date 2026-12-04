@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "所持することができるアイテム",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができる」は翻訳調で、「所持できる」で足りる。",
+   "suggestion": "所持できるアイテム",
+   "confidence": 0.6
+  },
+  {
+   "quote": "パスワードで記録することが可能",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することが可能」は硬い翻訳調の言い方で、「記録できる」が自然。",
+   "suggestion": "パスワードで記録できる",
+   "confidence": 0.6
+  },
+  {
+   "quote": "得点の概念があり",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「概念がある」は無生物主語的な言い回しで、ゲームの説明としてはやや不自然。",
+   "suggestion": "得点制で",
+   "confidence": 0.4
+  },
+  {
+   "quote": "評価は以下の通り、18.2点（満30点）となっている",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「以下の通り」と言いながら直後に数値が1つあるだけで、何を指すのか対応が合っていない。",
+   "suggestion": "評価は18.2点（満30点）となっている",
+   "confidence": 0.35
+  }
+ ]
+}

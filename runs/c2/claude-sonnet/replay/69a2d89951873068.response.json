@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "冷たい夜気によって頬が触れられた",
+   "category": "S1",
+   "severity": 2,
+   "reason": "無生物主語に近い不要な受動態で、翻訳調になっている。",
+   "suggestion": "冷たい夜気が頬に触れた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "半夜の相手の女",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「半夜の相手」は一般にあまり使われない言い回しで、何を指すかがぼやける。",
+   "suggestion": "一夜の相手の女",
+   "confidence": 0.4
+  },
+  {
+   "quote": "その群から圏外に出てる",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「群から」と「圏外に出る」の組み合わせが据わりが悪く、意味がぼやける。",
+   "suggestion": "その群から外れてる",
+   "confidence": 0.4
+  },
+  {
+   "quote": "端然と坐っていた、子供が真赤な顔で眠っていた。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "読点で二つの文をつないでいて、文の切れ目が不自然。",
+   "suggestion": "端然と坐っていた。子供が真赤な顔で眠っていた。",
+   "confidence": 0.35
+  }
+ ]
+}

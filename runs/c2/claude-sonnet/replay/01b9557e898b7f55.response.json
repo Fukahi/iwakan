@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "補完数直線",
+   "category": "L2",
+   "severity": 2,
+   "reason": "英語 extended real line の誤訳的な直訳で、標準の数学用語は「拡大実数直線」である。",
+   "suggestion": "拡大実数直線",
+   "confidence": 0.6
+  },
+  {
+   "quote": "同様の完備化を考えることができる",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができる」は翻訳調で、「考えられる」で足りる。",
+   "suggestion": "同様の完備化を考えられる",
+   "confidence": 0.35
+  },
+  {
+   "quote": "より大きな完全加法族に取り換えることにしばしば利用される",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物主語の受動態で翻訳調であり、「取り換える」も不自然である。",
+   "suggestion": "より大きな完全加法族へ拡張するのにしばしば用いられる",
+   "confidence": 0.35
+  }
+ ]
+}

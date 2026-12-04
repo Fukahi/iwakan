@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "**聖武天皇**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "百科事典風の地の文に、太字のマークダウン記号が紛れ込んでいる。",
+   "suggestion": "聖武天皇",
+   "confidence": 0.85
+  },
+  {
+   "quote": "行政\n歴代村長\n交通\n脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "中身のない見出し語だけが本文末に並んでいて、文章として不自然。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

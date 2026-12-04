@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**隅田川**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号が持ち込まれており、物語の文章として不自然である。",
+   "suggestion": "隅田川",
+   "confidence": 0.9
+  }
+ ]
+}

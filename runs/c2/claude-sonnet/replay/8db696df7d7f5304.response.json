@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "対外方針に変化が生じている直後の10月には、",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「〜している直後」は時間関係が不自然で、一文に事象を詰め込みすぎて読みにくい。",
+   "suggestion": "対外方針に変化が生じた。その直後の10月には、",
+   "confidence": 0.6
+  },
+  {
+   "quote": "これら動向の中で、",
+   "category": "L2",
+   "severity": 1,
+   "reason": "英語の \"in the midst of these developments\" のような直訳調で、助詞も欠けて不自然。",
+   "suggestion": "こうした動向を受けて、",
+   "confidence": 0.45
+  },
+  {
+   "quote": "存在したとする見方としなかったとする見方とで分かれている",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「見方」の繰り返しで冗長で読みにくい。",
+   "suggestion": "存在したとする説と、なかったとする説に分かれている",
+   "confidence": 0.5
+  },
+  {
+   "quote": "緊張は極度に高まっており、両国の関係は危うい状態だった。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "同じ内容を言い換えて重ねており冗長で、「極度に」「危うい状態」も硬さにばらつきがある。",
+   "suggestion": "緊張は極度に高まっていた。",
+   "confidence": 0.4
+  }
+ ]
+}

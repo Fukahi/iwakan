@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**ライト級**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "一覧の項目名の中で、ライト級だけに太字の記号が持ち込まれていて不自然。",
+   "suggestion": "ライト級",
+   "confidence": 0.85
+  }
+ ]
+}

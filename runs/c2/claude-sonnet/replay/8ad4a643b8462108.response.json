@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "初戦果です",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後の文が「である」調の常体なのに、ここだけ「です」の敬体になっていて文体が混在している。",
+   "suggestion": "初戦果である",
+   "confidence": 0.85
+  },
+  {
+   "quote": "被弾15発を受けながら",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「被弾」にすでに受ける意味があり、「受ける」と重なっている。",
+   "suggestion": "15発被弾しながら",
+   "confidence": 0.4
+  }
+ ]
+}

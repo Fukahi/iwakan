@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "僅か1票差を持って",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「を持って」は「をもって」の誤用的表記で、手段・限度を表す「をもって」を直訳的に当てており不自然。「1票差で」が自然。",
+   "suggestion": "僅か1票差で",
+   "confidence": 0.6
+  },
+  {
+   "quote": "野田は重点政策エリアの中心を阪神から西部へシフト。",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「エリア」「シフト」は日本語で言えるカタカナ語で、体言止めとも相まって百科事典の文体に合わない。",
+   "suggestion": "野田は重点政策地域の中心を阪神から西部へ移した。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "新京の町づくりをダブらせ",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「ダブらせ」は口語的なカタカナ語で、百科事典的な文章に合わない。",
+   "suggestion": "重ね合わせ",
+   "confidence": 0.6
+  },
+  {
+   "quote": "処女地に",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「処女地」は書き言葉として定着してはいるが、現在は「未開の地」などが一般的で違和感がある。",
+   "suggestion": "未開の地に",
+   "confidence": 0.3
+  },
+  {
+   "quote": "それは以下のようなエピソードで知られる。",
+   "category": "L4",
+   "severity": 1,
+   "reason": "「エピソード」は「逸話」と言える語で、また「それは」が指す内容も曖昧。",
+   "suggestion": "次のような逸話で知られる。",
+   "confidence": 0.45
+  },
+  {
+   "quote": "表玄関として神戸港を控え申し分ない",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「港を控える」は英語的な連語に近く、「神戸港を控え」で後続との繋がりも分かりにくい。",
+   "suggestion": "表玄関となる神戸港があり、申し分ない",
+   "confidence": 0.35
+  },
+  {
+   "quote": "神戸の間に横たわる鉄拐山",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「神戸の間」では何と何の間か不明で意味が通りにくい。",
+   "suggestion": "神戸との間に横たわる鉄拐山",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ずらり並んだ",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「ずらりと並んだ」とするのが自然で、助詞の脱落が口語的。",
+   "suggestion": "ずらりと並んだ",
+   "confidence": 0.4
+  },
+  {
+   "quote": "再び輝きを増した",
+   "category": "L3",
+   "severity": 2,
+   "reason": "構想に「輝き」を用いる比喩が事典的な記述にそぐわず、何を指すか曖昧。",
+   "suggestion": "再び評価されるようになった",
+   "confidence": 0.55
+  },
+  {
+   "quote": "構想は完全に宙に浮いた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "慣用句ではあるが、事典的な記述としては比喩的で曖昧。",
+   "suggestion": "構想は頓挫した",
+   "confidence": 0.35
+  }
+ ]
+}

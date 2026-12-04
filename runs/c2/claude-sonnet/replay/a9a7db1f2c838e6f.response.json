@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "成功（success）した",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「成功」の直後に英語を括弧で添えていて、文章の調子にも合わず不要である。",
+   "suggestion": "成功した",
+   "confidence": 0.9
+  }
+ ]
+}

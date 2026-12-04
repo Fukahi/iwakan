@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "僅か1票差を持って",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「差をもって」は手段・理由の「をもって」の誤用気味で、「1票差で」と言う方が自然。",
+   "suggestion": "僅か1票差で",
+   "confidence": 0.5
+  },
+  {
+   "quote": "重点政策エリアの中心を阪神から西部へシフト",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「エリア」「シフト」は日本語で言える語のカタカナ化で、伝記的な文章に合わない。",
+   "suggestion": "重点政策地域の中心を阪神から西部へ移した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "ダブらせ",
+   "category": "L4",
+   "severity": 2,
+   "reason": "口語的なカタカナ語で、伝記の書き言葉として不自然。",
+   "suggestion": "重ね合わせ",
+   "confidence": 0.7
+  },
+  {
+   "quote": "処女地に",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「処女地」は比喩的で、現在の書き言葉では「未開の地」の方が一般的。",
+   "suggestion": "未開の地に",
+   "confidence": 0.3
+  },
+  {
+   "quote": "港の後背地として理想的な新都市建設を夢見る。",
+   "category": "S3",
+   "severity": 1,
+   "reason": "過去の叙述の中で文末だけが現在形に変わり、時制・文体が混在している。",
+   "suggestion": "港の後背地として理想的な新都市建設を夢見た。",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ずらり並んだ",
+   "category": "L3",
+   "severity": 1,
+   "reason": "口語的な擬態語で、堅い伝記調の文体になじまない。",
+   "suggestion": "名を連ねた",
+   "confidence": 0.4
+  },
+  {
+   "quote": "構想は完全に宙に浮いた",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「戦争の激化と共に〜となった」から続く長い叙述の末尾が慣用句で締められ、文体が揺れる。",
+   "suggestion": "構想は頓挫した",
+   "confidence": 0.3
+  },
+  {
+   "quote": "再び輝きを増した",
+   "category": "L3",
+   "severity": 1,
+   "reason": "構想が「輝きを増す」という比喩は、事実を述べる伝記文としては意味がぼやける。",
+   "suggestion": "再評価された",
+   "confidence": 0.4
+  }
+ ]
+}

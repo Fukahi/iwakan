@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "残りの5機の指揮が蝶野によって執られた",
+   "category": "S1",
+   "severity": 2,
+   "reason": "不要な受動態で、「指揮が執られた」は翻訳調で回りくどい。",
+   "suggestion": "残りの5機を蝶野が指揮した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "被弾15発を受けながら",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「被弾」にすでに受ける意味があり、「受ける」と重なって冗長になっている。",
+   "suggestion": "15発被弾しながら",
+   "confidence": 0.5
+  }
+ ]
+}

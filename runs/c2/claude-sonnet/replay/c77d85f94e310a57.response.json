@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "計画（plan）通り",
+   "category": "L4",
+   "severity": 3,
+   "reason": "日本語で言える語に英語を括弧で併記しており、時代小説の地の文として場を壊している。",
+   "suggestion": "計画通り",
+   "confidence": 0.95
+  },
+  {
+   "quote": "そして、魚心堂が尾行している。",
+   "category": "L1",
+   "severity": 1,
+   "reason": "時代小説の地の文で「尾行」は硬い漢語で、冒頭の「後を尾けている」との語の揺れもあり浮いている。",
+   "suggestion": "そして、魚心堂があとを尾けている。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "知識の喧嘩屋の店",
+   "category": "L3",
+   "severity": 1,
+   "reason": "何を指すか曖昧な比喩的な呼称だが、固有の屋号・異名の可能性もある。",
+   "suggestion": "知識の喧嘩屋の店",
+   "confidence": 0.15
+  }
+ ]
+}

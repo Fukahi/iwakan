@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "額を拭きに手を上げたとき",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「拭きに手を上げる」は動作の目的の言い方として落ち着かず、「拭おうと」のほうが自然。",
+   "suggestion": "額を拭おうと手を上げたとき",
+   "confidence": 0.3
+  },
+  {
+   "quote": "目にも届かない",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「目にも届かない」は見慣れない言い回しで、「目も届かない」「見通せない」のほうが自然。",
+   "suggestion": "目も届かない",
+   "confidence": 0.3
+  }
+ ]
+}

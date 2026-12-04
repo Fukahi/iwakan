@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "ニクローズ式水管缶を42基を搭載した",
+   "category": "R2",
+   "severity": 2,
+   "reason": "助詞「を」が重複していて文として不自然。",
+   "suggestion": "ニクローズ式水管缶42基を搭載した",
+   "confidence": 0.7
+  },
+  {
+   "quote": "全長を約12m伸ばされると共に機関が強化され",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「伸ばされる」という不要な受動態で、主体も曖昧になっている。",
+   "suggestion": "全長を約12m延長し、機関を強化したため",
+   "confidence": 0.6
+  },
+  {
+   "quote": "速力を強化すべく",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「速力」には「強化」より「向上」が自然な組み合わせ。",
+   "suggestion": "速力を向上させるべく",
+   "confidence": 0.4
+  },
+  {
+   "quote": "煙突の本数が4本から6本に増加したのが特徴である",
+   "category": "S3",
+   "severity": 1,
+   "reason": "一文に設計意図、改造内容、結果、特徴が詰め込まれ、長すぎて読みにくい。",
+   "suggestion": "煙突の本数が4本から6本に増えた点が特徴である",
+   "confidence": 0.4
+  },
+  {
+   "quote": "ミリタリー・マストの頂部の見張り所は一段のみとれ探照灯台が配置された",
+   "category": "R2",
+   "severity": 2,
+   "reason": "「とれ」は誤記で意味が通りにくい。",
+   "suggestion": "一段のみとされ、探照灯台が配置された",
+   "confidence": 0.6
+  },
+  {
+   "quote": "艦橋の背後に前述通り6本の煙突が立っている",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「前述通り」は不自然で、「前述のとおり」が自然。",
+   "suggestion": "前述のとおり6本の煙突が立っている",
+   "confidence": 0.4
+  },
+  {
+   "quote": "船体中央部に等間隔で配置され片舷6基計12基を配置した",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「配置され」と「配置した」が混在し、受動態と能動態がねじれている。",
+   "suggestion": "船体中央部に等間隔で、片舷6基計12基を配置した",
+   "confidence": 0.65
+  },
+  {
+   "quote": "副砲は16.3cm副砲12門が単装砲塔に収められ",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「副砲」が重複していて冗長である。",
+   "suggestion": "副砲は16.3cm砲12門が単装砲塔に収められ",
+   "confidence": 0.5
+  },
+  {
+   "quote": "グース・ネック(鴨の首)型クレーン",
+   "category": "L4",
+   "severity": 1,
+   "reason": "カタカナ語に日本語訳を括弧で併記している。",
+   "suggestion": "グースネック型クレーン",
+   "confidence": 0.3
+  }
+ ]
+}

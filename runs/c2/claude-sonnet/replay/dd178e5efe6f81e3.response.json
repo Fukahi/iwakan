@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "**四王天延孝**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号が持ち込まれている。",
+   "suggestion": "四王天延孝",
+   "confidence": 0.85
+  },
+  {
+   "quote": "古在が主宰した「古在ゼミ」と呼ばれる哲学研究会を主宰し、",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「主宰」が重複し、「古在」も繰り返されていて文が不自然になっている。",
+   "suggestion": "古在は「古在ゼミ」と呼ばれる哲学研究会を主宰し、",
+   "confidence": 0.8
+  },
+  {
+   "quote": "多くの平和運動につながっていった。",
+   "category": "L3",
+   "severity": 1,
+   "reason": "主語が曖昧で、研究会がどう運動につながったのかがぼやけている。",
+   "suggestion": "そこから多くの平和運動が生まれた。",
+   "confidence": 0.4
+  },
+  {
+   "quote": "脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.5
+  },
+  {
+   "quote": "死去に際して、共産党が除籍した経緯から、",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「に際して」と「経緯から」が続いて一文が回りくどい。",
+   "suggestion": "古在の死去について、除籍の経緯から",
+   "confidence": 0.35
+  }
+ ]
+}

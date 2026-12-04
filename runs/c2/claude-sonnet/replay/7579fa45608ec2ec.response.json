@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "これは狐か狸だろう、矢張、俳優だが、",
+   "category": "S3",
+   "severity": 1,
+   "reason": "読点で文が次々とつながり、一文が非常に長く、リズムが単調で読み取りにくい。",
+   "suggestion": "",
+   "confidence": 0.3
+  }
+ ]
+}

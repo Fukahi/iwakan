@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "これらの静調を他にして",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「静調」は一般的でない造語めいた語で、「〜を他にして」も何を指すか分かりにくい。",
+   "suggestion": "これらの静かなやり取りをよそに",
+   "confidence": 0.45
+  },
+  {
+   "quote": "遠濃やかに湛えた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「遠濃やか」は定着した語ではなく、何をどう形容しているかが曖昧。",
+   "suggestion": "遠くまで濃い色をたたえた",
+   "confidence": 0.4
+  },
+  {
+   "quote": "倦まなく見えた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「倦まなく見える」は普通の言い回しではなく、「飽きる様子がない」という意味が取りにくい。",
+   "suggestion": "飽きる様子もなかった",
+   "confidence": 0.35
+  }
+ ]
+}

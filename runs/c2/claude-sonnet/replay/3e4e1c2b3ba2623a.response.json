@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "**ヨイヨイヨイヨイ**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "歌詞の引用の途中に、太字の記号（**）が紛れ込んでいる。",
+   "suggestion": "ヨイヨイヨイヨイ",
+   "confidence": 0.85
+  },
+  {
+   "quote": "しかし、そうは申しますものの、",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「しかし」と「そうは申しますものの」が重なっていて、逆接が冗長に響く。",
+   "suggestion": "しかし、",
+   "confidence": 0.4
+  },
+  {
+   "quote": "普及される迄には",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「普及」は自動詞的に使うのが自然で、受身にすると翻訳調に響く。",
+   "suggestion": "普及する迄には",
+   "confidence": 0.35
+  }
+ ]
+}

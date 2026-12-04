@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "ジルバーバウアーの妻も同席していたが、その妻である彼女は",
+   "category": "S2",
+   "severity": 1,
+   "reason": "「妻」を「その妻である彼女」と言い直していて、同じ人物を重ねて指している。",
+   "suggestion": "ジルバーバウアーの妻も同席していたが、彼女は",
+   "confidence": 0.55
+  },
+  {
+   "quote": "脚注\n注釈\n出典\n参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、中身のない見出しの語だけが並んでいる。",
+   "suggestion": "",
+   "confidence": 0.35
+  }
+ ]
+}

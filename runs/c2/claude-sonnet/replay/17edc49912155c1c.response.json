@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**三月十一日**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "小説の地の文に、太字の記号（アスタリスク）が持ち込まれている。",
+   "suggestion": "三月十一日",
+   "confidence": 0.9
+  }
+ ]
+}

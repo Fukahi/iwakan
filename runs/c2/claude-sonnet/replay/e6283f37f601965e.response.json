@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "この**インタビュー**にも",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号が持ち込まれている。",
+   "suggestion": "このインタビューにも",
+   "confidence": 0.5
+  },
+  {
+   "quote": "この**インタビュー**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号(**)が持ち込まれている。",
+   "suggestion": "このインタビュー",
+   "confidence": 0.85
+  },
+  {
+   "quote": "脚注\n注釈\n出典\n参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、見出しだけが中身なく残っている。",
+   "suggestion": "",
+   "confidence": 0.5
+  },
+  {
+   "quote": "と言う質問に対しては",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「質問に対しては」が三度繰り返され、文の組み立てが単調になっている。",
+   "suggestion": "との質問には",
+   "confidence": 0.4
+  },
+  {
+   "quote": "目に会ってきました",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「辛い目にあう」は「遭う」と書くのが普通で、「会う」は表記が不自然。",
+   "suggestion": "目に遭ってきました",
+   "confidence": 0.4
+  }
+ ]
+}

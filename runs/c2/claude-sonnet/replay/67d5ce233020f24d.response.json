@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "全長を約12m伸ばされると共に機関が強化され",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「本艦」が主語なのに「伸ばされる」と受け身になっていて、翻訳調の不自然な受動態になっている。",
+   "suggestion": "全長を約12m延長し、機関を強化したうえ",
+   "confidence": 0.55
+  },
+  {
+   "quote": "箱型の形状を取り",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「形状を取る」は英語の take the shape の直訳調で、「箱型の形状」も重複している。",
+   "suggestion": "箱型で",
+   "confidence": 0.45
+  },
+  {
+   "quote": "片舷6基計12基を配置した",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の「配置され」と「配置した」が重なり、数の言い直しも続いて冗長でリズムが単調になっている。",
+   "suggestion": "片舷6基ずつ計12基を備えた",
+   "confidence": 0.4
+  }
+ ]
+}

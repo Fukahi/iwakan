@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "事業を行っている。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "直前の文が「です」で終わっているのに、この文は常体になっていて文体が混在している。",
+   "suggestion": "事業を行っています。",
+   "confidence": 0.8
+  },
+  {
+   "quote": "日本に於いては",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「於いて」は今の表記では普通使わず、「において」とかなで書くのが自然。",
+   "suggestion": "日本においては",
+   "confidence": 0.35
+  }
+ ]
+}

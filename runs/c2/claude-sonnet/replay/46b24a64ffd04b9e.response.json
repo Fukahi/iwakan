@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "迅速に対応することができる部隊",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することができる」は翻訳調で、直前の「対応するため」と「対応」も重複している。",
+   "suggestion": "迅速に動ける部隊",
+   "confidence": 0.6
+  },
+  {
+   "quote": "これまでに引き続き",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「これまでに引き続き」は不自然な連語で、後ろの「のまま」とも意味が重なる。",
+   "suggestion": "これまでと同じく",
+   "confidence": 0.45
+  },
+  {
+   "quote": "遡ること4年前",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「遡ること〜前」は通常の言い方ではなく、「4年前に遡る」か「4年前」で足りる。",
+   "suggestion": "4年前",
+   "confidence": 0.35
+  }
+ ]
+}

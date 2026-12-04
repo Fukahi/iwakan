@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "（success）",
+   "category": "L4",
+   "severity": 3,
+   "reason": "日本語で言える語に、英語を括弧で添えていて、文語調の地の文を壊している。",
+   "suggestion": "",
+   "confidence": 0.95
+  },
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "同じ逆接の接続詞が重なっていて、つなぎが過剰になっている。",
+   "suggestion": "だが",
+   "confidence": 0.85
+  },
+  {
+   "quote": "計案",
+   "category": "L3",
+   "severity": 2,
+   "reason": "一般には使われない語で、「計画」と「案」が混ざって意味がぼやけている。",
+   "suggestion": "計画",
+   "confidence": 0.6
+  },
+  {
+   "quote": "充分の成功",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「充分の」は連語として不自然で、「十分な成功」とするのが自然。",
+   "suggestion": "十分な成功",
+   "confidence": 0.4
+  },
+  {
+   "quote": "坐り込んでた",
+   "category": "R2",
+   "severity": 2,
+   "reason": "周囲の文語的な「〜ていた」から外れ、い抜きの話し言葉が混ざっている。",
+   "suggestion": "坐り込んでいた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "今日の朝に敷かれたチョークの粉",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「今日の朝」と不要な受動態が重なり、翻訳調で硬い。「今朝敷いた」とするのが自然。",
+   "suggestion": "今朝敷いたチョークの粉",
+   "confidence": 0.4
+  }
+ ]
+}

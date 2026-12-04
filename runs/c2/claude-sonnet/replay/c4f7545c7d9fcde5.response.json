@@ -1,0 +1,60 @@
+{
+ "findings": [
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「疑わしい舵取りの役目を果たす」は一般的な表現ではなく、何を指すのかが曖昧である。",
+   "suggestion": "かじ取りに疑問符がつく状況だった",
+   "confidence": 0.6
+  },
+  {
+   "quote": "別の事由でも正念場の年であり",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「事由」は法律文書的な語で、ここでは「理由」「事情」などが自然。",
+   "suggestion": "別の理由でも正念場の年であり",
+   "confidence": 0.5
+  },
+  {
+   "quote": "10億DMの利益を享受することとなった",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「利益を享受する」は直訳調の組み合わせで、企業の業績としては「計上する」「上げる」が自然。",
+   "suggestion": "10億DMの利益を計上した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ライディング采配の下で",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「under 〜's leadership」を直訳した言い回しで、「采配の下で」は不自然。",
+   "suggestion": "ライディングの指揮のもとで",
+   "confidence": 0.5
+  },
+  {
+   "quote": "会社があまりにも長い期間ビートルに頼りきりだった後に襲った破産の危機",
+   "category": "S3",
+   "severity": 2,
+   "reason": "修飾句が長く、「後に襲った」の係り方も分かりにくい。",
+   "suggestion": "会社が長年ビートルに頼りきりだったために陥った破産の危機",
+   "confidence": 0.6
+  },
+  {
+   "quote": "消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「ビートルが購買欲を失う」は主語と目的語の関係が不自然で、消費者の購買意欲を引けなくなったという意味が取りにくい。",
+   "suggestion": "消費者の購買意欲を引きつけられなくなり続け",
+   "confidence": 0.6
+  },
+  {
+   "quote": "後任者は10億DMの利益を享受する",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「享受する」を使った翻訳調の言い回し。",
+   "suggestion": "後任者は10億DMの利益を上げる",
+   "confidence": 0.3
+  }
+ ]
+}

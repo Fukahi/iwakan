@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "長庵しきりに駕籠屋に耳打ちして",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「しきりに」の前の助詞「が」が落ちており、他の文と比べて文の据わりが悪い。",
+   "suggestion": "長庵がしきりに駕籠屋に耳打ちして",
+   "confidence": 0.3
+  },
+  {
+   "quote": "ここまでは不思議ないが",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「不思議はない」の助詞が抜けており、読み手が引っかかる。",
+   "suggestion": "ここまでは不思議はないが",
+   "confidence": 0.3
+  }
+ ]
+}

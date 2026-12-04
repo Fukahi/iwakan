@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "関係（relationship）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の「関係」に英語を括弧で併記しており、小説の地の文に不要な英語が入っている。",
+   "suggestion": "関係",
+   "confidence": 0.9
+  },
+  {
+   "quote": "十四",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文章の末尾に章番号だけが唐突に置かれており、本文の流れに合わない。",
+   "suggestion": "",
+   "confidence": 0.3
+  }
+ ]
+}

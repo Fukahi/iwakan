@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "以前の名に戻すことで、呼称が落ち着いたのである。",
+   "category": "D2",
+   "severity": 2,
+   "reason": "百科事典的な記述に、根拠のない解説的な一文が付け足されていて、文体にもそぐわない。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "南康郡は虔州の称にもどされた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "不要な受動態で、「虔州の称」も硬く不自然。「虔州に戻された」が自然で、直前の「改称された」とも表記が揃わない。",
+   "suggestion": "南康郡は虔州に戻された",
+   "confidence": 0.45
+  },
+  {
+   "quote": "脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}

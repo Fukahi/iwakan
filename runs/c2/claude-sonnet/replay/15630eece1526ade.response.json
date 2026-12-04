@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "評価（evaluation）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "「評価」の直後に英語を括弧で添えており、不要な併記になっている。",
+   "suggestion": "評価",
+   "confidence": 0.9
+  },
+  {
+   "quote": "記録することが可能",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜することが可能」は翻訳調で、「記録できる」で足りる。",
+   "suggestion": "記録できる",
+   "confidence": 0.6
+  },
+  {
+   "quote": "得点の概念があり",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「〜の概念がある」は英語の表現を直訳したような言い方で、「得点制を採用しており」などのほうが自然。",
+   "suggestion": "得点制があり",
+   "confidence": 0.4
+  }
+ ]
+}

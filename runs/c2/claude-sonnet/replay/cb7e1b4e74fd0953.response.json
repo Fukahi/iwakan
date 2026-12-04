@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "quote": "問題（issue）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で言える「問題」に英語を括弧で併記している。",
+   "suggestion": "問題",
+   "confidence": 0.9
+  },
+  {
+   "quote": "消費者の購買欲を失い続け",
+   "category": "L2",
+   "severity": 3,
+   "reason": "ビートルが消費者の購買欲を失うという言い方は不自然で、「消費者の購買意欲を失わせ続け」「消費者に飽きられ続け」などの意味が通る表現にすべき。",
+   "suggestion": "消費者の購買意欲を失い続け",
+   "confidence": 0.5
+  },
+  {
+   "quote": "疑わしい舵取りの役目を果たしていた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「疑わしい舵取りの役目」は普通使わない組み合わせで、何を指すか曖昧。",
+   "suggestion": "かじ取りに疑問符が付く状況にあった",
+   "confidence": 0.7
+  },
+  {
+   "quote": "別の事由でも正念場の年",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「事由」は法律用語的で、この文脈では「理由」が自然。直訳調の組み合わせでもある。",
+   "suggestion": "別の理由でも正念場の年",
+   "confidence": 0.6
+  },
+  {
+   "quote": "利益を享受することとなった",
+   "category": "L2",
+   "severity": 2,
+   "reason": "企業の利益に「享受する」は不自然で、「利益を上げた」「利益を計上した」が自然。",
+   "suggestion": "利益を上げた",
+   "confidence": 0.7
+  },
+  {
+   "quote": "ライディング采配の下で",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「采配の下で」は英語 under の直訳調で、「ライディングの指揮の下で」が自然。",
+   "suggestion": "ライディングの指揮の下で",
+   "confidence": 0.5
+  },
+  {
+   "quote": "後に襲った破産の危機",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「会社があまりにも長い期間ビートルに頼りきりだった後に襲った」は直訳調で、「長い期間」「襲った」の連語も不自然。",
+   "suggestion": "長年ビートルに頼りきりだったために直面した破産の危機",
+   "confidence": 0.6
+  },
+  {
+   "quote": "救った救世主となった",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「救った救世主」と同じ語が重なっていて、くどい。",
+   "suggestion": "救う救世主となった",
+   "confidence": 0.5
+  }
+ ]
+}

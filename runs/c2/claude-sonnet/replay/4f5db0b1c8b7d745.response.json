@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "ご質問ありがとうございます。それでは、ご質問の内容について詳しく説明していきます。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "礼と内容の予告が前置きになっており、記述文の本題までが遠い。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "と答えている",
+   "category": "R2",
+   "severity": 2,
+   "reason": "冒頭の「です・ます体」から、ここで「だ・である体」に変わり、文体が混在している。",
+   "suggestion": "と答えています",
+   "confidence": 0.6
+  },
+  {
+   "quote": "脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "文章の末尾に、見出しだけの項目名（脚注・注釈・出典・参考文献）が内容のないまま残っている。",
+   "suggestion": "",
+   "confidence": 0.6
+  }
+ ]
+}

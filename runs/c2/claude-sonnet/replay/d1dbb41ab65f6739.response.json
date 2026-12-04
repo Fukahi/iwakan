@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "邦人保護の名目で軍艦を送るなどしてこのクーデターに不快感を表明した",
+   "category": "S3",
+   "severity": 1,
+   "reason": "一文が長く、「〜するなどして」で複数の内容が連なっていて読みにくい。",
+   "suggestion": "邦人保護の名目で軍艦を送り、このクーデターへの不快感を示した",
+   "confidence": 0.3
+  },
+  {
+   "quote": "名実ともに米国領と化していった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「〜と化す」は硬く誇張気味の言い回しで、史実の説明としてやや不自然。",
+   "suggestion": "名実ともに米国領になっていった",
+   "confidence": 0.35
+  },
+  {
+   "quote": "突っぱねた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "歴史記述の地の文としては口語的で、文体が揃っていない。",
+   "suggestion": "拒否した",
+   "confidence": 0.4
+  },
+  {
+   "quote": "ハワイ準州（Territory of Hawaii）",
+   "category": "L4",
+   "severity": 1,
+   "reason": "日本語で足りる地名に英語を括弧で併記している。",
+   "suggestion": "ハワイ準州",
+   "confidence": 0.4
+  },
+  {
+   "quote": "これは米自治領という側面も持っており",
+   "category": "S1",
+   "severity": 1,
+   "reason": "無生物主語の「これは〜側面も持っており」が翻訳調で、「これは」も省ける。",
+   "suggestion": "米自治領という側面もあり",
+   "confidence": 0.35
+  }
+ ]
+}

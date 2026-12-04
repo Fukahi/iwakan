@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**登山服着**た",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号が入り込んでおり、「を」も抜けて不自然になっている。",
+   "suggestion": "登山服を着た",
+   "confidence": 0.85
+  }
+ ]
+}

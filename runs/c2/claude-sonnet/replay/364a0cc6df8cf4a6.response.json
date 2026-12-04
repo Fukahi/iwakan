@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "quote": "日本に於いては",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「於いて」は漢字表記が硬く、通常は「日本においては」と平仮名で書くのが一般的。",
+   "suggestion": "日本においては",
+   "confidence": 0.4
+  },
+  {
+   "quote": "買収された事によって",
+   "category": "L3",
+   "severity": 1,
+   "reason": "形式名詞の「事」を漢字で書いており、「ことによって」と平仮名にするのが一般的。",
+   "suggestion": "買収されたことによって",
+   "confidence": 0.35
+  },
+  {
+   "quote": "通称社名としてザイレム・ジャパンを名乗るように",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「通称社名」は一般的でない言い回しで、「通称」または「通称として」の方が自然。",
+   "suggestion": "通称としてザイレム・ジャパンを名乗るように",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ザイレム（）は",
+   "category": "D4",
+   "severity": 2,
+   "reason": "括弧の中身が空で、英語表記や読みが抜け落ちている。",
+   "suggestion": "ザイレムは",
+   "confidence": 0.5
+  },
+  {
+   "quote": "ザイレムジャパン株式会社（）が",
+   "category": "D4",
+   "severity": 2,
+   "reason": "括弧の中身が空で、英語表記などが抜け落ちている。",
+   "suggestion": "ザイレムジャパン株式会社が",
+   "confidence": 0.5
+  },
+  {
+   "quote": "参考文献",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に見出しだけが残っており、内容がない。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

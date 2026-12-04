@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "ご質問ありがとうございます。それでは、ご質問の内容について詳しく説明していきます。",
+   "category": "D1",
+   "severity": 2,
+   "reason": "礼と、これから話す内容の予告が前置きになっていて、本題までが遠い。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "中身のない見出し語が末尾に残っていて、文章として不自然。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}

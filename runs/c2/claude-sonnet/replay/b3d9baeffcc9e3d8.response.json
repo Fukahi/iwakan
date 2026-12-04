@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "**ザイレムジャパン**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字のマークダウン記号が持ち込まれている。",
+   "suggestion": "ザイレムジャパン",
+   "confidence": 0.85
+  },
+  {
+   "quote": "日本に於いては",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「於いて」は現在あまり使われない表記で、「おいて」と開くのが自然。",
+   "suggestion": "日本においては",
+   "confidence": 0.4
+  },
+  {
+   "quote": "買収された事によって",
+   "category": "L3",
+   "severity": 1,
+   "reason": "形式名詞の「事」を漢字で書くのは不自然で、「こと」と開くのが普通。",
+   "suggestion": "買収されたことによって",
+   "confidence": 0.35
+  },
+  {
+   "quote": "日本で事業を行っている**ザイレムジャパン**は、元々",
+   "category": "S3",
+   "severity": 1,
+   "reason": "直前の文で述べた内容の繰り返しで、一文も長くもたつく。",
+   "suggestion": "ザイレムジャパンは、もともと",
+   "confidence": 0.4
+  }
+ ]
+}

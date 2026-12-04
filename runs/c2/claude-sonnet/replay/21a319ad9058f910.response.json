@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の「が」と「だが」が重なっていて、接続詞が余分についている。",
+   "suggestion": "だが",
+   "confidence": 0.7
+  },
+  {
+   "quote": "同じ試験を試みてみた",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「試験」「試みる」「みる」と試す意味の語が重なり、くどい。",
+   "suggestion": "同じ試験をやってみた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "すっかり混惑してしまった",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「混惑」は一般に使われない語で、「混乱」か「困惑」のどちらを指すのかがぼやけている。",
+   "suggestion": "すっかり困惑してしまった",
+   "confidence": 0.5
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「今日の朝に」は直訳調で、日本語では「今朝」と言うのが自然。",
+   "suggestion": "今朝敷かれた",
+   "confidence": 0.45
+  },
+  {
+   "quote": "閉じ込められた室の重たい空気で、黴のように積っていた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "空気が粉を積もらせるという因果と「黴のように積る」の比喩が不自然で、何を指すかが曖昧。",
+   "suggestion": "閉め切った室の中で、黴のように積っていた",
+   "confidence": 0.35
+  }
+ ]
+}

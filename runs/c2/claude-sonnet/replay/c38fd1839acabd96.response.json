@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "その群から圏外に出てる",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「群から」と「圏外に」が重なっていて、何から外れたのかがぼやける。",
+   "suggestion": "その仲間の輪から外れてる",
+   "confidence": 0.35
+  },
+  {
+   "quote": "半夜の相手の女",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「半夜の相手」は一般的な語ではなく、何を指すのかが分かりにくい。",
+   "suggestion": "その晩一緒に過ごした女",
+   "confidence": 0.45
+  },
+  {
+   "quote": "黒い布の覆いがされて",
+   "category": "S1",
+   "severity": 1,
+   "reason": "不要な受動態で、「覆いがされる」は据わりが悪い。",
+   "suggestion": "黒い布で覆ってあって",
+   "confidence": 0.4
+  },
+  {
+   "quote": "敏子が端然と坐っていた、子供が真赤な顔で眠っていた",
+   "category": "S3",
+   "severity": 1,
+   "reason": "読点だけで二つの文をつないでいて、リズムが崩れている。",
+   "suggestion": "敏子が端然と坐り、傍らで子供が真赤な顔で眠っていた",
+   "confidence": 0.4
+  }
+ ]
+}

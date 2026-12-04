@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D2",
+   "severity": 3,
+   "reason": "百科事典的な記述の中に、内容のない説明的な一文が唐突に挟まっており、文体も「です・ます」で混在している。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "R2",
+   "severity": 3,
+   "reason": "他の文は「だ・である」調なのに、この一文だけ「です・ます」調になっている。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "重要な意味を持っている",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「have an important meaning」の直訳的な連語で、日本語では「重要だ」などと言う方が自然。",
+   "suggestion": "重要である",
+   "confidence": 0.4
+  },
+  {
+   "quote": "対外方針に変化が生じている直後の10月には",
+   "category": "S3",
+   "severity": 2,
+   "reason": "一文が長く、「生じている直後」という接続も不自然で、文の切れ目が分かりにくい。",
+   "suggestion": "対外方針に変化が生じた。その直後の10月には",
+   "confidence": 0.5
+  }
+ ]
+}

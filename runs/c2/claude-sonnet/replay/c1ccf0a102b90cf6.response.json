@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**御一報下**さい",
+   "category": "D4",
+   "severity": 2,
+   "reason": "手紙文の地の文に、太字の記号（**）が紛れ込んでいて、文章の流れを壊している。",
+   "suggestion": "御一報下さい",
+   "confidence": 0.8
+  }
+ ]
+}

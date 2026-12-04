@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**外又恐**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "地の文に太字の記号(アスタリスク)が紛れ込んでおり、書き言葉として不自然。",
+   "suggestion": "外又恐",
+   "confidence": 0.7
+  }
+ ]
+}

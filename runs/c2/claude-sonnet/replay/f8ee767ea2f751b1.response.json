@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "quote": "これは、共変動モデルでは考慮されていません。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後が「指摘した」「提供する」の常体なのに、この文だけ「です・ます体」で文体が混在している。",
+   "suggestion": "これは、共変動モデルでは考慮されていない。",
+   "confidence": 0.85
+  },
+  {
+   "quote": "マレ（1999）はまた、",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜はまた」は英語の \"also\" の直訳調で、日本語の論述としてはぎこちない。",
+   "suggestion": "マレ（1999）は、",
+   "confidence": 0.4
+  },
+  {
+   "quote": "行動の帰属に作用する重要な要因",
+   "category": "L2",
+   "severity": 1,
+   "reason": "\"factors that affect attribution\" の直訳的な組み合わせで、「作用する」は要因との連語として落ち着かない。",
+   "suggestion": "行動の帰属に影響する重要な要因",
+   "confidence": 0.45
+  },
+  {
+   "quote": "俳優対観察者であることの異なる効果",
+   "category": "L2",
+   "severity": 2,
+   "reason": "\"actor-observer\" の効果を直訳した語の組み合わせで、「俳優」も心理学の標準用語（行為者）ではなく、意味が取りにくい。",
+   "suggestion": "行為者と観察者の立場の違いによる効果",
+   "confidence": 0.75
+  },
+  {
+   "quote": "より広く、より包括的に理解するための新しい理論的枠組みを提供する",
+   "category": "L2",
+   "severity": 1,
+   "reason": "\"provide a framework\" の直訳的な連語で、「提供する」「より〜、より〜」の重ねも翻訳調。",
+   "suggestion": "より広く包括的に理解できる新しい理論的枠組みを示した",
+   "confidence": 0.45
+  },
+  {
+   "quote": "共変モデル",
+   "category": "L2",
+   "severity": 2,
+   "reason": "前の文では「共変動モデル」と書かれており、同じ概念の呼称が揺れている。",
+   "suggestion": "共変動モデル",
+   "confidence": 0.55
+  },
+  {
+   "quote": "因果関係（relationship）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語の語に英語を括弧で併記している。しかも relationship は「因果関係」の原語（causality）としても不正確。",
+   "suggestion": "因果関係",
+   "confidence": 0.85
+  },
+  {
+   "quote": "他の人が同じように反応するかどうかに関する合意性情報に常に注意を払うわけではない",
+   "category": "S1",
+   "severity": 2,
+   "reason": "修飾が長く、「〜に関する」「注意を払う」など英語構文をなぞった翻訳調で読みにくい。",
+   "suggestion": "他の人も同じように反応するかという合意性情報に、いつも注意を向けるとは限らない",
+   "confidence": 0.55
+  },
+  {
+   "quote": "ノート",
+   "category": "D4",
+   "severity": 2,
+   "reason": "本文の末尾に、文脈と無関係な見出しのような語が残っている。",
+   "suggestion": "",
+   "confidence": 0.6
+  }
+ ]
+}

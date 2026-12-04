@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "**従来気**",
+   "category": "D4",
+   "severity": 2,
+   "reason": "小説の地の文に、太字を表すマークダウン記号が紛れ込んでいる。",
+   "suggestion": "従来気",
+   "confidence": 0.9
+  }
+ ]
+}

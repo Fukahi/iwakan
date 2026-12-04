@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "普及される迄",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「普及する」は自動詞的に使うのが自然で、ここでの「される」は不要な受動表現に見える。",
+   "suggestion": "普及する迄",
+   "confidence": 0.3
+  }
+ ]
+}

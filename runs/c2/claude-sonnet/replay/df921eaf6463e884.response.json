@@ -1,0 +1,92 @@
+{
+ "findings": [
+  {
+   "quote": "が、だが",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞「が」と「だが」が重なっていて、つなぎが過剰になっている。",
+   "suggestion": "が",
+   "confidence": 0.7
+  },
+  {
+   "quote": "この計案を完全に実行し、充分の成功を確めた",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「計案」は一般的でない造語で、「充分の成功」も「十分な成功」とは言うが「充分の」とは言わず、不自然である。",
+   "suggestion": "この計画を完全に実行し、十分に成功したことを確かめた",
+   "confidence": 0.55
+  },
+  {
+   "quote": "今、此所に猫がいるというほど、それほど確かな事実はない",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「ほど」と「それほど」が重なって冗長で、リズムが悪い。",
+   "suggestion": "今ここに猫がいることほど確かな事実はない",
+   "confidence": 0.55
+  },
+  {
+   "quote": "その粉の一粒すらによって、少しも位地が換えられてはいなかった",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「一粒すらによって」という不要な受動態の翻訳調で、「位地が換えられる」も不自然である。",
+   "suggestion": "その粉は一粒も位置が動いていなかった",
+   "confidence": 0.6
+  },
+  {
+   "quote": "その臆測される推理の後で",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「臆測される推理」は語の組み合わせが曖昧で、何を指すか分かりにくい。",
+   "suggestion": "あれこれ推理を重ねた後で",
+   "confidence": 0.5
+  },
+  {
+   "quote": "すっかり混惑してしまった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「混惑」は一般に使われない語で、「困惑」または「混乱」が自然である。",
+   "suggestion": "すっかり困惑してしまった",
+   "confidence": 0.5
+  },
+  {
+   "quote": "この固く閉めこんだ室の中に",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「閉めこむ」は定着した表現ではなく、「閉め切った」が自然である。",
+   "suggestion": "この固く閉め切った部屋の中に",
+   "confidence": 0.5
+  },
+  {
+   "quote": "執拗に追いのけられないものであった",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「追いのける」は普通使わず、「追い払えない」が自然である。",
+   "suggestion": "執拗に追い払えないものであった",
+   "confidence": 0.45
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「今日の朝」は書き言葉では「今朝」が自然で、受動態も不要である。",
+   "suggestion": "今朝敷いた",
+   "confidence": 0.4
+  },
+  {
+   "quote": "坐り込んでた",
+   "category": "R2",
+   "severity": 1,
+   "reason": "文語調の地の文の中で、「い」抜きの話し言葉が混じっている。",
+   "suggestion": "坐り込んでいた",
+   "confidence": 0.45
+  },
+  {
+   "quote": "奇怪のことには",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「奇怪なことには」が自然で、「の」では不自然である。",
+   "suggestion": "奇怪なことには",
+   "confidence": 0.4
+  }
+ ]
+}

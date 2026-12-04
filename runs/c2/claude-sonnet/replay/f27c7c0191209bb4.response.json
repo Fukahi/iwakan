@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "元騎手です。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "他の文はだ・である体なのに、この文だけです・ます体になっていて文体が混在している。",
+   "suggestion": "元騎手である。",
+   "confidence": 0.85
+  }
+ ]
+}

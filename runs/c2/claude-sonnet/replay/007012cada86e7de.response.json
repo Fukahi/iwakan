@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D2",
+   "severity": 3,
+   "reason": "百科事典風の記述の中に、中身のない説明的な一文が唐突に入り、文体も「だ・である」から「です・ます」に変わっている。",
+   "suggestion": "",
+   "confidence": 0.85
+  },
+  {
+   "quote": "このことは非常に重要な意味を持っている",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「意味を持つ」という無生物主語の翻訳調の言い回しで、何が重要なのかも示されていない。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "ということです。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "前後が「である」体の文章の中で、この文だけ「です・ます」体になっている。",
+   "suggestion": "",
+   "confidence": 0.75
+  },
+  {
+   "quote": "行政\n歴代村長\n交通\n脚注",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、中身のない見出しだけが並んでいる。",
+   "suggestion": "",
+   "confidence": 0.4
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "同年7月24日の同撮影所の火事でネガが焼失されてしまい",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「焼失」は自動詞的な語で、「焼失される」という受動態は不要で不自然。",
+   "suggestion": "同年7月24日の同撮影所の火事でネガが焼失してしまい",
+   "confidence": 0.7
+  },
+  {
+   "quote": "貧困に窮したのちに死去",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「貧困に窮する」は意味が重複した言い回しで、定着した表現ではない。",
+   "suggestion": "困窮したのちに死去",
+   "confidence": 0.5
+  },
+  {
+   "quote": "京都の各撮影所をわたりあるいたが",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「わたりあるく」は「渡り歩く」の意味だが、ひらがな表記の複合語として見慣れず、やや不自然。",
+   "suggestion": "京都の各撮影所を渡り歩いたが",
+   "confidence": 0.4
+  },
+  {
+   "quote": "因みに遠山の妻・小春の妹はおなじく女優の原光代",
+   "category": "D3",
+   "severity": 1,
+   "reason": "百科事典的な記述に「因みに」という話し言葉的なつなぎが入っている。",
+   "suggestion": "遠山の妻・小春の妹は、同じく女優の原光代",
+   "confidence": 0.3
+  },
+  {
+   "quote": "註\n",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文末に中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.3
+  }
+ ]
+}

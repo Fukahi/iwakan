@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "quote": "この計案を",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「計案」は一般に使われない語で、「計画」のことか判然としない。",
+   "suggestion": "この計画を",
+   "confidence": 0.6
+  },
+  {
+   "quote": "が、だが事務室の",
+   "category": "D3",
+   "severity": 2,
+   "reason": "逆接の接続詞「が」と「だが」が重なっていて冗長。",
+   "suggestion": "だが事務室の",
+   "confidence": 0.7
+  },
+  {
+   "quote": "今日の朝に敷かれた",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「今日の朝に」は不自然で、「今朝」が普通。受動態も翻訳調。",
+   "suggestion": "今朝敷いた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "明白に部屋の中へは、何物も這入って来なかったのです。",
+   "category": "R2",
+   "severity": 3,
+   "reason": "地の文が「だ・である体」なのに、ここだけ「です・ます体」が混ざっている。",
+   "suggestion": "明白に部屋の中へは、何物も這入って来なかったのである。",
+   "confidence": 0.85
+  },
+  {
+   "quote": "その臆測される推理の後で",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「臆測される推理」は不要な受動態で、意味も取りにくい翻訳調。",
+   "suggestion": "あれこれと推理をめぐらせた後で",
+   "confidence": 0.55
+  },
+  {
+   "quote": "混惑",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「混惑」は一般的でない語で、「混乱」と「困惑」のどちらか曖昧。",
+   "suggestion": "困惑",
+   "confidence": 0.6
+  },
+  {
+   "quote": "今、此所に猫がいるというほど、それほど確かな事実はない。",
+   "category": "S3",
+   "severity": 2,
+   "reason": "「ほど」と「それほど」が重なり、くどい言い回しになっている。",
+   "suggestion": "今、此所に猫がいることほど確かな事実はない。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "もっと念入りの注意の下に",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜の下に」は翻訳調の言い回しで、「念入りの注意」も不自然。",
+   "suggestion": "もっと念入りに注意して",
+   "confidence": 0.45
+  },
+  {
+   "quote": "同じ試験を試みてみた",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「試験を試みてみた」は「試」が重なって冗長。",
+   "suggestion": "同じ試験をやってみた",
+   "confidence": 0.5
+  },
+  {
+   "quote": "この奇怪の動物は",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「奇怪の動物」は不自然な語の組み合わせで、「奇怪な」が普通。",
+   "suggestion": "この奇怪な動物は",
+   "confidence": 0.4
+  }
+ ]
+}

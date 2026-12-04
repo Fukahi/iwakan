@@ -1,0 +1,44 @@
+{
+ "findings": [
+  {
+   "quote": "和歌の本",
+   "category": "L1",
+   "severity": 2,
+   "reason": "『能因歌枕』のような書物には「歌学書」「歌論書」という標準の用語があり、「本」は平易すぎる。",
+   "suggestion": "歌学書",
+   "confidence": 0.7
+  },
+  {
+   "quote": "満を持してから発表した",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「満を持して」は「十分に準備して事に臨む」意の成句で、「〜してから」と続ける形は定着しておらず、使い方が不自然。",
+   "suggestion": "日焼けが十分についてから発表した",
+   "confidence": 0.6
+  },
+  {
+   "quote": "家に隠れこもって",
+   "category": "L3",
+   "severity": 1,
+   "reason": "「隠れこもる」は一般的な語ではなく、「家に籠もって」で足りる。",
+   "suggestion": "家に籠もって",
+   "confidence": 0.5
+  },
+  {
+   "quote": "和歌に対する強い情熱から",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜に対する」は翻訳調で、直前の「強い関心」と「強い」も重複している。",
+   "suggestion": "和歌への情熱から",
+   "confidence": 0.4
+  },
+  {
+   "quote": "その墓と伝えられているものが存在する",
+   "category": "S1",
+   "severity": 1,
+   "reason": "「〜が存在する」は翻訳調で、「ある」「残る」の方が自然。",
+   "suggestion": "その墓と伝えられるものがある",
+   "confidence": 0.4
+  }
+ ]
+}

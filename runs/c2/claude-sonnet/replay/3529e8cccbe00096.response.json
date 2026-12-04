@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D2",
+   "severity": 3,
+   "reason": "事実を並べる経歴の記述に、内容と無関係な解説調の一文が紛れ込んでおり、「つまり」の前に言い換える内容もない。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "R2",
+   "severity": 3,
+   "reason": "「である」調の百科事典的な文章の中で、一文だけ「です」調になっている。",
+   "suggestion": "",
+   "confidence": 0.8
+  },
+  {
+   "quote": "このことは非常に重要な意味を持っている",
+   "category": "S1",
+   "severity": 2,
+   "reason": "「意味を持つ」という無生物主語の翻訳調で、何が重要なのかも示されていない。",
+   "suggestion": "",
+   "confidence": 0.6
+  },
+  {
+   "quote": "出典",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、中身のない見出しだけが残っている。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}

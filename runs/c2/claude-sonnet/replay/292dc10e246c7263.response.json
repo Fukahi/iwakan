@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "quote": "気に入ってしまったのです。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "周囲の地の文は「だ・である」体なのに、この一文だけ「です」体が混ざっている。",
+   "suggestion": "気に入ってしまったのであった。",
+   "confidence": 0.7
+  },
+  {
+   "quote": "今日まで交う中",
+   "category": "L3",
+   "severity": 2,
+   "reason": "「交う」は単独では通常使われず、「通ううち」などの意図が曖昧で読みにくい。",
+   "suggestion": "今日まで通ううちに",
+   "confidence": 0.5
+  }
+ ]
+}

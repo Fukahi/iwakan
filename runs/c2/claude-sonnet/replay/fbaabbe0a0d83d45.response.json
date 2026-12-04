@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "絶対にないからです。",
+   "category": "R2",
+   "severity": 2,
+   "reason": "地の文がだ・である体で進む中で、この一文だけ「です・ます体」が混ざっている。",
+   "suggestion": "絶対にないからだ。",
+   "confidence": 0.85
+  }
+ ]
+}

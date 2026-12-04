@@ -1,0 +1,28 @@
+{
+ "findings": [
+  {
+   "quote": "これまでに引き続き",
+   "category": "L2",
+   "severity": 2,
+   "reason": "「引き続き」は「これまでに」とは結びつかず、「これまでと同様に」「従来どおり」とするのが自然。",
+   "suggestion": "これまでと同じく",
+   "confidence": 0.6
+  },
+  {
+   "quote": "状況に対応するため、はやては迅速に対応できる部隊が必要だと思い",
+   "category": "S3",
+   "severity": 1,
+   "reason": "「対応」が一文の中で近接して重複し、くどい。",
+   "suggestion": "状況に対処するため、はやては迅速に動ける部隊が必要だと考え",
+   "confidence": 0.45
+  },
+  {
+   "quote": "遡ること4年前",
+   "category": "L2",
+   "severity": 1,
+   "reason": "「遡ること」と「前」が意味的に重なっている。",
+   "suggestion": "遡ること4年",
+   "confidence": 0.35
+  }
+ ]
+}

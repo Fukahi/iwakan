@@ -1,0 +1,12 @@
+{
+ "findings": [
+  {
+   "quote": "成功（success）",
+   "category": "L4",
+   "severity": 2,
+   "reason": "日本語で言える語に英語を括弧で併記している。",
+   "suggestion": "成功",
+   "confidence": 0.9
+  }
+ ]
+}

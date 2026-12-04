@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "D2",
+   "severity": 3,
+   "reason": "百科事典的な記述の途中に、内容のない解説口調の一文が差し込まれ、場面を壊している。",
+   "suggestion": "",
+   "confidence": 0.9
+  },
+  {
+   "quote": "つまり、このことは非常に重要な意味を持っているということです。",
+   "category": "R2",
+   "severity": 3,
+   "reason": "前後の「だ・である体」の文章の中で、この一文だけ「です・ます体」になっている。",
+   "suggestion": "",
+   "confidence": 0.8
+  },
+  {
+   "quote": "死去。。",
+   "category": "D4",
+   "severity": 1,
+   "reason": "句点が重なっていて、記号の誤りになっている。",
+   "suggestion": "死去。",
+   "confidence": 0.6
+  },
+  {
+   "quote": "詳細情報\n年度別投手成績\n年度別打撃成績\n脚注\n外部リンク",
+   "category": "D4",
+   "severity": 1,
+   "reason": "本文の末尾に、見出しの残骸のような語句が文章にならないまま並んでいる。",
+   "suggestion": "",
+   "confidence": 0.5
+  }
+ ]
+}
