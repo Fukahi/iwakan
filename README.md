@@ -137,6 +137,7 @@ Claude Code の Stop フック（Claude が返事を書き終えたときに動�
 
 - 判定役は、手元の `claude` コマンド（Opus）です。変えるときは `IWAKAN_HOOK_MODEL` に書きます。
 - 300 字より短い返事は調べません（`IWAKAN_HOOK_MIN_CHARS`）。
+- `IWAKAN_HOOK_REQUIRE_JAPANESE=1` にすると、Claude の返事が日本語で書かれていなかったとき（50 字以上で、日本語の字が半分に満たないとき）、日本語で書き直してもらいます。日本語でない返事は、どちらにしても unfold では調べません。
 - `IWAKAN_HOOK_MODE=fix` にすると、指摘を見せるかわりに、Claude に返事全体を書き直してもらいます。
 - `IWAKAN_HOOK_LOG` にファイルの場所を書くと、毎回の結果（元の返事と書き直しの組）を書き足していきます。
 - 1 回調べるのに、判定役を 2 回呼ぶので、20 秒ほどかかります。

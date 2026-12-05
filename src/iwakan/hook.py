@@ -11,6 +11,7 @@ Stop フック (Claude が返事を書き終えたときに動くフック) と�
 - IWAKAN_HOOK_MIN_CHARS これより短い返事は調べない (既定: 300字)
   文字のうち日本語の字 (ひらがな、カタカナ、漢字) が半分に満たない返事も、日本語の返事ではないとみなして調べない
 - IWAKAN_HOOK_TOP       見せる指摘の数 (既定: 5)
+- IWAKAN_HOOK_REQUIRE_JAPANESE  1 にすると、日本語でない返事 (50字以上) を、日本語で書き直してもらう
 - IWAKAN_HOOK_MODE      show (既定: 指摘をそのまま見せてもらう) / fix (指摘をもとに返事を書き直してもらう)
 - IWAKAN_HOOK_LOG       結果を書き足していく .jsonl のパス (省略時は書かない)
 """
@@ -82,10 +83,16 @@ def stop(stdin: str) -> dict | None:
         p = Path(ev["transcript_path"]).expanduser()
         if p.is_file():
             text = last_reply(p)
+    if japanese_ratio(text) < 0.5:
+        # 日本語の返事ではない (英語の返事に日本語の引用が少し入っているだけ、など)。調べずに、
+        # IWAKAN_HOOK_REQUIRE_JAPANESE=1 なら日本語で書き直してもらう
+        if os.environ.get("IWAKAN_HOOK_REQUIRE_JAPANESE") == "1" and len(text) >= 50:
+            return {"decision": "block", "reason": (
+                "今の返事は日本語で書かれていません。ユーザーへの返事は必ず日本語で書く決まりです。"
+                "同じ内容を、日本語で書き直して、もう一度返事をしてください。英語で書いたことには一言だけ触れてください。")}
+        return None
     if len(text) < _env_int("IWAKAN_HOOK_MIN_CHARS", 300):
         return None
-    if japanese_ratio(text) < 0.5:
-        return None  # 日本語の返事ではない (英語の返事に日本語の引用が少し入っているだけ、など)
     provider = make_provider(os.environ.get("IWAKAN_HOOK_MODEL") or "claude-cli:opus")
     res = unfold(provider, text)
     log = os.environ.get("IWAKAN_HOOK_LOG")

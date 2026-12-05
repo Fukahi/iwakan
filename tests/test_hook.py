@@ -49,3 +49,15 @@ def test_english_reply_is_skipped(monkeypatch):
     assert hook.japanese_ratio(en) < 0.5
     assert hook.stop(json.dumps({"last_assistant_message": en})) is None
     assert hook.japanese_ratio("`iwakan unfold` を使うと、詰め込みすぎた文が分かります。") > 0.9
+
+
+def test_require_japanese(monkeypatch):
+    monkeypatch.delenv("IWAKAN_CHILD", raising=False)
+    monkeypatch.setattr(hook, "make_provider", lambda spec: _provider())
+    en = "I've set it up so that iwakan checks each reply. " * 3
+    monkeypatch.setenv("IWAKAN_HOOK_REQUIRE_JAPANESE", "1")
+    out = hook.stop(json.dumps({"last_assistant_message": en}))
+    assert out["decision"] == "block" and "日本語" in out["reason"]
+    assert hook.stop(json.dumps({"last_assistant_message": en, "stop_hook_active": True})) is None
+    monkeypatch.delenv("IWAKAN_HOOK_REQUIRE_JAPANESE")
+    assert hook.stop(json.dumps({"last_assistant_message": en})) is None
