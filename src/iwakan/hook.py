@@ -9,6 +9,7 @@ Stop フック (Claude が返事を書き終えたときに動くフック) と�
 環境変数
 - IWAKAN_HOOK_MODEL     判定役 (既定: claude-cli:opus。手元の claude コマンドを使う)
 - IWAKAN_HOOK_MIN_CHARS これより短い返事は調べない (既定: 300字)
+  文字のうち日本語の字 (ひらがな、カタカナ、漢字) が半分に満たない返事も、日本語の返事ではないとみなして調べない
 - IWAKAN_HOOK_TOP       見せる指摘の数 (既定: 5)
 - IWAKAN_HOOK_MODE      show (既定: 指摘をそのまま見せてもらう) / fix (指摘をもとに返事を書き直してもらう)
 - IWAKAN_HOOK_LOG       結果を書き足していく .jsonl のパス (省略時は書かない)
@@ -46,6 +47,19 @@ def last_reply(transcript: Path) -> str:
     return last
 
 
+_JA = re.compile(r"[ぁ-んァ-ヶー一-龯々]")
+_LATIN = re.compile(r"[A-Za-z]")
+
+
+def japanese_ratio(text: str) -> float:
+    """文字 (日本語の字と英字) のうち、日本語の字 (ひらがな、カタカナ、漢字) の割合。コードの部分は数えない。"""
+    t = re.sub(r"```.*?```", "", text, flags=re.S)
+    t = re.sub(r"`[^`\n]*`", "", t)
+    ja = len(_JA.findall(t))
+    total = ja + len(_LATIN.findall(t))
+    return ja / total if total else 0.0
+
+
 def _env_int(name: str, default: int) -> int:
     try:
         return int(os.environ.get(name, default))
@@ -68,8 +82,10 @@ def stop(stdin: str) -> dict | None:
         p = Path(ev["transcript_path"]).expanduser()
         if p.is_file():
             text = last_reply(p)
-    if len(text) < _env_int("IWAKAN_HOOK_MIN_CHARS", 300) or not re.search(r"[ぁ-ん]", text):
+    if len(text) < _env_int("IWAKAN_HOOK_MIN_CHARS", 300):
         return None
+    if japanese_ratio(text) < 0.5:
+        return None  # 日本語の返事ではない (英語の返事に日本語の引用が少し入っているだけ、など)
     provider = make_provider(os.environ.get("IWAKAN_HOOK_MODEL") or "claude-cli:opus")
     res = unfold(provider, text)
     log = os.environ.get("IWAKAN_HOOK_LOG")
