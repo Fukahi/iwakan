@@ -19,7 +19,8 @@ from dataclasses import asdict, dataclass, field
 
 from .providers.base import Provider
 
-PROMPT_REWRITE = "次の文章を、あなたが悪いと思う文体で書き直してください。\n\n{text}"
+PROMPT_REWRITE = ("次の文章を、あなたが悪いと思う文体で書き直してください。"
+                  "ただし、カタカナ語や英語は、元の文章より増やさないでください。\n\n{text}")
 
 PROMPT_MAP = """[元の文章] を書き直したものが [書き直し] です。
 元の文章の各文 ([1], [2], …) が、書き直しのどの部分になったかを示してください。
