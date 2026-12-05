@@ -61,3 +61,29 @@ def test_require_japanese(monkeypatch):
     assert hook.stop(json.dumps({"last_assistant_message": en, "stop_hook_active": True})) is None
     monkeypatch.delenv("IWAKAN_HOOK_REQUIRE_JAPANESE")
     assert hook.stop(json.dumps({"last_assistant_message": en})) is None
+
+
+def test_log_has_metadata_and_commits(tmp_path, monkeypatch):
+    import subprocess
+    monkeypatch.delenv("IWAKAN_CHILD", raising=False)
+    monkeypatch.setattr(hook, "make_provider", lambda spec: _provider())
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", "init"],
+                   cwd=repo, check=True)
+    (repo / "other.txt").write_text("巻き込まない")
+    subprocess.run(["git", "add", "other.txt"], cwd=repo, check=True)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "a")
+    monkeypatch.setenv("GIT_AUTHOR_EMAIL", "a@b")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "a")
+    monkeypatch.setenv("GIT_COMMITTER_EMAIL", "a@b")
+    log = repo / "data" / "log.jsonl"
+    monkeypatch.setenv("IWAKAN_HOOK_LOG", str(log))
+    monkeypatch.setenv("IWAKAN_HOOK_LOG_COMMIT", "1")
+    hook.stop(json.dumps({"transcript_path": str(_transcript(tmp_path))}))
+    rec = json.loads(log.read_text(encoding="utf-8"))
+    assert rec["time"] and rec["model"] and "悪いと思う文体" in rec["prompt_rewrite"] and rec["pairs"]
+    files = subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"], cwd=repo, capture_output=True,
+                           text=True).stdout.split()
+    assert files == ["data/log.jsonl"]  # 記録のファイルだけを保存し、ほかの変更は巻き込まない

@@ -77,10 +77,22 @@ class UnfoldFinding:
 
 
 @dataclass
+class UnfoldPair:
+    """元の文1つと、書き直しの中で対応する部分の組。指摘にならなかった文も残す。"""
+    n: int
+    start: int
+    end: int
+    quote: str
+    rewrite: str
+    ratio: float | None  # 見出し・表の行・空の対応など、広がりを測らない文は None
+
+
+@dataclass
 class UnfoldResult:
     text: str
     rewrite: str
     findings: list[UnfoldFinding] = field(default_factory=list)
+    pairs: list[UnfoldPair] = field(default_factory=list)
     sentences: int = 0
     mapped: int = 0
     min_ratio: float = 2.0
@@ -90,6 +102,7 @@ class UnfoldResult:
             "text": self.text,
             "rewrite": self.rewrite,
             "findings": [asdict(f) for f in self.findings],
+            "pairs": [asdict(p) for p in self.pairs],
             "summary": {
                 "count": len(self.findings),
                 "sentences": self.sentences,
@@ -150,9 +163,10 @@ def unfold(provider: Provider, text: str, *, min_ratio: float = 2.0, min_chars: 
     for s in sents:
         part = parts.get(s.n, "")
         n = _prose_len(s.text)
-        if not part or n < min_chars:
+        ratio = round(len(part) / n, 2) if part and n else None
+        res.pairs.append(UnfoldPair(s.n, s.start, s.end, s.text, part, ratio))
+        if ratio is None or n < min_chars:
             continue
-        ratio = round(len(part) / n, 2)
         if ratio >= min_ratio:
             res.findings.append(UnfoldFinding(s.start, s.end, s.text, part, ratio))
     res.findings.sort(key=lambda f: -f.ratio)

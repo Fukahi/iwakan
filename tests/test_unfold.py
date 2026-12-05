@@ -45,3 +45,12 @@ def test_bold_only_line_is_skipped():
     p = MockProvider(responses=[{"text": "x"}, {"map": [{"n": 1, "part": "見出し" * 30}]}])
     r = unfold(p, "**主題はそれているか**", min_ratio=1.0, min_chars=1)
     assert r.findings == []
+
+
+def test_pairs_keep_every_sentence():
+    p = MockProvider(responses=[{"text": "x"}, {"map": [{"n": 1, "part": "結果が、ようやく出ました。"}]}])
+    r = unfold(p, "結果が出ました。以上です。", min_ratio=5.0, min_chars=1)
+    assert [x.quote for x in r.pairs] == ["結果が出ました。", "以上です。"]
+    assert r.pairs[0].ratio == round(len("結果が、ようやく出ました。") / len("結果が出ました。"), 2)
+    assert r.pairs[1].ratio is None and r.findings == []
+    assert len(r.to_dict()["pairs"]) == 2

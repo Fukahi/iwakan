@@ -13,18 +13,48 @@ Stop フック (Claude が返事を書き終えたときに動くフック) と�
 - IWAKAN_HOOK_TOP       見せる指摘の数 (既定: 5)
 - IWAKAN_HOOK_REQUIRE_JAPANESE  1 にすると、日本語でない返事 (50字以上) を、日本語で書き直してもらう
 - IWAKAN_HOOK_MODE      show (既定: 指摘をそのまま見せてもらう) / fix (指摘をもとに返事を書き直してもらう)
-- IWAKAN_HOOK_LOG       結果を書き足していく .jsonl のパス (省略時は書かない)
+- IWAKAN_HOOK_LOG       結果を書き足していく .jsonl のパス (省略時は書かない)。1行に、日時、判定役、頼み方の言葉、
+                        元の返事、書き直し、全部の文の組 (pairs)、指摘 (findings) が入る
+- IWAKAN_HOOK_LOG_COMMIT 1 にすると、書き足すたびに記録のファイルだけを git に保存して push する
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 from .providers import ProviderError, make_provider
-from .unfold import render_unfold, unfold
+from . import __version__
+from .unfold import PROMPT_MAP, PROMPT_REWRITE, render_unfold, unfold
+
+COMMIT_TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+
+
+def save_log(log: str, record: dict, *, commit: bool = False) -> None:
+    """記録を .jsonl に1行書き足す。commit=True なら、そのファイルだけを git に保存して、裏で push する。
+
+    git に保存するのは記録のファイルだけ (ほかの変更は巻き込まない)。push に失敗しても返事は止めない。
+    """
+    path = Path(os.path.expanduser(log))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    if not commit:
+        return
+    try:
+        cwd = str(path.parent.resolve())
+        subprocess.run(["git", "add", "--", path.name], cwd=cwd, capture_output=True, timeout=30)
+        r = subprocess.run(["git", "commit", "-q", "-m", "unfold の記録を追加" + COMMIT_TRAILER, "--", path.name],
+                           cwd=cwd, capture_output=True, timeout=30)
+        if r.returncode == 0:
+            subprocess.Popen(["git", "push", "-q", "origin", "HEAD"], cwd=cwd, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"iwakan hook: 記録を git に保存できませんでした: {e}", file=sys.stderr)
 
 
 def _text_of(content) -> str:
@@ -93,12 +123,21 @@ def stop(stdin: str) -> dict | None:
         return None
     if len(text) < _env_int("IWAKAN_HOOK_MIN_CHARS", 300):
         return None
-    provider = make_provider(os.environ.get("IWAKAN_HOOK_MODEL") or "claude-cli:opus")
+    spec = os.environ.get("IWAKAN_HOOK_MODEL") or "claude-cli:opus"
+    provider = make_provider(spec)
     res = unfold(provider, text)
     log = os.environ.get("IWAKAN_HOOK_LOG")
     if log:
-        with open(os.path.expanduser(log), "a", encoding="utf-8") as f:
-            f.write(json.dumps({"session_id": ev.get("session_id"), **res.to_dict()}, ensure_ascii=False) + "\n")
+        record = {
+            "time": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+            "session_id": ev.get("session_id"),
+            "model": spec,
+            "iwakan_version": __version__,
+            "prompt_rewrite": PROMPT_REWRITE,
+            "prompt_map": PROMPT_MAP,
+            **res.to_dict(),
+        }
+        save_log(log, record, commit=os.environ.get("IWAKAN_HOOK_LOG_COMMIT") == "1")
     if not res.findings:
         return None
     body = render_unfold(res, top=_env_int("IWAKAN_HOOK_TOP", 5))
