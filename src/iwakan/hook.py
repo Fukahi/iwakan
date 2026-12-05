@@ -1,0 +1,102 @@
+"""Claude Code のフックから iwakan を動かす (iwakan hook stop)。
+
+Stop フック (Claude が返事を書き終えたときに動くフック) として登録すると、返事を iwakan unfold にかけ、
+詰め込みすぎた文が見つかったら、指摘をユーザーに見せるよう Claude に頼む。
+
+設定の例 (.claude/settings.json または ~/.claude/settings.json):
+  {"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "iwakan hook stop", "timeout": 900}]}]}}
+
+環境変数
+- IWAKAN_HOOK_MODEL     判定役 (既定: claude-cli:opus。手元の claude コマンドを使う)
+- IWAKAN_HOOK_MIN_CHARS これより短い返事は調べない (既定: 300字)
+- IWAKAN_HOOK_TOP       見せる指摘の数 (既定: 5)
+- IWAKAN_HOOK_MODE      show (既定: 指摘をそのまま見せてもらう) / fix (指摘をもとに返事を書き直してもらう)
+- IWAKAN_HOOK_LOG       結果を書き足していく .jsonl のパス (省略時は書かない)
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from .providers import ProviderError, make_provider
+from .unfold import render_unfold, unfold
+
+
+def _text_of(content) -> str:
+    if isinstance(content, str):
+        return content
+    return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict) and c.get("type") == "text")
+
+
+def last_reply(transcript: Path) -> str:
+    """記録の最後にある、Claude の文章の返事。"""
+    last = ""
+    for line in transcript.read_text(encoding="utf-8").splitlines():
+        try:
+            d = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if d.get("type") == "assistant":
+            t = _text_of(d.get("message", {}).get("content")).strip()
+            if t:
+                last = t
+    return last
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, default))
+    except ValueError:
+        return default
+
+
+def stop(stdin: str) -> dict | None:
+    """Stop フックの本体。Claude Code に返す JSON (なければ None) を返す。"""
+    if os.environ.get("IWAKAN_CHILD"):
+        return None  # iwakan が判定役として呼んだ claude の中では動かない
+    try:
+        ev = json.loads(stdin or "{}")
+    except json.JSONDecodeError:
+        return None
+    if ev.get("stop_hook_active"):
+        return None  # このフックで続けてもらった返事は、もう調べない
+    text = str(ev.get("last_assistant_message") or "").strip()
+    if not text and ev.get("transcript_path"):
+        p = Path(ev["transcript_path"]).expanduser()
+        if p.is_file():
+            text = last_reply(p)
+    if len(text) < _env_int("IWAKAN_HOOK_MIN_CHARS", 300) or not re.search(r"[ぁ-ん]", text):
+        return None
+    provider = make_provider(os.environ.get("IWAKAN_HOOK_MODEL") or "claude-cli:opus")
+    res = unfold(provider, text)
+    log = os.environ.get("IWAKAN_HOOK_LOG")
+    if log:
+        with open(os.path.expanduser(log), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"session_id": ev.get("session_id"), **res.to_dict()}, ensure_ascii=False) + "\n")
+    if not res.findings:
+        return None
+    body = render_unfold(res, top=_env_int("IWAKAN_HOOK_TOP", 5))
+    if os.environ.get("IWAKAN_HOOK_MODE") == "fix":
+        head = ("iwakan unfold が、今の返事の中で説明を削って詰め込みすぎた文を見つけました。"
+                "下の書き直しを参考に、説明を足して、返事全体をもう一度書いてください。")
+    else:
+        head = ("iwakan unfold が、今の返事の中で説明を削って詰め込みすぎた文を見つけました。"
+                "返事は書き直さずに、次の指摘を、手を加えずにそのままユーザーに見せてください。")
+    return {"decision": "block", "reason": head + "\n\n" + body}
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] != ["stop"]:
+        print("使い方: iwakan hook stop  (Claude Code の Stop フックとして登録する)", file=sys.stderr)
+        return 2
+    try:
+        out = stop(sys.stdin.read())
+    except (ProviderError, ValueError, OSError) as e:
+        print(f"iwakan hook: {e}", file=sys.stderr)  # 失敗しても返事は止めない
+        return 0
+    if out:
+        print(json.dumps(out, ensure_ascii=False))
+    return 0

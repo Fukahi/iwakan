@@ -651,6 +651,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["hook"]:  # Claude Code のフックから呼ぶ (iwakan hook stop)
+        from .hook import main as hook_main
+        return hook_main(argv[1:])
     args = build_parser().parse_args(argv)
     try:
         return _run(args)

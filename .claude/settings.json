@@ -9,6 +9,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 900,
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && IWAKAN_HOOK_LOG=runs/hook_log.jsonl PYTHONPATH=src python3 -c 'import sys; from iwakan.cli import main; sys.exit(main([\"hook\", \"stop\"]))'"
+          }
+        ]
+      }
     ]
   }
 }

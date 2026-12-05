@@ -1,7 +1,7 @@
 """ジャッジの接続先。make_provider でモデル指定からアダプターを作る。
 
 指定の書き方:
-  "agy:<モデル名>" / "gemini:<モデル名>" / "openai:<モデル名>" / "anthropic:<モデル名>" / "mock" / "replay:<フォルダ>"
+  "agy:<モデル名>" / "claude-cli:<モデル名>" (Claude Code の claude コマンド) / "gemini:<モデル名>" / "openai:<モデル名>" / "anthropic:<モデル名>" / "mock" / "replay:<フォルダ>"
   プレフィックスなしのモデル名は、名前から接続先を推定する (claude → Anthropic、gemini → Gemini、それ以外は OpenAI 互換)。
   base_url を渡すと、OpenAI 互換として扱う (ローカルモデルなど)。ただし agy: / gemini: / anthropic: / mock /
   replay: のように接続先を明示した指定には base_url を使わない (--judges で混在させられる)。
@@ -17,6 +17,7 @@ import os
 from .agy import DEFAULT_AGY_MODEL, AgyProvider, agy_available
 from .anthropic import AnthropicProvider
 from .base import Provider, ProviderError, family_of
+from .claude_cli import DEFAULT_CLAUDE_CLI_MODEL, ClaudeCliProvider
 from .gemini import GeminiProvider
 from .mock import MockProvider
 from .openai_compat import OpenAICompatProvider
@@ -40,6 +41,7 @@ _PREFIXES = {
     "google": "gemini",
     "mock": "mock",
     "agy": "agy",
+    "claude-cli": "claude-cli",
 }
 
 
@@ -81,7 +83,7 @@ def _explicit_non_openai(spec: str | None) -> bool:
     if spec == "mock" or spec.startswith(("mock:", "replay:")):
         return True
     head = spec.split(":", 1)[0].lower() if ":" in spec else ""
-    return _PREFIXES.get(head) in ("anthropic", "gemini", "agy")
+    return _PREFIXES.get(head) in ("anthropic", "gemini", "agy", "claude-cli")
 
 
 def make_provider(
@@ -114,6 +116,8 @@ def make_provider(
         return ReplayProvider(name)
     if kind == "agy":
         return AgyProvider(name or DEFAULT_AGY_MODEL)
+    if kind == "claude-cli":
+        return ClaudeCliProvider(name or DEFAULT_CLAUDE_CLI_MODEL)
     if kind == "anthropic":
         return AnthropicProvider(name, api_key=api_key)
     if kind == "gemini":
@@ -131,6 +135,7 @@ __all__ = [
     "AnthropicProvider",
     "GeminiProvider",
     "AgyProvider",
+    "ClaudeCliProvider",
     "DEFAULT_JUDGE",
     "DEFAULT_MODELS",
     "make_provider",

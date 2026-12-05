@@ -125,6 +125,22 @@ iwakan unfold reports.jsonl --model anthropic:claude-opus-5-5 --out unfold.jsonl
 - `--min-chars` これより短い文は指摘しません（既定は 10 字）。見出し、表の行、太字だけの行は指摘しません。
 - `--json` 書き直しの全文も含めて JSON で出します。
 
+判定役には、手元の Claude Code の `claude` コマンドも使えます（`--model claude-cli:opus`）。API キーはいりません。
+
+### Claude Code の返事を、毎回自動で調べる
+
+Claude Code の Stop フック（Claude が返事を書き終えたときに動くフック）に `iwakan hook stop` を登録すると、Claude の返事が終わるたびに、その返事を `iwakan unfold` にかけます。詰め込みすぎた文が見つかると、Claude がその指摘をそのままあなたに見せます。
+
+```json
+{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "iwakan hook stop", "timeout": 900}]}]}}
+```
+
+- 判定役は、手元の `claude` コマンド（Opus）です。変えるときは `IWAKAN_HOOK_MODEL` に書きます。
+- 300 字より短い返事は調べません（`IWAKAN_HOOK_MIN_CHARS`）。
+- `IWAKAN_HOOK_MODE=fix` にすると、指摘を見せるかわりに、Claude に返事全体を書き直してもらいます。
+- `IWAKAN_HOOK_LOG` にファイルの場所を書くと、毎回の結果（元の返事と書き直しの組）を書き足していきます。
+- 1 回調べるのに、判定役を 2 回呼ぶので、20 秒ほどかかります。
+
 向いているのは、作業報告や説明文のように、読む人に説明が足りないことが問題になる文章です。小説や百科事典ふうの文章で試したときは、書き直しが同じ意味の言葉を重ねて長くするだけになりやすく、指摘として使えるものは一部でした。
 
 ## 日本語の書き方
